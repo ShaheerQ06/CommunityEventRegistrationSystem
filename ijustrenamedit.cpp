@@ -7,21 +7,31 @@ using namespace std;
 int main() {
     // Dylan Section
     EventManager* Event = new EventManager();
-    int choice = 1;
+    int choice = 0;
     cout<<"Welcome to Event Manager"<<endl;
-    cout << "1. Create an event " << endl;
-    cout << "2. Update an event " << endl;
-    cout << "3. Remove an event " << endl;
+    do {
+        cout << "1. Create an event " << endl;
+        cout << "2. Update an event " << endl;
+        cout << "3. Remove an event " << endl;
+        cout << "4. Exit " << endl;
+        cin >> choice;
 
-    if (choice == 1) {
-        Event->CreateEvent();
-    }
-    if (choice == 2) {
-        Event->UpdateEvent();
-    }
-    if (choice == 3) {
-        int EIN = 0;
-        Event->DeleteEvent(int EIN);
-    }
+        if (choice == 1) {
+            Event->CreateEvent();
+            choice = 0;
+        }
+        if (choice == 2) {
+            Event->UpdateEvent();
+            choice = 0;
+        }
+        if (choice == 3) {
+            int EIN;
+            cout << "Enter the number of the event to remove: " << endl;
+            cin >> EIN;
+            Event->DeleteEvent(EIN);
+            choice = 0;
+        }
+    } while (choice != 4);
+    delete Event;
     return 0;
 }
