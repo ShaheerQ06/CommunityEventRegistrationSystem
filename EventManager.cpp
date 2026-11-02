@@ -28,10 +28,10 @@ EventManager::EventManager(string a, string b, string c, string d, string e, int
 }
 void EventManager::CreateEvent() {
     int user_input;
+    vector <EventManager>EventBook;
     do {
         string name, type, status, loc, date;
         int price, capacity, E_number;
-        vector <EventManager>EventBook;
         cout<<"Enter the Name of the event: "<<endl;
         getline(cin>>ws, name);
         cout<<"Enter the type of the event: "<<endl;
@@ -48,13 +48,10 @@ void EventManager::CreateEvent() {
         cin>>capacity;
         EventManager Event(name, type, status, loc, date, price, capacity, E_number);
         EventBook.push_back(Event);
-        while (user_input != 1 && user_input != 2)
-        {
         cout<<"Do you wish to continue?\n"
               "1.Yes\n"
               "2.No "<<endl;
         cin>>user_input;
-        }
     } while (user_input != 2);
 }
 void EventManager::UpdateEvent() {
