@@ -9,5 +9,6 @@ int main() {
     cout << "2. Update an event " << endl;
     cout << "3. Remove an event " << endl;
     cout << "4. Print " << endl;
+    cout<<"I just changed this";
     return 0;
 }
