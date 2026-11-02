@@ -12,9 +12,13 @@ class EventManager {
     private:
     string eventName;
     string eventType;
+    string eventStatus;
+    string eventDate;
     string location;
-    string date;
-    int standardprice;
+    int standardPrice;
+    int Eventcapacity;
+    int Eventnumber; // Event identification number
+
 
     public:
     EventManager();
