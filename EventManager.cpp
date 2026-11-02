@@ -23,8 +23,8 @@ EventManager::EventManager(string a, string b, string c, string d, string e, int
     location =d;
     eventDate=e;
     standardPrice=f;
-    Eventcapacity=g;
-    Eventnumber=h;
+    Maxcapacity=g;
+    EIN=h;
 }
 void EventManager::CreateEvent() {
     int user_input;
@@ -33,7 +33,7 @@ void EventManager::CreateEvent() {
         string name, type, status, loc, date;
         int price, capacity, EIN;
         cout<<"Enter the Name of the event: "<<endl;
-        getline(cin>>ws, name);
+        getline(cin, name);
         cout<<"Enter the type of the event: "<<endl;
         cin>>type;
         cout<<"Enter the status of the event: "<<endl;
@@ -54,6 +54,7 @@ void EventManager::CreateEvent() {
         cin>>user_input;
     } while (user_input != 2);
 }
+
 void EventManager::UpdateEvent() {
 
 }
