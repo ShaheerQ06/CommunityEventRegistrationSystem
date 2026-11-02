@@ -1,4 +1,5 @@
 #include "EventManager.h"
+#include <vector>
 
 using namespace std;
 EventManager::EventManager() {
@@ -14,7 +15,9 @@ EventManager::EventManager() {
 EventManager::~EventManager() {
 
 }
+EventManager::
 void EventManager::CreateEvent() {
+    vector <EventManager>New;
 
 }
 void EventManager::UpdateEvent() {

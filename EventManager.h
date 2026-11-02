@@ -22,6 +22,7 @@ class EventManager {
 
     public:
     EventManager();
+    EventManager();
     ~EventManager();
     void CreateEvent();
     void DeleteEvent();
