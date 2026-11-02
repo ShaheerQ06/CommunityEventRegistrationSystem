@@ -5,6 +5,7 @@
 #ifndef FINALPROJECT_EVENTMANAGER_H
 #define FINALPROJECT_EVENTMANAGER_H
 #include <string>
+#include <vector>
 
 using namespace std;
 
@@ -16,16 +17,18 @@ class EventManager {
     string eventDate;
     string location;
     int standardPrice;
-    int Maxcapacity;
-    int EIN; // Event identification number
+    int Eventcapacity;
+    int Eventnumber; // Event identification number
+    vector <EventManager>EventBook;
+    int nextEventNumber; // next number to hand out; never reused after a delete
 
 
     public:
     EventManager();
     EventManager(string a, string b, string c, string d, string e, int f, int g, int h);
-    ~EventManager();
     void CreateEvent();
-    void DeleteEvent();
+    void DisplayEvent();
+    void DeleteEvent(int Eventnumber);
     void UpdateEvent();
 
 
