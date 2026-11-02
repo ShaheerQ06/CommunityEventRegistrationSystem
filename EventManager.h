@@ -4,11 +4,13 @@
 
 #ifndef FINALPROJECT_EVENTMANAGER_H
 #define FINALPROJECT_EVENTMANAGER_H
+#include <string>
 
+using namespace std;
 
 class EventManager {
     private:
-
+    string eventName;
     public:
     EventManager();
     ~EventManager();
