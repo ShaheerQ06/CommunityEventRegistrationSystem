@@ -10,8 +10,6 @@ EventManager::EventManager() {
     int price = standardPrice;
     int capacity = Eventcapacity;
     int EIN = Eventnumber;
-
-
 }
 EventManager::~EventManager() {
 
