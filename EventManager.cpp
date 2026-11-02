@@ -25,7 +25,7 @@ EventManager::EventManager(string a, string b, string c, string d, string e, int
     Eventcapacity= g;
     Eventnumber= h;
 }
-void EventManager::CreateEvent() { //Shaheer
+void EventManager::CreateEvent() { //Shaheer - Asks for user info for an event, sends all data into a temporary object, adds that object to a vector
     int user_input;
     do {
         string name, type, status, loc, date;

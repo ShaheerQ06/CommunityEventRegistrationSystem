@@ -19,7 +19,7 @@ class EventManager {
     int standardPrice;
     int Eventcapacity;
     int Eventnumber; // Event identification number
-    vector <EventManager>EventBook;
+    vector <EventManager>EventBook; // Vector of data type Class
     int nextEventNumber; // next number to hand out; never reused after a delete
 
 
