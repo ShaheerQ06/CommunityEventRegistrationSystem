@@ -11,6 +11,11 @@ using namespace std;
 class EventManager {
     private:
     string eventName;
+    string eventType;
+    string location;
+    string date;
+    int standardprice;
+
     public:
     EventManager();
     ~EventManager();
