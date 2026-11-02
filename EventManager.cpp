@@ -1,6 +1,8 @@
 #include "EventManager.h"
 #include <vector>
 #include <iostream>
+#include <string>
+
 
 using namespace std;
 EventManager::EventManager() { //Initalizes the function (Dylan)
@@ -13,7 +15,7 @@ EventManager::EventManager() { //Initalizes the function (Dylan)
     int Maxcapacity = 0;
     int EIN = 0; // Event identification number
 }
-EventManager::EventManager(string a, string b, string c, string d, string e, int f, int g, int h) { // Saheer
+EventManager::EventManager(string a, string b, string c, string d, string e, int f, int g, int h) { // Shaheer
     eventName = a;
     eventType = b;
     eventStatus = c;
@@ -23,7 +25,7 @@ EventManager::EventManager(string a, string b, string c, string d, string e, int
     Eventcapacity= g;
     Eventnumber= h;
 }
-void EventManager::CreateEvent() { //Saheer
+void EventManager::CreateEvent() { //Shaheer
     int user_input;
     do {
         string name, type, status, loc, date;
@@ -60,6 +62,27 @@ void EventManager::DisplayEvent() { //Dylan
         cout << "No events to display." << endl;
         return;
     }
+    //Shaheer's Version of name based searching
+    /*string searcher;
+    cout<<"Search: "<<endl;
+    getline(cin>>ws, searcher);
+    for (size_t i = 0; i < EventBook.size(); i++) {
+        if (searcher == GetEventName(i)) {
+            cout << EventBook[i].eventName << endl;
+            cout << EventBook[i].eventType << endl;
+            cout << EventBook[i].eventStatus << endl;
+            cout << EventBook[i].eventDate << endl;
+            cout << EventBook[i].location << endl;
+            cout << EventBook[i].standardPrice << endl;
+            cout << EventBook[i].Eventcapacity << endl;
+            cout << EventBook[i].Eventnumber << endl;
+        }
+        else
+        {
+            cout << "Not found!" << endl;
+        }
+    }*/
+
     for (const EventManager& e : EventBook) {
         cout << "Event #" << e.Eventnumber << endl;
         cout << "  Name:     " << e.eventName << endl;
@@ -83,4 +106,17 @@ void EventManager::DeleteEvent(int number) { //Dylan
         }
     }
     cout << "No event with number " << number << " found" << endl;
+}
+//Shaheer - Getter functions
+string EventManager::GetEventName(int i) {
+    return EventBook[i].eventName;
+}
+string EventManager::GetEventStatus(int i) {
+    return EventBook[i].eventStatus;
+}
+string EventManager::GetEventDate(int i) {
+    return EventBook[i].eventDate;
+}
+string EventManager::GetEventLocation(int i) {
+    return EventBook[i].location;
 }

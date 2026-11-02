@@ -30,8 +30,10 @@ class EventManager {
     void DisplayEvent();
     void DeleteEvent(int Eventnumber);
     void UpdateEvent();
-
-
+    string GetEventName(int i);
+    string GetEventStatus(int i);
+    string GetEventDate(int i);
+    string GetEventLocation(int i);
 
 };
 
