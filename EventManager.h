@@ -26,9 +26,9 @@ class EventManager {
     public:
     EventManager();
     EventManager(string a, string b, string c, string d, string e, int f, int g, int h);
-    ~EventManager();
     void CreateEvent();
-    void DeleteEvent(int number);
+    void DisplayEvent();
+    void DeleteEvent(int Eventnumber);
     void UpdateEvent();
 
 

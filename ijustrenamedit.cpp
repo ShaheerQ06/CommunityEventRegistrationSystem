@@ -13,7 +13,8 @@ int main() {
         cout << "1. Create an event " << endl;
         cout << "2. Update an event " << endl;
         cout << "3. Remove an event " << endl;
-        cout << "4. Exit " << endl;
+        cout << "4. Display an event " << endl;
+        cout << "5. Exit " << endl;
         cin >> choice;
 
         if (choice == 1) {
@@ -31,7 +32,10 @@ int main() {
             Event->DeleteEvent(EIN);
             choice = 0;
         }
-    } while (choice != 4);
+        if (choice == 4) {
+            Event->DisplayEvent();
+        }
+    } while (choice != 5);
     delete Event;
     return 0;
 }
