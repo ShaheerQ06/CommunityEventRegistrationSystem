@@ -16,8 +16,8 @@ class EventManager {
     string eventDate;
     string location;
     int standardPrice;
-    int Eventcapacity;
-    int Eventnumber; // Event identification number
+    int Maxcapacity;
+    int EIN; // Event identification number
 
 
     public:

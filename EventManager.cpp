@@ -2,14 +2,14 @@
 
 using namespace std;
 EventManager::EventManager() {
-    string name = eventName;
-    string type = eventType;
-    string status = eventStatus;
-    string loc = location;
-    string date = eventDate;
-    int price = standardPrice;
-    int capacity = Eventcapacity;
-    int EIN = Eventnumber;
+    string eventName = " ";
+    string eventType = " ";
+    string eventStatus = " ";
+    string eventDate = " ";
+    string location = " ";
+    int standardPrice = 0;
+    int Maxcapacity = 0;
+    int EIN = 0; // Event identification number
 }
 EventManager::~EventManager() {
 
