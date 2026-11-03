@@ -63,6 +63,7 @@ void EventManager::DisplayEvent() { //Dylan
         return;
     }
     //Shaheer's Version of name based searching
+
     /*string searcher;
     cout<<"Search: "<<endl;
     getline(cin>>ws, searcher);
