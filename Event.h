@@ -1,0 +1,44 @@
+//
+// Created by squre on 11/14/2026.
+//
+
+#ifndef FINALPROJECT_EVENT_H
+#define FINALPROJECT_EVENT_H
+#include <string>
+
+//*1 new class; allows using event datatype for vector & isolates code to avoid sandwiching of code - shaheer
+//*2 cant make out what this variable is for - shaheer
+//*3 constructor & parameterized constructor to allow for dynamically stored objects in a vector - shaheer
+//*4 getters initialized; moved from EventManager header file - shaheer
+
+using namespace std;
+
+//*1
+class Event {
+    string eventName;
+    string eventType;
+    string eventStatus;
+    string eventDate;
+    string location;
+    int standardPrice;
+    int eventCapacity;
+    int eventNumber; // Event identification number
+    int nextEventNumber; // next number to hand out; never reused after a delete
+//*2
+
+//*3
+public:
+    Event();
+    Event(string a, string b, string c, string d, string e, int f, int g, int h);
+//*4
+    string GetEventName();
+    string GetEventType();
+    string GetEventStatus();
+    string GetEventDate();
+    string GetEventLocation();
+    int GetEventPrice();
+    int GetEventCapacity();
+    int GetEventNumber();
+};
+
+#endif //FINALPROJECT_EVENT_H
