@@ -1,3 +1,10 @@
+/**
+ *EventManager.cpp:
+ *Implementation file for the EventManager class.
+ *
+ *@author Shaheer Qureshi, Dylan Oliva
+ */
+
 #include "EventManager.h"
 #include <vector>
 #include <iostream>
@@ -13,7 +20,7 @@
 
 using namespace std;
 
-EventManager::EventManager() {} //Initializes the function (Dylan)
+EventManager::EventManager() {} //Constructor for the class; initializes (Dylan)
 //*1
 //*2
 

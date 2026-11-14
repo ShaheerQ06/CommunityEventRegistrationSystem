@@ -1,6 +1,9 @@
-//
-// Created by dylan on 11/1/2026.
-//
+/**
+ *EventManager.h:
+ *Header file for the EventManager class.
+ *
+ *@author Shaheer Qureshi, Dylan Oliva
+ */
 
 #ifndef FINALPROJECT_EVENTMANAGER_H
 #define FINALPROJECT_EVENTMANAGER_H

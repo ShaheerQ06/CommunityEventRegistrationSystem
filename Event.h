@@ -1,6 +1,9 @@
-//
-// Created by squre on 11/14/2026.
-//
+/**
+ *Event.h:
+ *Header file for the Event class.
+ *
+ *@author Shaheer Qureshi, Dylan Oliva
+ */
 
 #ifndef FINALPROJECT_EVENT_H
 #define FINALPROJECT_EVENT_H

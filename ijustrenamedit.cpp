@@ -1,9 +1,19 @@
+/**
+ *ijustrenamedit.cpp
+ *Program to manage events & registrations for a Community Event Registration System
+ *@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
+ */
+
 #include <iostream>
 #include <string>
 #include "EventManager.h"
 #include <vector>
+
 using namespace std;
 
+/**Function main begins with program execution
+ *@return The result of program execution
+ */
 int main() {
     // Dylan Section
     EventManager* Event = new EventManager();
