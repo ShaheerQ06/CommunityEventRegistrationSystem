@@ -8,4 +8,6 @@ add_executable(FinalProject ijustrenamedit.cpp
         EventManager.h
         Event.cpp
         Event.h
+        AttendeeManagement.cpp
+        AttendeeManagement.h
 )
