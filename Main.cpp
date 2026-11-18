@@ -71,7 +71,7 @@ int main() {
     }
     return 0;
 }
-void Orgmenu() {
+void OrgMenu() {
     int choice = 0;
     Organization Org; //Variable to call the functions from Orgaization.cpp
     cout << "Welcome to Organization Menu" << endl;
