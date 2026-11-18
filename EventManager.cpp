@@ -25,7 +25,7 @@ EventManager::EventManager() {} //Constructor for the class; initializes (Dylan)
 //*2
 
 void EventManager::CreateEvent(){ //asks user info for an event, sends all data into a temporary object, adds that object to a private vector in EventManager
-    int user_input =0;
+    int user_input = 0;
     do {
         string name, type, status, loc, date;
         int price, capacity, E_number;

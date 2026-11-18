@@ -17,7 +17,7 @@ void Organization::CreateOrg(string Name, int Max) {
     cin>>OrganizationMax; //Max capacity for the organization
 }
 void Organization::DeleteOrg() {
-    cout<<"Enter the name of the Organization organization: "<<endl;
+    cout<<"Enter the name of the Organization you want to remove: "<<endl;
 }
 void Organization::DisplayOrg() {
     cout << "  Name:     " << OrganizationName << endl;
