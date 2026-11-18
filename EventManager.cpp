@@ -3,7 +3,7 @@
 #include <iostream>
 
 using namespace std;
-EventManager::EventManager() { //Initalizes the function (Dylan)
+EventManager::EventManager() { //Initalizes the function
     string eventName = " ";
     string eventType = " ";
     string eventStatus = " ";
@@ -23,11 +23,13 @@ EventManager::EventManager(string a, string b, string c, string d, string e, int
     Eventcapacity= g;
     Eventnumber= h;
 }
-void EventManager::CreateEvent() { //Saheer
+void EventManager::CreateEvent(string name, string type, string status, string loc, string date, int price, int capacity, int E_number) { //Saheer
     int user_input;
     do {
-        string name, type, status, loc, date;
-        int price, capacity, E_number;
+        /*This has the user input the information for the event:
+         *name, type, status whether it is available or not, date, standard price,
+         *max capacity, and the EIN so you can remove it later.
+         **/
         cout<<"Enter the Name of the event: "<<endl;
         getline(cin>>ws, name);
         cout<<"Enter the type of the event: "<<endl;
@@ -44,23 +46,26 @@ void EventManager::CreateEvent() { //Saheer
         cin>>capacity;
         cout<<"Enter the EIN of the event: "<<endl;
         cin>> E_number;
-        EventManager Event(name, type, status, loc, date, price, capacity, E_number);
-        EventBook.push_back(Event);
+
+        EventManager Event(name, type, status, loc, date, price, capacity, E_number); //event object holds data
+        EventBook.push_back(Event); //Pushes the event to the vector
         cout<<"Do you wish to continue?\n"
-              "1.Yes\n"
-              "2.No "<<endl;
+              "1.Yes\n" //
+              "2.No "<<endl; //selecting 2 will pull up the rest of the menu
         cin>>user_input;
-        if (user_input != 1 || user_input != 2) {
+        if (user_input != 1 || user_input != 2) { //If user types anything but 1/2 then they get this
             cout << "Error when trying to continue. Please try again." << endl;
         }
     } while (user_input != 2);
 }
 void EventManager::DisplayEvent() { //Dylan
-    if (EventBook.empty()) {
+    if (EventBook.empty()) { //Checks to see if the event is empty
         cout << "No events to display." << endl;
         return;
     }
-    for (const EventManager& e : EventBook) {
+    for (const EventManager& e : EventBook) { //Goes through everything in EventBook and displays the information
+        /* Grabs the variables from EventManager and displays
+         the information that they are holding*/
         cout << "Event #" << e.Eventnumber << endl;
         cout << "  Name:     " << e.eventName << endl;
         cout << "  Type:     " << e.eventType << endl;
@@ -71,16 +76,16 @@ void EventManager::DisplayEvent() { //Dylan
         cout << "  Capacity: " << e.Eventcapacity << endl;
     }
 }
-void EventManager::UpdateEvent() { //Dylan
+void EventManager::UpdateEvent() { //Dylan, will not be used here
 
 }
 void EventManager::DeleteEvent(int number) { //Dylan
-    for (auto it = EventBook.begin(); it != EventBook.end(); ++it) {
-        if (it->Eventnumber == number) {
-            EventBook.erase(it);
+    for (auto i = EventBook.begin(); i != EventBook.end(); ++i) { //Goes through everything in EventBook which holds the events. ++i is more efficient then i++ wastes CPU cycles and memory creating an unnecessary temporary object just to throw it away.
+        if (i->Eventnumber == number) { //looks for the number you inputted and deletes it
+            EventBook.erase(i); //Deletes the Event
             cout << "Event " << number << " deleted" << endl;
             return;
         }
     }
-    cout << "No event with number " << number << " found" << endl;
+    cout << "No event with number " << number << " found" << endl; //If the function can't find the number then it deletes it
 }

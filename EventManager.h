@@ -19,20 +19,17 @@ class EventManager {
     int standardPrice;
     int Eventcapacity;
     int Eventnumber; // Event identification number
-    vector <EventManager>EventBook;
+    vector <EventManager>EventBook; //Vector specified
     int nextEventNumber; // next number to hand out; never reused after a delete
 
 
     public:
     EventManager();
     EventManager(string a, string b, string c, string d, string e, int f, int g, int h);
-    void CreateEvent();
+    void CreateEvent(string name, string type, string status, string loc, string date, int price, int capacity, int E_number);
     void DisplayEvent();
     void DeleteEvent(int Eventnumber);
     void UpdateEvent();
-
-
-
 };
 
 
