@@ -31,7 +31,7 @@ void EventManager::CreateEvent(){ //asks user info for an event, sends all data 
         int price, capacity, E_number;
         cin.ignore();
         cout<<"Enter the Name of the event: "<<endl;
-        getline(cin, name, '\n');
+        getline(cin, name, '\n'); //Getline will include whitespace in the answer
         cout<<"Enter the type of the event: "<<endl;
         getline(cin, type, '\n');
         cout<<"Enter the status of the event: "<<endl;

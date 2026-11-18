@@ -6,7 +6,7 @@ Organization::Organization() { //default constructor
     OrganizationName = "";
     OrganizationMax = 0;
 }
-Organization::Organization(string name, int maxCap) { //
+Organization::Organization(string name, int maxCap) { //Paramterized constructor
     OrganizationName = name;
     OrganizationMax = maxCap;
 }
@@ -36,7 +36,7 @@ void Organization::DeleteOrg() {
     }
     string targetName;
     cout << "Enter the name of the Organization you want to remove: " << endl;
-    getline(cin >> ws, targetName);
+    getline(cin >> ws, targetName); //Includes white space in input
     for (auto i = OrgBook.begin(); i != OrgBook.end(); ++i) { // Search through the vector using iterators
         if (i->getOrganizationName() == targetName) { //Instead of EIN you type in the name of the Organzation you want deleted
             OrgBook.erase(i); // Erase from vector
@@ -47,14 +47,14 @@ void Organization::DeleteOrg() {
     cout << "Organization with name '" << targetName << "' not found." << endl;
 }
 void Organization::DisplayOrg() {
-    if (OrgBook.empty()) {
+    if (OrgBook.empty()) { //If the OrgBook has no organization then it displays its empy
         cout << "No organizations to display." << endl;
         return;
     }
     cout << "\nCurrent Organizations:" << endl;
-    for (int i = 0; i < OrgBook.size(); ++i) {
+    for (int i = 0; i < OrgBook.size(); ++i) { //Displays the name and max capacity of the group by using the getter functions
         cout << "Organization #" << (i + 1) << endl;
-        cout << "  Name:     " << OrgBook[i].getOrganizationName() << endl;
-        cout << "  Capacity: " << OrgBook[i].getOrganizationMax() << endl;
+        cout << "  Name:     " << OrgBook[i].getOrganizationName() << endl; //Getter function for OrganizationName
+        cout << "  Capacity: " << OrgBook[i].getOrganizationMax() << endl; //Getter function to get the max capacity
     }
 }
