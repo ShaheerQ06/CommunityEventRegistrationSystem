@@ -24,10 +24,10 @@ class EventManager {
     vector<Event> EventBook; //*2
 public:
     EventManager(); //*3
-    void CreateEvent();
-    void DisplayEvent(int searchType);
-    void DeleteEvent(int eventNumber);
-    void UpdateEvent();
+    void CreateEvent(); //Creates the Event
+    void DisplayEvent(int searchType); //Display all events
+    void DeleteEvent(int eventNumber); //Deletes an event due to event number
+    void UpdateEvent(); //Update certain portions of the vent
     //*4
     string GetEventManagerName(int i);
     string GetEventManagerType(int i);
