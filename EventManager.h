@@ -25,7 +25,7 @@ class EventManager {
 public:
     EventManager(); //*3
     void CreateEvent();
-    void DisplayEvent();
+    void DisplayEvent(int searchType);
     void DeleteEvent(int eventNumber);
     void UpdateEvent();
     //*4

@@ -57,7 +57,7 @@ void EventManager::CreateEvent(){ //asks user info for an event, sends all data 
     } while (user_input != 2);
 }
 
-void EventManager::DisplayEvent() {
+void EventManager::DisplayEvent(int searchType) {
     //Dylan
     if (EventBook.empty()) {
         cout << "No events to display." << endl;
@@ -65,25 +65,93 @@ void EventManager::DisplayEvent() {
     }
     //*3
     string searcher;
-    cout<<"Search: "<<endl;
-    getline(cin>>ws, searcher);
-    bool found = false;
-    for (size_t i = 0; i < EventBook.size(); i++) {
-        if (searcher == GetEventManagerName(i)) {
-            found = true;
-            cout << "Name: " <<GetEventManagerName(i) << endl;
-            cout << "Type: "<<GetEventManagerType(i) << endl;
-            cout << "Status: "<<GetEventManagerStatus(i) << endl;
-            cout << "Location: "<<GetEventManagerLocation(i) << endl;
-            cout << "Date: "<<GetEventManagerDate(i) << endl;
-            cout << "Price: "<<GetEventManagerPrice(i) << endl;
-            cout << "Capacity: "<<GetEventManagerCapacity(i) << endl;
-            cout << "EIN: "<<GetEventManagerEIN(i) << endl;
-            return;
+    if (searchType == 1) {
+        cout<<"Search: "<<endl;
+        getline(cin>>ws, searcher);
+        bool found = false;
+        for (size_t i = 0; i < EventBook.size(); i++) {
+            if (searcher == GetEventManagerName(i)) {
+                found = true;
+                cout << "Name: " <<GetEventManagerName(i) << endl;
+                cout << "Type: "<<GetEventManagerType(i) << endl;
+                cout << "Status: "<<GetEventManagerStatus(i) << endl;
+                cout << "Location: "<<GetEventManagerLocation(i) << endl;
+                cout << "Date: "<<GetEventManagerDate(i) << endl;
+                cout << "Price: "<<GetEventManagerPrice(i) << endl;
+                cout << "Capacity: "<<GetEventManagerCapacity(i) << endl;
+                cout << "EIN: "<<GetEventManagerEIN(i) << endl;
+                return;
+            }
+        }
+        if (found == false) {
+            cout<<"Event not found."<<endl;
         }
     }
-    if (found == false) {
-        cout<<"Event not found."<<endl;
+    if (searchType == 2) {
+        cout<<"Search: "<<endl;
+        getline(cin>>ws, searcher);
+        bool found = false;
+        for (size_t i = 0; i < EventBook.size(); i++) {
+            if (searcher == GetEventManagerType(i)) {
+                found = true;
+                cout << "Name: " <<GetEventManagerName(i) << endl;
+                cout << "Type: "<<GetEventManagerType(i) << endl;
+                cout << "Status: "<<GetEventManagerStatus(i) << endl;
+                cout << "Location: "<<GetEventManagerLocation(i) << endl;
+                cout << "Date: "<<GetEventManagerDate(i) << endl;
+                cout << "Price: "<<GetEventManagerPrice(i) << endl;
+                cout << "Capacity: "<<GetEventManagerCapacity(i) << endl;
+                cout << "EIN: "<<GetEventManagerEIN(i) << endl;
+                return;
+            }
+        }
+        if (found == false) {
+            cout<<"Event not found."<<endl;
+        }
+    }
+    if (searchType == 3) {
+        cout<<"Search: "<<endl;
+        getline(cin>>ws, searcher);
+        bool found = false;
+        for (size_t i = 0; i < EventBook.size(); i++) {
+            if (searcher == GetEventManagerDate(i)) {
+                found = true;
+                cout << "Name: " <<GetEventManagerName(i) << endl;
+                cout << "Type: "<<GetEventManagerType(i) << endl;
+                cout << "Status: "<<GetEventManagerStatus(i) << endl;
+                cout << "Location: "<<GetEventManagerLocation(i) << endl;
+                cout << "Date: "<<GetEventManagerDate(i) << endl;
+                cout << "Price: "<<GetEventManagerPrice(i) << endl;
+                cout << "Capacity: "<<GetEventManagerCapacity(i) << endl;
+                cout << "EIN: "<<GetEventManagerEIN(i) << endl;
+                return;
+            }
+        }
+        if (found == false) {
+            cout<<"Event not found."<<endl;
+        }
+    }
+    if (searchType == 4) {
+        cout<<"Search: "<<endl;
+        getline(cin>>ws, searcher);
+        bool found = false;
+        for (size_t i = 0; i < EventBook.size(); i++) {
+            if (searcher == GetEventManagerLocation(i)) {
+                found = true;
+                cout << "Name: " <<GetEventManagerName(i) << endl;
+                cout << "Type: "<<GetEventManagerType(i) << endl;
+                cout << "Status: "<<GetEventManagerStatus(i) << endl;
+                cout << "Location: "<<GetEventManagerLocation(i) << endl;
+                cout << "Date: "<<GetEventManagerDate(i) << endl;
+                cout << "Price: "<<GetEventManagerPrice(i) << endl;
+                cout << "Capacity: "<<GetEventManagerCapacity(i) << endl;
+                cout << "EIN: "<<GetEventManagerEIN(i) << endl;
+                return;
+            }
+        }
+        if (found == false) {
+            cout<<"Event not found."<<endl;
+        }
     }
 }
 /*4     cout << EventBook[i].eventType << endl;

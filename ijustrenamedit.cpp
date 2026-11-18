@@ -43,7 +43,13 @@ int main() {
             choice = 0;
         }
         if (choice == 4) {
-            Event->DisplayEvent();
+           cout<<"Do you wish to search by:\n"
+                 "1. Event Name \n"
+                 "2. Category \n"
+                 "3. Date (MM/DD/YYYY)\n"
+                 "4. Location" << endl;
+            cin>>choice;
+            Event->DisplayEvent(choice);
         }
     } while (choice != 5);
     delete Event;
