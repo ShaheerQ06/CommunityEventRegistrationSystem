@@ -38,7 +38,7 @@ void EventManager::CreateEvent(){ //asks user info for an event, sends all data 
         getline(cin, status, '\n');
         cout<<"Enter the location of the event: "<<endl;
         getline(cin, loc, '\n');
-        cout<<"Enter the date of the event: "<<endl;
+        cout<<"Enter the date of the event (MM/DD/YYYY): "<<endl;
         getline(cin, date, '\n');
         cout<<"Enter the price of the event: "<<endl;
         cin>>price;
