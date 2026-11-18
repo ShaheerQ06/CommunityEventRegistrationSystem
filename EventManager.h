@@ -1,35 +1,42 @@
-//
-// Created by dylan on 11/1/2026.
-//
+/**
+ *EventManager.h:
+ *Header file for the EventManager class.
+ *
+ *@author Shaheer Qureshi, Dylan Oliva
+ */
 
 #ifndef FINALPROJECT_EVENTMANAGER_H
 #define FINALPROJECT_EVENTMANAGER_H
 #include <string>
 #include <vector>
+#include "Event.h"
+
+//*1 removed private member variables as we now have them in Event class - shaheer
+//*2 made a vector of datatype Event, to store an array of temporary objects in a permanent private variable (the temporary objects in createEvent function
+//are not lost as this private variable stores them) - shaheer
+//*3 the constructor for this event remains of course - shaheer
+//*4 getter functions for the vector/objects - shaheer
 
 using namespace std;
-
+//*1
 class EventManager {
     private:
-    string eventName;
-    string eventType;
-    string eventStatus;
-    string eventDate;
-    string location;
-    int standardPrice;
-    int Eventcapacity;
-    int Eventnumber; // Event identification number
-    vector <EventManager>EventBook; //Vector specified
-    int nextEventNumber; // next number to hand out; never reused after a delete
-
-
-    public:
-    EventManager();
-    EventManager(string a, string b, string c, string d, string e, int f, int g, int h);
-    void CreateEvent(string name, string type, string status, string loc, string date, int price, int capacity, int E_number);
-    void DisplayEvent();
-    void DeleteEvent(int Eventnumber);
+    vector<Event> EventBook; //*2
+public:
+    EventManager(); //*3
+    void CreateEvent();
+    void DisplayEvent(int searchType);
+    void DeleteEvent(int eventNumber);
     void UpdateEvent();
+    //*4
+    string GetEventManagerName(int i);
+    string GetEventManagerType(int i);
+    string GetEventManagerStatus(int i);
+    string GetEventManagerDate(int i);
+    string GetEventManagerLocation(int i);
+    int GetEventManagerPrice(int i);
+    int GetEventManagerCapacity(int i);
+    int GetEventManagerEIN(int i);
 };
 
 
