@@ -47,7 +47,7 @@ int Attendee::getHighestDiscountBasisPoints(int daysBeforeEvent) const {// this 
         points[3] = 500;
     }
 
-    int max_points = 0;
+    int max_points = 0; // only the highest discount is counted
     for (int i = 0; i < 4; i++) {
         if (points[i] > max_points) {
             max_points = points[i];
