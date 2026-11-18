@@ -16,8 +16,6 @@ public:
     Organization(string name, int maxCap);
     void CreateOrg(string Name, int Max); //Inputs the name and the max capacity the user inputs
     void DeleteOrg(); //Removes the organization the user decides
-    string getOrganizationName(); //Showcases the Organization
-    int getOrganizationMax(); //Showcase the Max
     void DisplayOrg(); //Display all Organization 
 };
 

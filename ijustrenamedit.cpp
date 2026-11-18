@@ -51,26 +51,25 @@ void OrgMenu() {
     while (true) {
         cout << "Organization Menu" << endl;
         cout << "1. Create an Organization" << endl;
-        cout << "2. Update an Organization" << endl;
-        cout << "3. Remove an Organization" << endl;
-        cout << "4. Display all Organizations" << endl;
-        cout << "5. Exit" << endl;
+        cout << "2. Remove an Organization" << endl;
+        cout << "3. Display all Organizations" << endl;
+        cout << "4. Exit" << endl;
         cout << "Enter your choice: ";
         if (choice1 == 1) {
             Org->CreateOrg( Name, Max); //Arrows are used due to using vectors to hold the events
             choice1 = 0; //Resets choice back to 0 to select other options
         }
         if (choice1 == 2) {
-            Org->(); //Arrows are used due to using vectors to hold the events
-            choice1 = 0; //Resets choice back to 0 to select other options
-        }
-        if (choice1 == 3) {
             Org->DeleteOrg(); //Arrows are used due to using vectors to hold the events
             choice1 = 0; //Resets choice back to 0 to select other options
         }
-        if (choice1 == 4) {
+        if (choice1 == 3) {
             Org->DisplayOrg(); //Arrows are used due to using vectors to hold the events
             choice1 = 0; //Resets choice back to 0 to select other options
         }
+        if (choice1 == 4) {
+            break;
+        }
+        delete Org; //prevents memory leak
     }
 }

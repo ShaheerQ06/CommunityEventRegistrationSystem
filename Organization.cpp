@@ -19,12 +19,6 @@ void Organization::CreateOrg(string Name, int Max) {
 void Organization::DeleteOrg() {
     cout<<"Enter the name of the Organization organization: "<<endl;
 }
-string Organization::getOrganizationName() {
-    return OrganizationName;
-}
-int Organization::getOrganizationMax() {
-    return OrganizationMax;
-}
 void Organization::DisplayOrg() {
     cout << "  Name:     " << OrganizationName << endl;
     cout << "  Capacity: " << OrganizationMax << endl;
