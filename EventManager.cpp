@@ -1,90 +1,100 @@
+/**
+ *EventManager.cpp:
+ *Implementation file for the EventManager class.
+ *
+ *@author Shaheer Qureshi, Dylan Oliva
+ */
+
 #include "EventManager.h"
 #include <vector>
 #include <iostream>
 #include <string>
+#include "Event.h"
 
+//comments
+//*1 transferred the code block (initializing variables) dylan made in this constructor, into the Event::Event(){} constructor - shaheer
+//*2 removed the parameterized constructor that shaheer made - shaheer
+//*3 my version of name based searching - shaheer
+//*4 couldn't get this code to work with the new format - shaheer
+//*5 made new getter functions for EventManager using Event class getters as they contain all of the private variable we need to 'get' - shaheer
 
 using namespace std;
-EventManager::EventManager() { //Initalizes the function (Dylan)
-    string eventName = " ";
-    string eventType = " ";
-    string eventStatus = " ";
-    string eventDate = " ";
-    string location = " ";
-    int standardPrice = 0;
-    int Maxcapacity = 0;
-    int EIN = 0; // Event identification number
-}
-EventManager::EventManager(string a, string b, string c, string d, string e, int f, int g, int h) { // Shaheer
-    eventName = a;
-    eventType = b;
-    eventStatus = c;
-    location = d;
-    eventDate= e;
-    standardPrice= f;
-    Eventcapacity= g;
-    Eventnumber= h;
-}
-void EventManager::CreateEvent() { //Shaheer - Asks for user info for an event, sends all data into a temporary object, adds that object to a vector
-    int user_input;
+
+EventManager::EventManager() {} //Constructor for the class; initializes (Dylan)
+//*1
+//*2
+
+void EventManager::CreateEvent(){ //asks user info for an event, sends all data into a temporary object, adds that object to a private vector in EventManager
+    int user_input =0;
     do {
         string name, type, status, loc, date;
         int price, capacity, E_number;
+        cin.ignore();
         cout<<"Enter the Name of the event: "<<endl;
-        getline(cin>>ws, name);
+        getline(cin, name, '\n');
         cout<<"Enter the type of the event: "<<endl;
-        cin>>type;
+        getline(cin, type, '\n');
         cout<<"Enter the status of the event: "<<endl;
-        cin>>status;
+        getline(cin, status, '\n');
         cout<<"Enter the location of the event: "<<endl;
-        getline(cin>>ws, loc);
+        getline(cin, loc, '\n');
         cout<<"Enter the date of the event: "<<endl;
-        cin>>date;
+        getline(cin, date, '\n');
         cout<<"Enter the price of the event: "<<endl;
         cin>>price;
         cout<<"Enter the capacity of the event: "<<endl;
         cin>>capacity;
         cout<<"Enter the EIN of the event: "<<endl;
         cin>> E_number;
-        EventManager Event(name, type, status, loc, date, price, capacity, E_number);
-        EventBook.push_back(Event);
-        cout<<"Do you wish to continue?\n"
-              "1.Yes\n"
-              "2.No "<<endl;
-        cin>>user_input;
-        if (user_input != 1 || user_input != 2) {
-            cout << "Error when trying to continue. Please try again." << endl;
-        }
+        Event New_Event(name, type, status, loc, date, price, capacity, E_number);
+        EventBook.push_back(New_Event);
+        do {
+            cout<<"Do you wish to continue?\n"
+             "1.Yes\n"
+             "2.No "<<endl;
+            cin>>user_input;
+        } while(user_input != 1 && user_input != 2);
     } while (user_input != 2);
 }
-void EventManager::DisplayEvent() { //Dylan
+
+void EventManager::DisplayEvent() {
+    //Dylan
     if (EventBook.empty()) {
         cout << "No events to display." << endl;
         return;
     }
-    //Shaheer's Version of name based searching
-
-    /*string searcher;
+    //*3
+    string searcher;
     cout<<"Search: "<<endl;
     getline(cin>>ws, searcher);
+    bool found = false;
     for (size_t i = 0; i < EventBook.size(); i++) {
-        if (searcher == GetEventName(i)) {
-            cout << EventBook[i].eventName << endl;
-            cout << EventBook[i].eventType << endl;
-            cout << EventBook[i].eventStatus << endl;
-            cout << EventBook[i].eventDate << endl;
-            cout << EventBook[i].location << endl;
-            cout << EventBook[i].standardPrice << endl;
-            cout << EventBook[i].Eventcapacity << endl;
-            cout << EventBook[i].Eventnumber << endl;
+        if (searcher == GetEventManagerName(i)) {
+            found = true;
+            cout << "Name: " <<GetEventManagerName(i) << endl;
+            cout << "Type: "<<GetEventManagerType(i) << endl;
+            cout << "Status: "<<GetEventManagerStatus(i) << endl;
+            cout << "Location: "<<GetEventManagerLocation(i) << endl;
+            cout << "Date: "<<GetEventManagerDate(i) << endl;
+            cout << "Price: "<<GetEventManagerPrice(i) << endl;
+            cout << "Capacity: "<<GetEventManagerCapacity(i) << endl;
+            cout << "EIN: "<<GetEventManagerEIN(i) << endl;
+            return;
         }
-        else
-        {
-            cout << "Not found!" << endl;
-        }
-    }*/
+    }
+    if (found == false) {
+        cout<<"Event not found."<<endl;
+    }
+}
+/*4     cout << EventBook[i].eventType << endl;
+        cout << EventBook[i].eventStatus << endl;
+        cout << EventBook[i].eventDate << endl;
+        cout << EventBook[i].location << endl;
+        cout << EventBook[i].standardPrice << endl;
+        cout << EventBook[i].Eventcapacity << endl;
+        cout << EventBook[i].Eventnumber << endl;
 
-    for (const EventManager& e : EventBook) {
+        for (const EventManager& e : EventBook) {
         cout << "Event #" << e.Eventnumber << endl;
         cout << "  Name:     " << e.eventName << endl;
         cout << "  Type:     " << e.eventType << endl;
@@ -93,31 +103,51 @@ void EventManager::DisplayEvent() { //Dylan
         cout << "  Date:     " << e.eventDate << endl;
         cout << "  Price:    " << e.standardPrice << endl;
         cout << "  Capacity: " << e.Eventcapacity << endl;
-    }
-}
+*/
 void EventManager::UpdateEvent() { //Dylan
 
 }
 void EventManager::DeleteEvent(int number) { //Dylan
-    for (auto it = EventBook.begin(); it != EventBook.end(); ++it) {
-        if (it->Eventnumber == number) {
+    /*for (auto it = EventBook.begin(); it != EventBook.end(); ++it) {
+        if (it->eventNumber == number) {
             EventBook.erase(it);
             cout << "Event " << number << " deleted" << endl;
             return;
         }
     }
     cout << "No event with number " << number << " found" << endl;
+    */
 }
-//Shaheer - Getter functions
-string EventManager::GetEventName(int i) {
-    return EventBook[i].eventName;
+//*5
+string EventManager::GetEventManagerName(int i) {
+    string a = EventBook[i].GetEventName();
+    return a;
 }
-string EventManager::GetEventStatus(int i) {
-    return EventBook[i].eventStatus;
+string EventManager::GetEventManagerType(int i) {
+    string a = EventBook[i].GetEventType();
+    return a;
 }
-string EventManager::GetEventDate(int i) {
-    return EventBook[i].eventDate;
+string EventManager::GetEventManagerStatus(int i) {
+    string a = EventBook[i].GetEventStatus();
+    return a;
 }
-string EventManager::GetEventLocation(int i) {
-    return EventBook[i].location;
+string EventManager::GetEventManagerDate(int i) {
+    string a = EventBook[i].GetEventDate();
+    return a;
+}
+string EventManager::GetEventManagerLocation(int i) {
+    string a = EventBook[i].GetEventLocation();
+    return a;
+}
+int EventManager::GetEventManagerPrice(int i) {
+    int a = EventBook[i].GetEventPrice();
+    return a;
+}
+int EventManager::GetEventManagerCapacity(int i) {
+    int a = EventBook[i].GetEventCapacity();
+    return a;
+}
+int EventManager::GetEventManagerEIN(int i) {
+    int a = EventBook[i].GetEventNumber();
+    return a;
 }
