@@ -1,5 +1,5 @@
 /**
- *ijustrenamedit.cpp
+ *Main.cpp
  *Program to manage events & registrations for a Community Event Registration System
  *@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
  */

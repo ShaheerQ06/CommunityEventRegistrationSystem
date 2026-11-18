@@ -3,7 +3,7 @@ project(FinalProject)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(FinalProject ijustrenamedit.cpp
+add_executable(FinalProject Main.cpp
         EventManager.cpp
         EventManager.h
         Event.cpp
