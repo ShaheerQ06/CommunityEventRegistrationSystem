@@ -56,12 +56,12 @@ bool Registration::promoteFromWaitlist(){
 
 double Registration::cancel(){
     if (status==Cancelled){
-        return 0.0;
-    }  //if someone was not registered, no refund
+        return 0.0;// Nothing to return if was not registered
+    }
     double refund=0.0;
     if(status==Registered){
         refund=calculateFinalPrice();
-    } // if someone was registered, will get back what that person paid.
+    }  // Returns only what the person was charged
     status=Cancelled;
     return refund;
 };                    // Cancels it and returns its refund.
