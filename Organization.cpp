@@ -1,65 +1,83 @@
 /**
-*Organization.cpp:
- *Implementation file for the EventManager class.
- *
- *@author Shaheer Qureshi, Dylan Oliva
+ * Organization.cpp:
+ * Implementation file for the Organization class.
+ * @author Final Project Team
  */
 #include "Organization.h"
+#include <iostream>
+#include <sstream>
+#include <stdexcept>
+#include <algorithm>
 using namespace std;
 
-Organization::Organization() { //default constructor
-    OrganizationName = "";
-    OrganizationMax = 0;
+/** Creates an empty organization list. */
+Organization::Organization() : OrganizationMax(0) {}
+/**
+ * Creates an organization with valid details.
+ * @param name Organization name.
+ * @param maxCap Maximum capacity.
+ */
+Organization::Organization(string name, int maxCap)
+    : OrganizationName(name), OrganizationMax(maxCap) {
+    if (name.find_first_not_of(" \t\r\n") == string::npos || maxCap <= 0)
+        throw invalid_argument("Invalid organization name or capacity.");
 }
-Organization::Organization(string name, int maxCap) { //Paramterized constructor
-    OrganizationName = name;
-    OrganizationMax = maxCap;
+/**
+ * Adds a record without copying its organization list.
+ * @param org Organization to add.
+ * @return True if added.
+ */
+bool Organization::addOrg(const Organization& org) {
+    if (org.getOrganizationName().empty() || org.getOrganizationMax() <= 0) return false;
+    for (const Organization& item : OrgBook)
+        if (item.getOrganizationName() == org.getOrganizationName()) return false;
+    OrgBook.emplace_back(org.getOrganizationName(), org.getOrganizationMax());
+    return true;
 }
+/** Reads one organization and checks the input. */
 void Organization::CreateOrg() {
-    int user_input;
-    do {
-        string name;
-        int maxCap;
-        cout << "Enter the name of the Organization: " << endl;
-        getline(cin >> ws, name);
-        cout << "Enter the max capacity of the organization: " << endl;
-        cin >> maxCap;
-        Organization newOrg(name, maxCap); // Create a temporary object and push it into our vector
-        OrgBook.push_back(newOrg); //Push the new Organization we need to our vault OrgBook. Our vault is inside Organzation.h file
-        cout << "Do you wish to continue adding organizations?" << endl;
-        cout << "1. Yes\n 2. No " << endl;
-        cin >> user_input;
-        if (user_input != 1 || user_input != 2) { //Error handling and checking
-            cout << "Invalid choice. Please enter 1 or 2." << endl;
-        }
-    } while (user_input != 2);
-}
-void Organization::DeleteOrg() {
-    if (OrgBook.empty()) { //If our vault OrgBook is empty then you can't delete any organization
-        cout << "No organizations to delete." << endl;
+    string name, line;
+    int maxCap;
+    char extra;
+    cout << "Enter organization name: ";
+    if (!getline(cin >> ws, name)) return;
+    cout << "Enter maximum capacity: ";
+    if (!getline(cin, line)) return;
+    istringstream input(line);
+    if (!(input >> maxCap) || (input >> extra)) {
+        cout << "Invalid capacity.\n";
         return;
     }
-    string targetName;
-    cout << "Enter the name of the Organization you want to remove: " << endl;
-    getline(cin >> ws, targetName); //Includes white space in input
-    for (auto i = OrgBook.begin(); i != OrgBook.end(); ++i) { // Search through the vector using iterators
-        if (i->getOrganizationName() == targetName) { //Instead of EIN you type in the name of the Organzation you want deleted
-            OrgBook.erase(i); // Erase from vector
-            cout << "Organization '" << targetName << "' deleted successfully." << endl;
+    try {
+        if (addOrg(Organization(name, maxCap))) cout << "Organization added.\n";
+        else cout << "Organization already exists.\n";
+    } catch (const invalid_argument& error) {
+        cout << error.what() << '\n';
+    }
+}
+/** Removes the selected organization. */
+void Organization::DeleteOrg() {
+    string name;
+    cout << "Enter organization name: ";
+    if (!getline(cin >> ws, name)) return;
+    for (auto it = OrgBook.begin(); it != OrgBook.end(); ++it) {
+        if (it->getOrganizationName() == name) {
+            OrgBook.erase(it);
+            cout << "Organization removed.\n";
             return;
         }
     }
-    cout << "Organization with name '" << targetName << "' not found." << endl;
+    cout << "Organization not found.\n";
 }
-void Organization::DisplayOrg() {
-    if (OrgBook.empty()) { //If the OrgBook has no organization then it displays its empy
-        cout << "No organizations to display." << endl;
-        return;
-    }
-    cout << "\nCurrent Organizations:" << endl;
-    for (int i = 0; i < OrgBook.size(); ++i) { //Displays the name and max capacity of the group by using the getter functions
-        cout << "Organization #" << (i + 1) << endl;
-        cout << "  Name:     " << OrgBook[i].getOrganizationName() << endl; //Getter function for OrganizationName
-        cout << "  Capacity: " << OrgBook[i].getOrganizationMax() << endl; //Getter function to get the max capacity
-    }
+/** Displays the organization list. */
+void Organization::DisplayOrg() const {
+    if (OrgBook.empty()) cout << "No organizations to display.\n";
+    for (const Organization& org : OrgBook)
+        cout << org.getOrganizationName() << " | Capacity: " << org.getOrganizationMax() << '\n';
 }
+/** @return Organization name. */
+string Organization::getOrganizationName() const { return OrganizationName; }
+/** @return Maximum capacity. */
+int Organization::getOrganizationMax() const { return OrganizationMax; }
+/** @return All organization records. */
+const vector<Organization>& Organization::getOrganizations() const { return OrgBook; }
