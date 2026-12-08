@@ -23,12 +23,12 @@ int main() {
     int mainchoice = 0; //This will let you choose between Creating Events or Creating Organization
     int choice = 0;
     cout<<"Welcome to Event Manager"<<endl;
-    cout<<"1. Create an Organization" << endl;
-    cout<<"2. Create an Event" << endl;
+    cout<<"1. Create an Organization" << endl; //This will call OrgMenu()
+    cout<<"2. Create an Event" << endl; //This will call the long code below
     cout << "Enter choice: ";
     cin >> mainchoice;
     if (mainchoice == 1) {
-        OrgMenu();
+        OrgMenu(); //Look below main to find OrgMenu()
     }
     if (mainchoice == 2) {
         do {
@@ -44,7 +44,7 @@ int main() {
                 choice = 0;
             }
             if (choice == 2) {
-                Event->UpdateEvent();
+                Event->UpdateEvent(); //Allows you to change certain things about your event
                 choice = 0;
             }
             if (choice == 3) {
@@ -55,7 +55,7 @@ int main() {
                 choice = 0;
             }
             if (choice == 4) {
-                cout<<"Do you wish to search by:\n"
+                cout<<"Do you wish to search by:\n" //Uses the EventSearch function
                       "1. Event Name \n"
                       "2. Category \n"
                       "3. Date (MM/DD/YYYY)\n"
@@ -71,9 +71,9 @@ int main() {
     }
     return 0;
 }
-void Orgmenu() {
+void OrgMenu() {
     int choice = 0;
-    Organization Org;
+    Organization Org; //Variable to call the functions from Orgaization.cpp
     cout << "Welcome to Organization Menu" << endl;
     while (true) {
         cout << "\n1. Create an Organization" << endl;
@@ -83,16 +83,16 @@ void Orgmenu() {
         cout << "Enter choice: ";
         cin >> choice;
         if (choice == 1) {
-            Org.CreateOrg();
+            Org.CreateOrg(); //Place the name and max capacity
         }
         if (choice == 2) {
-            Org.DeleteOrg();
+            Org.DeleteOrg(); //Remove an organization from the OrgBook vector
         }
         if (choice == 3) {
-            Org.DisplayOrg();
+            Org.DisplayOrg(); //Display all organizations in OrgBook
         }
         if (choice == 4) {
-            cout << "Returning to Main Menu..." << endl;
+            cout << "Returning to Main Menu..." << endl; //Brings you back to the top of the code "Welcome to Event Manager"
         }
     }
 }

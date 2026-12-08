@@ -14,7 +14,7 @@ private:
 
 public:
     Organization(); //Default constructor
-    Organization(string name, int maxCap);
+    Organization(string name, int maxCap); //Parameterized constructor
     void CreateOrg(); //Inputs the name and the max capacity the user inputs
     void DeleteOrg(); //Removes the organization the user decides
     void DisplayOrg(); //Display all Organization

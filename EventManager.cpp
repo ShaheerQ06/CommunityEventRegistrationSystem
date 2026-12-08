@@ -31,7 +31,7 @@ void EventManager::CreateEvent(){ //asks user info for an event, sends all data 
         int price, capacity, E_number;
         cin.ignore();
         cout<<"Enter the Name of the event: "<<endl;
-        getline(cin, name, '\n');
+        getline(cin, name, '\n'); //Getline will include whitespace in the answer
         cout<<"Enter the type of the event: "<<endl;
         getline(cin, type, '\n');
         cout<<"Enter the status of the event: "<<endl;
@@ -154,38 +154,6 @@ void EventManager::DisplayEvent(int searchType) {
         }
     }
 }
-/*4     cout << EventBook[i].eventType << endl;
-        cout << EventBook[i].eventStatus << endl;
-        cout << EventBook[i].eventDate << endl;
-        cout << EventBook[i].location << endl;
-        cout << EventBook[i].standardPrice << endl;
-        cout << EventBook[i].Eventcapacity << endl;
-        cout << EventBook[i].Eventnumber << endl;
-
-        for (const EventManager& e : EventBook) {
-        cout << "Event #" << e.Eventnumber << endl;
-        cout << "  Name:     " << e.eventName << endl;
-        cout << "  Type:     " << e.eventType << endl;
-        cout << "  Status:   " << e.eventStatus << endl;
-        cout << "  Location: " << e.location << endl;
-        cout << "  Date:     " << e.eventDate << endl;
-        cout << "  Price:    " << e.standardPrice << endl;
-        cout << "  Capacity: " << e.Eventcapacity << endl;
-*/
-void EventManager::UpdateEvent() { //Dylan
-
-}
-void EventManager::DeleteEvent(int number) { //Dylan
-    /*for (auto it = EventBook.begin(); it != EventBook.end(); ++it) {
-        if (it->eventNumber == number) {
-            EventBook.erase(it);
-            cout << "Event " << number << " deleted" << endl;
-            return;
-        }
-    }
-    cout << "No event with number " << number << " found" << endl;
-    */
-}
 //*5
 string EventManager::GetEventManagerName(int i) {
     string a = EventBook[i].GetEventName();
@@ -218,4 +186,36 @@ int EventManager::GetEventManagerCapacity(int i) {
 int EventManager::GetEventManagerEIN(int i) {
     int a = EventBook[i].GetEventNumber();
     return a;
+}
+/*4     cout << EventBook[i].eventType << endl;
+        cout << EventBook[i].eventStatus << endl;
+        cout << EventBook[i].eventDate << endl;
+        cout << EventBook[i].location << endl;
+        cout << EventBook[i].standardPrice << endl;
+        cout << EventBook[i].Eventcapacity << endl;
+        cout << EventBook[i].Eventnumber << endl;
+
+        for (const EventManager& e : EventBook) {
+        cout << "Event #" << e.Eventnumber << endl;
+        cout << "  Name:     " << e.eventName << endl;
+        cout << "  Type:     " << e.eventType << endl;
+        cout << "  Status:   " << e.eventStatus << endl;
+        cout << "  Location: " << e.location << endl;
+        cout << "  Date:     " << e.eventDate << endl;
+        cout << "  Price:    " << e.standardPrice << endl;
+        cout << "  Capacity: " << e.Eventcapacity << endl;
+*/
+void EventManager::UpdateEvent() { //Dylan
+
+}
+void EventManager::DeleteEvent(int number) { //Dylan
+    /*for (auto it = EventBook.begin(); it != EventBook.end(); ++it) {
+        if (it->eventNumber == number) {
+            EventBook.erase(it);
+            cout << "Event " << number << " deleted" << endl;
+            return;
+        }
+    }
+    cout << "No event with number " << number << " found" << endl;
+    */
 }

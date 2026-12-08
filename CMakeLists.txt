@@ -9,4 +9,6 @@ add_executable(FinalProject Main.cpp
         Organization.cpp
         Organization.h
         Attendee.cpp
-        Attendee.h)
+        Attendee.h
+        Event.h
+        Event.cpp)
