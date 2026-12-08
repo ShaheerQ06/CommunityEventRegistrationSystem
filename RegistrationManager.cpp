@@ -1,7 +1,7 @@
 /**
  * RegistrationManager.cpp:
  * Implementation file for event registration management.
- * @author Zawad
+ * @author Zawad Zaman
  */
 #include "RegistrationManager.h"
 #include <iostream>

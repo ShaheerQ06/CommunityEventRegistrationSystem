@@ -1,7 +1,7 @@
 /**
  * Organization.cpp:
  * Implementation file for the Organization class.
- * @author Final Project Team
+ * @author Zawad
  */
 #include "Organization.h"
 #include <iostream>

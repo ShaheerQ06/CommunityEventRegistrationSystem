@@ -1,7 +1,7 @@
 /**
  * RegistrationManager.h:
  * Header file for event registration management.
- * @author Zawad
+ * @author Zawad Zaman
  */
 #ifndef REGISTRATION_MANAGER_H
 #define REGISTRATION_MANAGER_H

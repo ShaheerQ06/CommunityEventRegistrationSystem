@@ -1,7 +1,7 @@
 /**
  * AttendeeManager.h:
  * Header file for attendee management.
- * @author Zawad
+ * @author Zawad Zaman
  */
 #ifndef ATTENDEE_MANAGER_H
 #define ATTENDEE_MANAGER_H

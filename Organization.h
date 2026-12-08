@@ -1,7 +1,7 @@
 /**
  * Organization.h:
  * Header file for the Organization class.
- * @author Final Project Team
+ * @author Zawad
  */
 #ifndef FINALPROJECT_ORGANIZATION_H
 #define FINALPROJECT_ORGANIZATION_H

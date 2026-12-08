@@ -1,7 +1,7 @@
 /**
  * AttendeeManager.cpp:
  * Implementation file for attendee management.
- * @author Zawad
+ * @author Zawad Zaman
  */
 #include "AttendeeManager.h"
 #include <iostream>
