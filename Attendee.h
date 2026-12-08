@@ -3,10 +3,14 @@
  * Header file for the Attendee class in the Community Event Registration System.
  * @author Zawad Zaman
  */
+
 #ifndef ATTENDEE_H
 #define ATTENDEE_H
+
 #include <string>
+
 // Changes: Added documentation comments, moved the include guard above the
+// include, removed unused headers and avoided using namespace std in the header.
 // Added getters for all discount eligibility attributes so that attendee
 // information can be saved and restored without losing discount eligibility.
 
@@ -46,17 +50,20 @@ public:
      * @return The name of the attendee.
      */
     std::string getName() const;
-    //Required to preserve eligibility when saving program state.
+
+    // New getters: Required to preserve eligibility when saving program state.
     /**
      * Determines whether the attendee is a student.
      * @return True if the attendee is a student; otherwise false.
      */
     bool getIsStudent() const;
+
     /**
      * Determines whether the attendee is a senior citizen.
      * @return True if the attendee is a senior citizen; otherwise false.
      */
     bool getIsSenior() const;
+
     /**
      * Determines whether the attendee is an organization member.
      * @return True if the attendee is a member; otherwise false.

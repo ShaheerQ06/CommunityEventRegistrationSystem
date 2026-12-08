@@ -11,7 +11,7 @@ using namespace std;
 
 // Changes: Fixed the refund calculation to use the event date and time.
 // Waitlisted bookings are not charged until promoted. Payment/refund amounts
-// are stored for revenue reports and saving or loading. Added validation and
+// are stored for revenue reports and saving/loading. Added validation and
 // rounding to cents to keep monetary calculations consistent.
 
 /**

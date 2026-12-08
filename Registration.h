@@ -3,8 +3,10 @@
  * Header file for the Registration class.
  * @author Zawad Zaman
  */
+
 #ifndef REGISTRATION_H
 #define REGISTRATION_H
+
 // Changes: Added payment and refund records, a constructor for loading saved
 // registrations, and a cancellation function that follows the refund rules.
 // The initial status now determines whether a booking is waitlisted; the old
