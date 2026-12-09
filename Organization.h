@@ -1,28 +1,46 @@
-
+/**
+ * Organization.h:
+ * Header file for the Organization class.
+ * @author Zawad
+ */
 #ifndef FINALPROJECT_ORGANIZATION_H
 #define FINALPROJECT_ORGANIZATION_H
-#include <iostream>
 #include <string>
 #include <vector>
-using namespace std;
 
+// Fixed organization storage and added functions for loading saved records.
+/** Stores organization details and manages the organization list. */
 class Organization {
 private:
-    string OrganizationName; //Name of the Organization
-    int OrganizationMax; //Max capacity for organization
-    vector<Organization> OrgBook; //Vector to hold all of Organization
-
+    std::string OrganizationName;
+    int OrganizationMax;
+    std::vector<Organization> OrgBook;
 public:
-    Organization(); //Default constructor
-    Organization(string name, int maxCap); //Parameterized constructor
-    void CreateOrg(); //Inputs the name and the max capacity the user inputs
-    void DeleteOrg(); //Removes the organization the user decides
-    void DisplayOrg(); //Display all Organization
-
-    // These functions will allow us to grab what we need for functions above. These are the Getters. 
-    string getOrganizationName() const { return OrganizationName; }
-    int getOrganizationMax() const { return OrganizationMax; }
+    /** Creates an empty organization list. */
+    Organization();
+    /**
+     * Creates an organization.
+     * @param name Organization name.
+     * @param maxCap Maximum capacity.
+     */
+    Organization(std::string name, int maxCap);
+    /** Reads and adds an organization. */
+    void CreateOrg();
+    /** Removes an organization by name. */
+    void DeleteOrg();
+    /** Displays all organizations. */
+    void DisplayOrg() const;
+    /** @return Organization name. */
+    std::string getOrganizationName() const;
+    /** @return Organization capacity. */
+    int getOrganizationMax() const;
+    /**
+     * Adds an organization if its name is unique.
+     * @param org Organization record.
+     * @return True if added.
+     */
+    bool addOrg(const Organization& org);
+    /** @return Organization records for saving. */
+    const std::vector<Organization>& getOrganizations() const;
 };
-
-
-#endif //FINALPROJECT_ORGANIZATION_H
+#endif
