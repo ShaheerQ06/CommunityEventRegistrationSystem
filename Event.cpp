@@ -30,12 +30,13 @@ Event::Event() { //Constructor for the class; initializes - shaheer
    int eventCapacity = 0;
    int eventNumber = 0; // Event identification number
 }
-Event::Event(string a, string b, string c, string d, string e, int f, int g, int h) { //Parameterized constructor for the class - shaheer
+Event::Event(string a, string b, string c, string d, string e, string ST, int f, int g, int h) { //Parameterized constructor for the class - shaheer
    eventName = a;
    eventType = b;
    eventStatus = c;
    location = d;
    eventDate= e;
+   eventStartTime = ST;
    standardPrice= f;
    eventCapacity= g;
    eventNumber= h;
@@ -72,4 +73,5 @@ int Event::GetEventCapacity() {return eventCapacity;}
 *@return private integer attribute eventNumber
 */
 int Event::GetEventNumber() {return eventNumber;}
+
 

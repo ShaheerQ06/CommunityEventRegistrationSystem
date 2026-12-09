@@ -41,6 +41,7 @@ public:
     int GetEventManagerPrice(int i);
     int GetEventManagerCapacity(int i);
     int GetEventManagerEIN(int i);
+    string GetEventManagerStartTime(int i);
 };
 
 

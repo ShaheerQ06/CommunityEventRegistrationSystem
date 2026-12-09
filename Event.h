@@ -31,13 +31,14 @@ class Event {
     int eventCapacity;
     int eventNumber; // Event identification number
     int nextEventNumber; // next number to hand out; never reused after a delete
+    string eventStartTime;
     //*2
 
 
     //*3
 public:
     Event();
-    Event(string a, string b, string c, string d, string e, int f, int g, int h);
+    Event(string a, string b, string c, string d, string e, string ST, int f, int g, int h);
     //*4
     string GetEventName();
     string GetEventType();
@@ -47,6 +48,16 @@ public:
     int GetEventPrice();
     int GetEventCapacity();
     int GetEventNumber();
+    string GetEventStartTime() const { return eventStartTime; }
+
+    void SetEventName(const string& v)     { eventName = v; }
+    void SetEventType(const string& v)     { eventType = v; }
+    void SetEventStatus(const string& v)   { eventStatus = v; }
+    void SetEventLocation(const string& v) { location = v; }
+    void SetEventDate(const string& v)     { eventDate = v; }
+    void SetEventStartTime(const string& v){ eventStartTime = v; }
+    void SetEventPrice(int v)              { standardPrice = v; }
+    void SetEventCapacity(int v)           { eventCapacity = v; }
 };
 
 
