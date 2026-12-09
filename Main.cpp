@@ -16,7 +16,7 @@ using namespace std;
 /**Function main begins with program execution
  *@return The result of program execution
  */
-void OrgMenu();
+void OrgMenu(Organization& Org);
 int main() {
     // Dylan Section
     EventManager* Event = new EventManager();
@@ -75,7 +75,7 @@ int main() {
     delete Event;   // delete once, after the program is done
     return 0;
 }
-void OrgMenu() {
+void OrgMenu(Organization& Org) {
     int choice = 0;
     cout << "Welcome to Organization Menu" << endl;
     while (true) {
