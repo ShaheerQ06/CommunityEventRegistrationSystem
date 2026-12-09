@@ -1,250 +1,221 @@
 /**
- * EventManager.cpp:
- * Implementation file for the EventManager class.
- * @author Shaheer Qureshi, Dylan Oliva
+ *EventManager.cpp:
+ *Implementation file for the EventManager class.
+ *
+ *@author Shaheer Qureshi, Dylan Oliva
  */
+
 #include "EventManager.h"
+#include <vector>
 #include <iostream>
-#include <iomanip>
-#include <sstream>
-#include <limits>
-#include <stdexcept>
-#include <algorithm>
-#include <cctype>
+#include <string>
+#include "Event.h"
+
+//comments
+//*1 transferred the code block (initializing variables) dylan made in this constructor, into the Event::Event(){} constructor - shaheer
+//*2 removed the parameterized constructor that shaheer made - shaheer
+//*3 my version of name based searching - shaheer
+//*4 couldn't get this code to work with the new format - shaheer
+//*5 made new getter functions for EventManager using Event class getters as they contain all of the private variable we need to 'get' - shaheer
+
 using namespace std;
 
-namespace {
-    /**
-     * Reads a nonempty line from the user.
-     * @param prompt Input prompt.
-     * @param value Text entered by the user.
-     * @return False if the input ends.
-     */
-    bool readText(const string& prompt, string& value) {
-        cout << prompt;
-        return static_cast<bool>(getline(cin >> ws, value));
-    }
-    /**
-     * Reads a number without accepting extra characters.
-     * @param prompt Input prompt.
-     * @param value Number entered by the user.
-     * @return True if the input is a valid number.
-     */
-    template <typename T>
-    bool readNumber(const string& prompt, T& value) {
-        string line;
-        if (!readText(prompt, line)) return false;
-        istringstream input(line);
-        char extra;
-        if (!(input >> value) || (input >> extra)) {
-            cout << "Invalid number.\n";
-            return false;
-        }
-        return true;
-    }
-    /**
-     * Converts text to lowercase for searching.
-     * @param value Original text.
-     * @return Lowercase text.
-     */
-    string lowerCase(string value) {
-        transform(value.begin(), value.end(), value.begin(),
-                  [](unsigned char c) { return static_cast<char>(tolower(c)); });
-        return value;
-    }
-    /**
-     * Prints the details of an event.
-     * @param event Event to display.
-     */
-    void printEvent(const Event& event) {
-        cout << "\nName: " << event.GetEventName()
-             << "\nCategory: " << event.GetEventType()
-             << "\nStatus: " << event.GetEventStatus()
-             << "\nLocation: " << event.GetEventLocation()
-             << "\nDate: " << event.GetEventDate()
-             << "\nStarting time: " << event.GetEventTime()
-             << "\nPrice: $" << fixed << setprecision(2) << event.GetEventPrice()
-             << "\nCapacity: " << event.GetEventCapacity()
-             << "\nEIN: " << event.GetEventNumber() << '\n';
-    }
-    /**
-     * Collects event details from the user.
-     * @param number Unique event ID.
-     * @param event Receives the new event details.
-     * @return True if all details are valid.
-     */
-    bool readEvent(int number, Event& event) {
-        string name, type, loc, date, time;
-        int statusChoice, capacity;
-        double price;
-        if (!readText("Enter event name: ", name) ||
-            !readText("Enter category: ", type) ||
-            !readText("Enter location: ", loc) ||
-            !readText("Enter date (MM/DD/YYYY): ", date) ||
-            !readText("Enter starting time (HH:MM): ", time) ||
-            !readNumber("Enter ticket price (0 for free): ", price) ||
-            !readNumber("Enter maximum capacity: ", capacity) ||
-            !readNumber("Status (1. Open, 2. Closed): ", statusChoice)) return false;
-        if (statusChoice != 1 && statusChoice != 2) {
-            cout << "Invalid status.\n";
-            return false;
-        }
-        try {
-            Event candidate(name, type, statusChoice == 1 ? "Open" : "Closed", loc,
-                            date, time, price, capacity, number);
-            if (candidate.HasStarted(std::time(nullptr))) {
-                cout << "Event must be in the future.\n";
-                return false;
-            }
-            event = candidate;
-            return true;
-        } catch (const invalid_argument& error) {
-            cout << error.what() << '\n';
-            return false;
-        }
-    }
+EventManager::EventManager() {} //Constructor for the class; initializes (Dylan)
+//*1
+//*2
+
+void EventManager::CreateEvent(){ //asks user info for an event, sends all data into a temporary object, adds that object to a private vector in EventManager
+    int user_input = 0;
+    do {
+        string name, type, status, loc, date;
+        int price, capacity, E_number;
+        cin.ignore();
+        cout<<"Enter the Name of the event: "<<endl;
+        getline(cin, name, '\n'); //Getline will include whitespace in the answer
+        cout<<"Enter the type of the event: "<<endl;
+        getline(cin, type, '\n');
+        cout<<"Enter the status of the event: "<<endl;
+        getline(cin, status, '\n');
+        cout<<"Enter the location of the event: "<<endl;
+        getline(cin, loc, '\n');
+        cout<<"Enter the date of the event (MM/DD/YYYY): "<<endl;
+        getline(cin, date, '\n');
+        cout<<"Enter the price of the event: "<<endl;
+        cin>>price;
+        cout<<"Enter the capacity of the event: "<<endl;
+        cin>>capacity;
+        cout<<"Enter the EIN of the event: "<<endl;
+        cin>> E_number;
+        Event New_Event(name, type, status, loc, date, price, capacity, E_number);
+        EventBook.push_back(New_Event);
+        do {
+            cout<<"Do you wish to continue?\n"
+             "1.Yes\n"
+             "2.No "<<endl;
+            cin>>user_input;
+        } while(user_input != 1 && user_input != 2);
+    } while (user_input != 2);
 }
 
-/** Starts event IDs at 1. */
-EventManager::EventManager() : nextEventNumber(1) {}
-
-/** @return True if the new event was created. */
-bool EventManager::CreateEvent() {
-    if (nextEventNumber == 0) {
-        cout << "No event IDs remaining.\n";
-        return false;
-    }
-    Event newEvent;
-    if (!readEvent(nextEventNumber, newEvent) || !addEvent(newEvent)) return false;
-    cout << "Event created. EIN: " << newEvent.GetEventNumber() << '\n';
-    return true;
-}
-
-/**
- * Stores an event and advances the next ID, including after loading.
- * @param event Event to store.
- * @return True if the ID was accepted.
- */
-bool EventManager::addEvent(const Event& event) {
-    int number = event.GetEventNumber();
-    if (number <= 0 || findEvent(number) != nullptr) return false;
-    EventBook.push_back(event);
-    if (nextEventNumber != 0 && number >= nextEventNumber)
-        nextEventNumber = number == numeric_limits<int>::max() ? 0 : number + 1;
-    return true;
-}
-
-/**
- * Searches by ID instead of relying on a vector index.
- * @param eventNumber Event ID.
- * @return Event pointer or nullptr.
- */
-const Event* EventManager::findEvent(int eventNumber) const {
-    for (const Event& event : EventBook) {
-        if (event.GetEventNumber() == eventNumber) return &event;
-    }
-    return nullptr;
-}
-
-/**
- * Displays all matching events, not just the first one.
- * @param searchType Field to search, or 5 to list all events.
- */
-void EventManager::DisplayEvent(int searchType) const {
+void EventManager::DisplayEvent(int searchType) {
+    //Dylan
     if (EventBook.empty()) {
-        cout << "No events to display.\n";
+        cout << "No events to display." << endl;
         return;
     }
-    if (searchType < 1 || searchType > 5) {
-        cout << "Invalid search option.\n";
-        return;
-    }
+    //*3
     string searcher;
-    if (searchType != 5 && !readText("Search: ", searcher)) return;
-    searcher = lowerCase(searcher);
-    bool found = false;
-    for (const Event& event : EventBook) {
-        string field;
-        switch (searchType) {
-            case 1: field = event.GetEventName(); break;
-            case 2: field = event.GetEventType(); break;
-            case 3: field = event.GetEventDate(); break;
-            case 4: field = event.GetEventLocation(); break;
+    if (searchType == 1) {
+        cout<<"Search: "<<endl;
+        getline(cin>>ws, searcher);
+        bool found = false;
+        for (size_t i = 0; i < EventBook.size(); i++) {
+            if (searcher == GetEventManagerName(i)) {
+                found = true;
+                cout << "Name: " <<GetEventManagerName(i) << endl;
+                cout << "Type: "<<GetEventManagerType(i) << endl;
+                cout << "Status: "<<GetEventManagerStatus(i) << endl;
+                cout << "Location: "<<GetEventManagerLocation(i) << endl;
+                cout << "Date: "<<GetEventManagerDate(i) << endl;
+                cout << "Price: "<<GetEventManagerPrice(i) << endl;
+                cout << "Capacity: "<<GetEventManagerCapacity(i) << endl;
+                cout << "EIN: "<<GetEventManagerEIN(i) << endl;
+                return;
+            }
         }
-        bool match = searchType == 5 || (searchType == 3 ? field == searcher :
-                     lowerCase(field).find(searcher) != string::npos);
-        if (match) {
-            printEvent(event);
-            found = true;
-        }
-    }
-    if (!found) cout << "No matching events found.\n";
-}
-
-/**
- * Reads new event details and checks the current booking count.
- * @param eventNumber Event ID.
- * @param registeredCount Confirmed bookings.
- * @return True if the event was updated.
- */
-bool EventManager::UpdateEvent(int eventNumber, int registeredCount) {
-    const Event* current = findEvent(eventNumber);
-    if (!current || current->GetEventStatus() == "Cancelled" ||
-        current->GetEventStatus() == "Completed" || current->HasStarted(std::time(nullptr))) {
-        cout << "Event not found or cannot be updated.\n";
-        return false;
-    }
-    printEvent(*current);
-    cout << "Enter the updated details.\n";
-    Event updated;
-    if (!readEvent(eventNumber, updated)) return false;
-    if (!updateEvent(updated, registeredCount)) {
-        cout << "Update rejected. Check the capacity and event status.\n";
-        return false;
-    }
-    cout << "Event updated.\n";
-    return true;
-}
-
-/**
- * Updates the event without changing its ID or overbooking it.
- * @param updated New event details.
- * @param registeredCount Confirmed bookings.
- * @return True if the event was updated.
- */
-bool EventManager::updateEvent(const Event& updated, int registeredCount) {
-    time_t now = std::time(nullptr);
-    if (registeredCount < 0 || updated.GetEventCapacity() < registeredCount ||
-        (updated.GetEventStatus() != "Open" && updated.GetEventStatus() != "Closed")) return false;
-    for (Event& event : EventBook) {
-        if (event.GetEventNumber() == updated.GetEventNumber()) {
-            if (event.GetEventStatus() == "Cancelled" || event.GetEventStatus() == "Completed" ||
-                event.HasStarted(now) || updated.HasStarted(now)) return false;
-            event = updated;
-            return true;
+        if (found == false) {
+            cout<<"Event not found."<<endl;
         }
     }
-    return false;
-}
-
-/**
- * Cancels an event instead of erasing its booking history.
- * @param eventNumber Event ID.
- * @return True if the event was cancelled.
- */
-bool EventManager::CancelEvent(int eventNumber) {
-    for (Event& event : EventBook) {
-        if (event.GetEventNumber() == eventNumber) {
-            if (event.GetEventStatus() == "Cancelled" || event.GetEventStatus() == "Completed" ||
-                event.HasStarted(std::time(nullptr))) return false;
-            event.CancelEvent();
-            return true;
+    if (searchType == 2) {
+        cout<<"Search: "<<endl;
+        getline(cin>>ws, searcher);
+        bool found = false;
+        for (size_t i = 0; i < EventBook.size(); i++) {
+            if (searcher == GetEventManagerType(i)) {
+                found = true;
+                cout << "Name: " <<GetEventManagerName(i) << endl;
+                cout << "Type: "<<GetEventManagerType(i) << endl;
+                cout << "Status: "<<GetEventManagerStatus(i) << endl;
+                cout << "Location: "<<GetEventManagerLocation(i) << endl;
+                cout << "Date: "<<GetEventManagerDate(i) << endl;
+                cout << "Price: "<<GetEventManagerPrice(i) << endl;
+                cout << "Capacity: "<<GetEventManagerCapacity(i) << endl;
+                cout << "EIN: "<<GetEventManagerEIN(i) << endl;
+                return;
+            }
+        }
+        if (found == false) {
+            cout<<"Event not found."<<endl;
         }
     }
-    return false;
+    if (searchType == 3) {
+        cout<<"Search: "<<endl;
+        getline(cin>>ws, searcher);
+        bool found = false;
+        for (size_t i = 0; i < EventBook.size(); i++) {
+            if (searcher == GetEventManagerDate(i)) {
+                found = true;
+                cout << "Name: " <<GetEventManagerName(i) << endl;
+                cout << "Type: "<<GetEventManagerType(i) << endl;
+                cout << "Status: "<<GetEventManagerStatus(i) << endl;
+                cout << "Location: "<<GetEventManagerLocation(i) << endl;
+                cout << "Date: "<<GetEventManagerDate(i) << endl;
+                cout << "Price: "<<GetEventManagerPrice(i) << endl;
+                cout << "Capacity: "<<GetEventManagerCapacity(i) << endl;
+                cout << "EIN: "<<GetEventManagerEIN(i) << endl;
+                return;
+            }
+        }
+        if (found == false) {
+            cout<<"Event not found."<<endl;
+        }
+    }
+    if (searchType == 4) {
+        cout<<"Search: "<<endl;
+        getline(cin>>ws, searcher);
+        bool found = false;
+        for (size_t i = 0; i < EventBook.size(); i++) {
+            if (searcher == GetEventManagerLocation(i)) {
+                found = true;
+                cout << "Name: " <<GetEventManagerName(i) << endl;
+                cout << "Type: "<<GetEventManagerType(i) << endl;
+                cout << "Status: "<<GetEventManagerStatus(i) << endl;
+                cout << "Location: "<<GetEventManagerLocation(i) << endl;
+                cout << "Date: "<<GetEventManagerDate(i) << endl;
+                cout << "Price: "<<GetEventManagerPrice(i) << endl;
+                cout << "Capacity: "<<GetEventManagerCapacity(i) << endl;
+                cout << "EIN: "<<GetEventManagerEIN(i) << endl;
+                return;
+            }
+        }
+        if (found == false) {
+            cout<<"Event not found."<<endl;
+        }
+    }
 }
+//*5
+string EventManager::GetEventManagerName(int i) {
+    string a = EventBook[i].GetEventName();
+    return a;
+}
+string EventManager::GetEventManagerType(int i) {
+    string a = EventBook[i].GetEventType();
+    return a;
+}
+string EventManager::GetEventManagerStatus(int i) {
+    string a = EventBook[i].GetEventStatus();
+    return a;
+}
+string EventManager::GetEventManagerDate(int i) {
+    string a = EventBook[i].GetEventDate();
+    return a;
+}
+string EventManager::GetEventManagerLocation(int i) {
+    string a = EventBook[i].GetEventLocation();
+    return a;
+}
+int EventManager::GetEventManagerPrice(int i) {
+    int a = EventBook[i].GetEventPrice();
+    return a;
+}
+int EventManager::GetEventManagerCapacity(int i) {
+    int a = EventBook[i].GetEventCapacity();
+    return a;
+}
+int EventManager::GetEventManagerEIN(int i) {
+    int a = EventBook[i].GetEventNumber();
+    return a;
+}
+/*4     cout << EventBook[i].eventType << endl;
+        cout << EventBook[i].eventStatus << endl;
+        cout << EventBook[i].eventDate << endl;
+        cout << EventBook[i].location << endl;
+        cout << EventBook[i].standardPrice << endl;
+        cout << EventBook[i].Eventcapacity << endl;
+        cout << EventBook[i].Eventnumber << endl;
 
-/** @return The list of events for reports and saving. */
-const vector<Event>& EventManager::getEvents() const { return EventBook; }
-/** @return The next unused event number. */
-int EventManager::getNextEventNumber() const { return nextEventNumber; }
+        for (const EventManager& e : EventBook) {
+        cout << "Event #" << e.Eventnumber << endl;
+        cout << "  Name:     " << e.eventName << endl;
+        cout << "  Type:     " << e.eventType << endl;
+        cout << "  Status:   " << e.eventStatus << endl;
+        cout << "  Location: " << e.location << endl;
+        cout << "  Date:     " << e.eventDate << endl;
+        cout << "  Price:    " << e.standardPrice << endl;
+        cout << "  Capacity: " << e.Eventcapacity << endl;
+*/
+void EventManager::UpdateEvent() { //Dylan
+
+}
+void EventManager::DeleteEvent(int number) { //Dylan
+    /*for (auto it = EventBook.begin(); it != EventBook.end(); ++it) {
+        if (it->eventNumber == number) {
+            EventBook.erase(it);
+            cout << "Event " << number << " deleted" << endl;
+            return;
+        }
+    }
+    cout << "No event with number " << number << " found" << endl;
+    */
+}
