@@ -297,6 +297,10 @@ void EventManager::UpdateEvent() { //Dylan
     } while (choice != 9);
 }
 void EventManager::DeleteEvent(int number) { //Dylan
+    if (EventBook.empty()) {
+        cout << "No events to delete." << endl;
+        return;
+    }
    for (auto i = EventBook.begin(); i != EventBook.end(); ++i) {
        if (i->GetEventNumber() == number) {
            EventBook.erase(i);

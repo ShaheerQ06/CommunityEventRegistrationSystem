@@ -27,12 +27,14 @@ void Organization::CreateOrg() {
        cin >> maxCap;
        Organization newOrg(name, maxCap); // Create a temporary object and push it into our vector
        OrgBook.push_back(newOrg); //Push the new Organization we need to our vault OrgBook. Our vault is inside Organzation.h file
-       cout << "Do you wish to continue adding organizations?" << endl;
-       cout << "1. Yes\n 2. No " << endl;
-       cin >> user_input;
-       if (user_input != 1 && user_input != 2) { //Error handling and checking
-           cout << "Invalid choice. Please enter 1 or 2." << endl;
-       }
+       do {
+           cout << "Do you wish to continue adding organizations?" << endl;
+           cout << "1. Yes\n 2. No " << endl;
+           cin >> user_input;
+           if (user_input != 1 && user_input != 2) {
+               cout << "Please enter a valid input." << endl;
+           }
+       }while (user_input != 1 && user_input != 2); //Error handling and checking
    } while (user_input != 2);
 }
 void Organization::DeleteOrg() {
