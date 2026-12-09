@@ -11,4 +11,6 @@ add_executable(FinalProject Main.cpp
         Attendee.cpp
         Attendee.h
         Event.h
-        Event.cpp)
+        Event.cpp
+        Money.cpp
+        Money.h)

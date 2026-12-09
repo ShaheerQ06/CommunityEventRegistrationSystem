@@ -32,7 +32,7 @@ EventManager::EventManager() {} //Constructor for the class; initializes (Dylan)
 void EventManager::CreateEvent(Organization& Org){ //asks user info for an event, sends all data into a temporary object, adds that object to a private vector in EventManager
    int user_input = 0;
    do {
-       string name, type, status, loc, date;
+       string name, type, status, loc, date, startTime;
        int price, capacity, E_number;
        cin.ignore();
        cout<<"Enter the Name of the event: "<<endl;
@@ -45,13 +45,15 @@ void EventManager::CreateEvent(Organization& Org){ //asks user info for an event
        getline(cin, loc, '\n');
        cout<<"Enter the date of the event (MM/DD/YYYY): "<<endl;
        getline(cin, date, '\n');
+       cout<<"Enter the start time of the event (e.g. 6:30 PM): "<<endl;
+       getline(cin, startTime, '\n');
        cout<<"Enter the price of the event: "<<endl;
        cin>>price;
        cout<<"Enter the capacity of the event: "<<endl;
        cin>>capacity;
        cout<<"Enter the EIN of the event: "<<endl;
        cin>> E_number;
-       Event New_Event(name, type, status, loc, date, price, capacity, E_number);
+       Event New_Event(name, type, status, loc, date, startTime, price, capacity, E_number);
        EventBook.push_back(New_Event);
        int orgChoice = 0;
        do {
@@ -93,6 +95,7 @@ void EventManager::DisplayEvent(int searchType) {
                cout << "Status: "<<GetEventManagerStatus(i) << endl;
                cout << "Location: "<<GetEventManagerLocation(i) << endl;
                cout << "Date: "<<GetEventManagerDate(i) << endl;
+               cout << "Start Time: "<<GetEventManagerStartTime(i) << endl;
                cout << "Price: "<<GetEventManagerPrice(i) << endl;
                cout << "Capacity: "<<GetEventManagerCapacity(i) << endl;
                cout << "EIN: "<<GetEventManagerEIN(i) << endl;
@@ -115,6 +118,7 @@ void EventManager::DisplayEvent(int searchType) {
                cout << "Status: "<<GetEventManagerStatus(i) << endl;
                cout << "Location: "<<GetEventManagerLocation(i) << endl;
                cout << "Date: "<<GetEventManagerDate(i) << endl;
+               cout << "Start Time: "<<GetEventManagerStartTime(i) << endl;
                cout << "Price: "<<GetEventManagerPrice(i) << endl;
                cout << "Capacity: "<<GetEventManagerCapacity(i) << endl;
                cout << "EIN: "<<GetEventManagerEIN(i) << endl;
@@ -137,6 +141,7 @@ void EventManager::DisplayEvent(int searchType) {
                cout << "Status: "<<GetEventManagerStatus(i) << endl;
                cout << "Location: "<<GetEventManagerLocation(i) << endl;
                cout << "Date: "<<GetEventManagerDate(i) << endl;
+               cout << "Start Time: "<<GetEventManagerStartTime(i) << endl;
                cout << "Price: "<<GetEventManagerPrice(i) << endl;
                cout << "Capacity: "<<GetEventManagerCapacity(i) << endl;
                cout << "EIN: "<<GetEventManagerEIN(i) << endl;
@@ -159,6 +164,7 @@ void EventManager::DisplayEvent(int searchType) {
                cout << "Status: "<<GetEventManagerStatus(i) << endl;
                cout << "Location: "<<GetEventManagerLocation(i) << endl;
                cout << "Date: "<<GetEventManagerDate(i) << endl;
+               cout << "Start Time: "<<GetEventManagerStartTime(i) << endl;
                cout << "Price: "<<GetEventManagerPrice(i) << endl;
                cout << "Capacity: "<<GetEventManagerCapacity(i) << endl;
                cout << "EIN: "<<GetEventManagerEIN(i) << endl;
@@ -203,6 +209,10 @@ int EventManager::GetEventManagerEIN(int i) {
    int a = EventBook[i].GetEventNumber();
    return a;
 }
+string EventManager::GetEventManagerStartTime(int i) {
+    string a = EventBook[i].GetEventStartTime();
+    return a;
+}
 /*4     cout << EventBook[i].eventType << endl;
        cout << EventBook[i].eventStatus << endl;
        cout << EventBook[i].eventDate << endl;
@@ -223,18 +233,77 @@ int EventManager::GetEventManagerEIN(int i) {
        cout << "  Capacity: " << e.Eventcapacity << endl;
 */
 void EventManager::UpdateEvent() { //Dylan
+    if (EventBook.empty()) {
+        cout << "No events to update." << endl;
+        return;
+    }
 
+    int ein;
+    cout << "Enter the EIN of the event to update: " << endl;
+    cin >> ein;
 
+    // find the event
+    int index = -1;
+    for (size_t i = 0; i < EventBook.size(); i++) {
+        if (EventBook[i].GetEventNumber() == ein) {
+            index = i;
+            break;
+        }
+    }
+    if (index == -1) {
+        cout << "No event with number " << ein << " found" << endl;
+        return;
+    }
+
+    Event& e = EventBook[index];   // reference, so changes are saved in the vector
+    int choice = 0;
+    do {
+        cout << "\nWhat would you like to update?\n"
+                "1. Name\n"
+                "2. Type\n"
+                "3. Status\n"
+                "4. Location\n"
+                "5. Date (MM/DD/YYYY)\n"
+                "6. Start Time\n"
+                "7. Price\n"
+                "8. Capacity\n"
+                "9. Exit" << endl;
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        string text;
+        int number;
+        if (choice >= 1 && choice <= 6) {
+            cout << "Enter the new value: " << endl;
+            getline(cin >> ws, text);
+            if (choice == 1) e.SetEventName(text);
+            else if (choice == 2) e.SetEventType(text);
+            else if (choice == 3) e.SetEventStatus(text);
+            else if (choice == 4) e.SetEventLocation(text);
+            else if (choice == 5) e.SetEventDate(text);
+            else if (choice == 6) e.SetEventStartTime(text);
+            cout << "Updated." << endl;
+        }
+        else if (choice == 7 || choice == 8) {
+            cout << "Enter the new value: " << endl;
+            cin >> number;
+            if (choice == 7) e.SetEventPrice(number);
+            else e.SetEventCapacity(number);
+            cout << "Updated." << endl;
+        }
+        else if (choice != 9) {
+            cout << "Invalid choice." << endl;
+        }
+    } while (choice != 9);
 }
 void EventManager::DeleteEvent(int number) { //Dylan
-   /*for (auto it = EventBook.begin(); it != EventBook.end(); ++it) {
-       if (it->eventNumber == number) {
-           EventBook.erase(it);
+   for (auto i = EventBook.begin(); i != EventBook.end(); ++i) {
+       if (i->GetEventNumber() == number) {
+           EventBook.erase(i);
            cout << "Event " << number << " deleted" << endl;
            return;
        }
    }
    cout << "No event with number " << number << " found" << endl;
-   */
 }
 
