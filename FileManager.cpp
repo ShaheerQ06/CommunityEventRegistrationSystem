@@ -13,6 +13,7 @@
 #include <utility>
 using namespace std;
 
+// Clear section labels and column headings; older files can still be loaded.
 // Quoted strings keep names and locations with spaces intact.
 namespace {
     /**
@@ -27,6 +28,20 @@ namespace {
         if (!(input >> section >> count) || section != expected || count < 0)
             throw runtime_error("Invalid " + expected + " section.");
         return count;
+    }
+    /**
+     * Checks the column headings in the new file format.
+     * @param input Data file stream.
+     * @param count Number of records.
+     * @param heading Expected column headings.
+     */
+    void readHeading(istream& input, int count, const string& heading) {
+        if (count == 0) return;
+        string line;
+        if (!getline(input >> ws, line))
+            throw runtime_error("Missing column headings.");
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (line != heading) throw runtime_error("Invalid column headings.");
     }
     /**
      * Checks a saved Boolean value.
@@ -54,27 +69,35 @@ bool FileManager::saveData(const AttendeeManager& attendees, const EventManager&
         ofstream out(temp);
         if (!out) throw runtime_error("Cannot open temporary data file.");
         out << setprecision(numeric_limits<double>::max_digits10);
-        out << "EVENT_SYSTEM_V1\n";
-        out << "ORGANIZATIONS " << organizations.getOrganizations().size() << '\n';
+        out << "Community Event Registration System\n\n";
+        out << "Organizations: " << organizations.getOrganizations().size() << '\n';
+        if (!organizations.getOrganizations().empty())
+            out << "Name | Capacity\n";
         for (const Organization& org : organizations.getOrganizations())
             out << quoted(org.getOrganizationName()) << ' ' << org.getOrganizationMax() << '\n';
-        out << "ATTENDEES " << attendees.getAttendees().size() << '\n';
+        out << "\nAttendees: " << attendees.getAttendees().size() << '\n';
+        if (!attendees.getAttendees().empty())
+            out << "ID | Name | Student | Senior | Member | Active\n";
         for (const Attendee& a : attendees.getAttendees())
             out << a.getId() << ' ' << quoted(a.getName()) << ' ' << a.getIsStudent() << ' '
                 << a.getIsSenior() << ' ' << a.getIsMember() << ' ' << a.getIsActive() << '\n';
-        out << "EVENTS " << events.getEvents().size() << '\n';
+        out << "\nEvents: " << events.getEvents().size() << '\n';
+        if (!events.getEvents().empty())
+            out << "ID | Name | Category | Status | Location | Date | Time | Price | Capacity\n";
         for (const Event& e : events.getEvents())
             out << e.GetEventNumber() << ' ' << quoted(e.GetEventName()) << ' '
                 << quoted(e.GetEventType()) << ' ' << quoted(e.GetEventStatus()) << ' '
                 << quoted(e.GetEventLocation()) << ' ' << quoted(e.GetEventDate()) << ' '
                 << quoted(e.GetEventTime()) << ' ' << e.GetEventPrice() << ' ' << e.GetEventCapacity() << '\n';
-        out << "REGISTRATIONS " << registrations.getRegistrations().size() << '\n';
+        out << "\nRegistrations: " << registrations.getRegistrations().size() << '\n';
+        if (!registrations.getRegistrations().empty())
+            out << "Booking ID | Attendee ID | Event ID | Price | Discount (basis points) | Status (0 registered, 1 waitlisted, 2 cancelled) | Paid | Refund\n";
         for (const Registration& r : registrations.getRegistrations())
             out << r.getRegistrationId() << ' ' << r.getAttendeeId() << ' ' << r.getEventNumber() << ' '
                 << r.getTicketPrice() << ' ' << r.getDiscountBasisPoints() << ' '
                 << static_cast<int>(r.getStatus()) << ' ' << r.getAmountPaid() << ' '
                 << r.getRefundAmount() << '\n';
-        out << "END\n";
+        out << "\nEnd of records\n";
         out.close();
         if (!out) throw runtime_error("Could not finish writing data.");
         filesystem::rename(temp, fileName);
@@ -99,14 +122,19 @@ bool FileManager::loadData(AttendeeManager& attendees, EventManager& events,
         if (!filesystem::exists(fileName)) return true;
         ifstream in(fileName);
         string header;
-        if (!(in >> header) || header != "EVENT_SYSTEM_V1")
+        if (!getline(in, header))
+            throw runtime_error("Cannot read data file.");
+        if (!header.empty() && header.back() == '\r') header.pop_back();
+        const bool legacy = header == "EVENT_SYSTEM_V1";
+        if (!legacy && header != "Community Event Registration System")
             throw runtime_error("Cannot read data file or unsupported format.");
         // Load into temporary managers so a bad file cannot replace working data.
         Organization savedOrganizations;
         AttendeeManager savedAttendees;
         EventManager savedEvents;
         RegistrationManager savedRegistrations;
-        int count = readCount(in, "ORGANIZATIONS");
+        int count = readCount(in, legacy ? "ORGANIZATIONS" : "Organizations:");
+        if (!legacy) readHeading(in, count, "Name | Capacity");
         for (int i = 0; i < count; ++i) {
             string name;
             int capacity;
@@ -114,7 +142,8 @@ bool FileManager::loadData(AttendeeManager& attendees, EventManager& events,
                 !savedOrganizations.addOrg(Organization(name, capacity)))
                 throw runtime_error("Invalid organization record.");
         }
-        count = readCount(in, "ATTENDEES");
+        count = readCount(in, legacy ? "ATTENDEES" : "Attendees:");
+        if (!legacy) readHeading(in, count, "ID | Name | Student | Senior | Member | Active");
         for (int i = 0; i < count; ++i) {
             int id, student, senior, member, active;
             string name;
@@ -123,7 +152,8 @@ bool FileManager::loadData(AttendeeManager& attendees, EventManager& events,
                 !savedAttendees.addAttendee(Attendee(id, name, student, senior, member, active)))
                 throw runtime_error("Invalid attendee record.");
         }
-        count = readCount(in, "EVENTS");
+        count = readCount(in, legacy ? "EVENTS" : "Events:");
+        if (!legacy) readHeading(in, count, "ID | Name | Category | Status | Location | Date | Time | Price | Capacity");
         for (int i = 0; i < count; ++i) {
             int id, capacity;
             double price;
@@ -133,7 +163,8 @@ bool FileManager::loadData(AttendeeManager& attendees, EventManager& events,
                 !savedEvents.addEvent(Event(name, type, status, loc, date, time, price, capacity, id)))
                 throw runtime_error("Invalid event record.");
         }
-        count = readCount(in, "REGISTRATIONS");
+        count = readCount(in, legacy ? "REGISTRATIONS" : "Registrations:");
+        if (!legacy) readHeading(in, count, "Booking ID | Attendee ID | Event ID | Price | Discount (basis points) | Status (0 registered, 1 waitlisted, 2 cancelled) | Paid | Refund");
         for (int i = 0; i < count; ++i) {
             int id, attendee, event, discount, status;
             double price, paid, refund;
@@ -146,7 +177,10 @@ bool FileManager::loadData(AttendeeManager& attendees, EventManager& events,
                 throw runtime_error("Invalid booking reference or capacity.");
         }
         string end, extra;
-        if (!(in >> end) || end != "END" || (in >> extra) || !in.eof())
+        if (!getline(in >> ws, end))
+            throw runtime_error("Missing end of records.");
+        if (!end.empty() && end.back() == '\r') end.pop_back();
+        if (end != (legacy ? "END" : "End of records") || (in >> extra) || !in.eof())
             throw runtime_error("Incomplete data file or extra records.");
         // Managers recover the next IDs and waitlist order from saved records.
         organizations = move(savedOrganizations);
