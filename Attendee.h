@@ -2,8 +2,11 @@
 #include <string>
 using namespace std;
 
+
 #ifndef ATTENDEE_H
 #define ATTENDEE_H
+
+
 
 
 class Attendee {
@@ -15,6 +18,7 @@ private:
     bool isMember;      // True if a member of the event organization
     bool isActive;      // False if the attendee has been deactivated
 
+
 public:
     Attendee(int id, const string& attendeeName, bool student, bool senior, bool member, bool activate); // Creates an attendee and sets their information.
     int getId() const; // Returns this attendee's ID.
@@ -24,4 +28,6 @@ public:
     void deactivate(); // Marks the attendee inactive while preserving their booking history.
 };
 
+
 #endif
+

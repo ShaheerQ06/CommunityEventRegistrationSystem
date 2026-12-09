@@ -1,4 +1,5 @@
 
+
 #ifndef FINALPROJECT_ORGANIZATION_H
 #define FINALPROJECT_ORGANIZATION_H
 #include <iostream>
@@ -6,11 +7,14 @@
 #include <vector>
 using namespace std;
 
+
 class Organization {
 private:
     string OrganizationName; //Name of the Organization
     int OrganizationMax; //Max capacity for organization
     vector<Organization> OrgBook; //Vector to hold all of Organization
+    vector<int> EventEINs;
+
 
 public:
     Organization(); //Default constructor
@@ -18,11 +22,22 @@ public:
     void CreateOrg(); //Inputs the name and the max capacity the user inputs
     void DeleteOrg(); //Removes the organization the user decides
     void DisplayOrg(); //Display all Organization
+    bool HasOrgs() const { return !OrgBook.empty(); }
 
-    // These functions will allow us to grab what we need for functions above. These are the Getters. 
+
+    // These functions will allow us to grab what we need for functions above. These are the Getters.
     string getOrganizationName() const { return OrganizationName; }
     int getOrganizationMax() const { return OrganizationMax; }
+
+
+    //This is for vector<int> EventEINs
+    int GetOrgCount() const { return OrgBook.size(); }
+    void ListOrgs() const;
+    void AddEventToOrg(int orgIndex, int ein);
 };
 
 
+
+
 #endif //FINALPROJECT_ORGANIZATION_H
+

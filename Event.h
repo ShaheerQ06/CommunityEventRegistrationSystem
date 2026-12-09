@@ -1,20 +1,24 @@
 /**
 *Event.h:
- *Header file for the Event class.
- *
- *@author Shaheer Qureshi, Dylan Oliva
- */
+*Header file for the Event class.
+*
+*@author Shaheer Qureshi, Dylan Oliva
+*/
+
 
 #ifndef FINALPROJECT_EVENT_H
 #define FINALPROJECT_EVENT_H
 #include <string>
+
 
 //*1 new class; allows using event datatype for vector & isolates code to avoid sandwiching of code - shaheer
 //*2 cant make out what this variable is for - shaheer
 //*3 constructor & parameterized constructor to allow for dynamically stored objects in a vector - shaheer
 //*4 getters initialized; moved from EventManager header file - shaheer
 
+
 using namespace std;
+
 
 //*1
 class Event {
@@ -28,6 +32,7 @@ class Event {
     int eventNumber; // Event identification number
     int nextEventNumber; // next number to hand out; never reused after a delete
     //*2
+
 
     //*3
 public:
@@ -44,4 +49,6 @@ public:
     int GetEventNumber();
 };
 
+
 #endif //FINALPROJECT_EVENT_H
+
