@@ -9,13 +9,13 @@
 using namespace std;
 
 
-Attendee::Attendee(int id, const string& attendeeName, bool student, bool senior, bool member, bool activate) {
-    attendeeId = id;
+Attendee::Attendee(const string& attendeeName, bool student, bool senior, bool member, string& organizationName) {
+    //attendeeId = id;
     name = attendeeName;
     isStudent = student;
     isSenior = senior;
     isMember = member;
-    isActive = activate;
+    //isActive = activate;
 };
 
 

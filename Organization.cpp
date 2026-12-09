@@ -52,6 +52,45 @@ void Organization::DeleteOrg() {
    }
    cout << "Organization with name '" << targetName << "' not found." << endl;
 }
+void Organization::RegisterAttendee() {
+    if (OrgBook.empty()) {
+        cout << "No organizations to register with." << endl;
+        return;
+    }
+    int user_input = 0;
+    string name;
+    bool senior = false , student =false , member = false;
+        cin.ignore();
+        while (user_input < 1 && user_input > 3) {
+            cout<<"Enter your name: "<<endl;
+            getline(cin, name, '\n'); //Getline will include whitespace in the answer
+            cout << "Select your qualification from the following list:" << endl;
+            cout << "1. Senior Citizen  \n"
+                    "2. Student"
+                    "3. Neither" << endl;
+            switch (user_input) {
+                case 1:
+                    senior = true;
+                    break;
+                case 2:
+                    student = true;
+                    break;
+                default:
+                    break;
+            }
+        }
+        int orgChoice = 0;
+        do {
+            cout << "Which organization are you registering with?" << endl;
+            ListOrgs();
+            cout << "Enter number: ";
+            cin >> orgChoice;
+        } while (orgChoice < 1 || orgChoice > GetOrgCount());
+    string selectedOrgName = OrgBook[orgChoice - 1].getOrganizationName();
+    Attendee person(name, student, senior, member, selectedOrgName);
+    People.push_back(person);
+}
+
 void Organization::DisplayOrg() {
    if (OrgBook.empty()) { //If the OrgBook has no organization then it displays its empy
        cout << "No organizations to display." << endl;

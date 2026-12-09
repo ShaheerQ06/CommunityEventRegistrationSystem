@@ -5,6 +5,8 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include "Attendee.h"
+
 using namespace std;
 
 
@@ -14,6 +16,7 @@ private:
     int OrganizationMax; //Max capacity for organization
     vector<Organization> OrgBook; //Vector to hold all of Organization
     vector<int> EventEINs;
+    vector<Attendee> People;
 
 
 public:
@@ -23,6 +26,7 @@ public:
     void DeleteOrg(); //Removes the organization the user decides
     void DisplayOrg(); //Display all Organization
     bool HasOrgs() const { return !OrgBook.empty(); }
+    void RegisterAttendee();
 
 
     // These functions will allow us to grab what we need for functions above. These are the Getters.

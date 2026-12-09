@@ -1,10 +1,12 @@
-#include <iostream>
-#include <string>
-using namespace std;
-
 
 #ifndef ATTENDEE_H
 #define ATTENDEE_H
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
 
 
 
@@ -17,10 +19,12 @@ private:
     bool isSenior;      // True if eligible for the senior discount
     bool isMember;      // True if a member of the event organization
     bool isActive;      // False if the attendee has been deactivated
+    string orgName;
+
 
 
 public:
-    Attendee(int id, const string& attendeeName, bool student, bool senior, bool member, bool activate); // Creates an attendee and sets their information.
+    Attendee(const string& attendeeName, bool student, bool senior, bool member, string& organizationName); // Creates an attendee and sets their information.
     int getId() const; // Returns this attendee's ID.
     string getName() const;    // Returns this attendee's name.
     bool getIsActive() const;    // Returns whether the attendee is active.
