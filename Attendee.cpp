@@ -80,3 +80,5 @@ void Attendee::deactivate() {
     isActive = false;   //deactivates an attendee's account
 };
 
+string Attendee::getAttendeeName() { return name; }
+

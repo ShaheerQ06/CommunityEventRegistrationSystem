@@ -29,7 +29,7 @@ void Organization::CreateOrg() {
        OrgBook.push_back(newOrg); //Push the new Organization we need to our vault OrgBook. Our vault is inside Organzation.h file
        do {
            cout << "Do you wish to continue adding organizations?" << endl;
-           cout << "1. Yes\n 2. No " << endl;
+           cout << "1. Yes\n2. No " << endl;
            cin >> user_input;
            if (user_input != 1 && user_input != 2) {
                cout << "Please enter a valid input." << endl;
@@ -63,13 +63,14 @@ void Organization::RegisterAttendee() {
     string name;
     bool senior = false , student =false , member = false;
         cin.ignore();
-        while (user_input < 1 && user_input > 3) {
-            cout<<"Enter your name: "<<endl;
-            getline(cin, name, '\n'); //Getline will include whitespace in the answer
+        cout<<"Enter your name: "<<endl;
+        getline(cin, name, '\n');
+        while (user_input < 1 || user_input > 3) {
             cout << "Select your qualification from the following list:" << endl;
             cout << "1. Senior Citizen  \n"
-                    "2. Student"
+                    "2. Student\n"
                     "3. Neither" << endl;
+            cin >> user_input;
             switch (user_input) {
                 case 1:
                     senior = true;
@@ -95,6 +96,26 @@ void Organization::RegisterAttendee() {
     People.push_back(person);
 }
 
+void Organization::RemoveAttendee() {
+    if (People.empty()) {
+        cout << "No Attendees to remove." << endl;
+        return;
+    }
+    string checkName;
+    cout << "Enter the name of the attendee to remove: " << endl;
+    getline(cin, checkName, '\n');
+    for (auto i = People.begin(); i != People.end(); ++i) {
+        if (i->getAttendeeName() == checkName) {
+            People.erase(i);
+            cout << "Attendee " << checkName << " removed." << endl;
+            return;
+        }
+    }
+
+    cout << "No attendee named '" << checkName << "' found" << endl;
+}
+}
+
 void Organization::DisplayOrg() {
    if (OrgBook.empty()) { //If the OrgBook has no organization then it displays its empy
        cout << "No organizations to display." << endl;
@@ -103,11 +124,11 @@ void Organization::DisplayOrg() {
    cout << "\nCurrent Organizations:" << endl;
    for (int i = 0; i < OrgBook.size(); ++i) { //Displays the name and max capacity of the group by using the getter functions
        cout << "Organization #" << (i + 1) << endl;
-       cout << "  Name:     " << OrgBook[i].getOrganizationName() << endl; //Getter function for OrganizationName
-       cout << "  Capacity: " << OrgBook[i].getOrganizationMax() << endl; //Getter function to get the max capacity
-       cout << "  Events (EIN): ";
+       cout << "Name:     " << OrgBook[i].getOrganizationName() << endl; //Getter function for OrganizationName
+       cout << "Capacity: " << OrgBook[i].getOrganizationMax() << endl; //Getter function to get the max capacity
+       cout << "Events (EIN): ";
        if (OrgBook[i].EventEINs.empty()) {
-           cout << "none";
+           cout << "None";
        }
        for (int ein : OrgBook[i].EventEINs) {
            cout << ein << " ";

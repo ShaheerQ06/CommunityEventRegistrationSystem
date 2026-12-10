@@ -311,6 +311,7 @@ void EventManager::DeleteEvent() { //Dylan (Shaheer removed int number)
            return;
        }
    }
+
    cout << "No event with number " << EIN << " found" << endl;
 }
 

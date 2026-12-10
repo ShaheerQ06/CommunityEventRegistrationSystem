@@ -34,7 +34,8 @@ int main() {
        cout << "\nWelcome to Event Manager" << endl;
        cout << "1. Manage Organizations" << endl;
        cout << "2. Manage Events" << endl;
-       cout << "3. Quit" << endl;
+       cout << "3. Manage Attendees" << endl;
+       cout << "4. Quit" << endl;
        cout << "Enter choice: ";
        cin >> mainchoice;
 
@@ -45,7 +46,7 @@ int main() {
        else if (mainchoice == 2) {
            if (!Org.HasOrgs()) {
                cout << "Before you can create an event you need to create an organization" << endl;
-               cout << "Back to the Main Menu" << endl;
+               cout << "Back to the Main Menu..." << endl;
                continue;   // skips the event menu and returns to "Welcome to Event Manager"
            }
            do {
@@ -82,10 +83,13 @@ int main() {
                }
            } while (choice != 5);
        }
-       else if (mainchoice != 3) {
+       else if (mainchoice == 3) {
+           Org.RegisterAttendee();
+       }
+       else if (mainchoice != 4) {
            cout << "Error wrong choice" << endl;
        }
-   } while (mainchoice != 3);
+   } while (mainchoice != 4);
 
 
    delete Event;   // delete once, after the program is done

@@ -27,6 +27,7 @@ public:
     void DisplayOrg(); //Display all Organization
     bool HasOrgs() const { return !OrgBook.empty(); }
     void RegisterAttendee();
+    void RemoveAttendee();
 
 
     // These functions will allow us to grab what we need for functions above. These are the Getters.
