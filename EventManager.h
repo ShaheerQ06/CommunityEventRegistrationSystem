@@ -12,6 +12,7 @@
 #include <vector>
 #include "Event.h"
 #include "Organization.h"
+#include "Money.h"
 
 
 //*1 removed private member variables as we now have them in Event class - shaheer
@@ -19,19 +20,19 @@
 //are not lost as this private variable stores them) - shaheer
 //*3 the constructor for this event remains of course - shaheer
 //*4 getter functions for the vector/objects - shaheer
-
-
 using namespace std;
 //*1
 class EventManager {
 private:
     vector<Event> EventBook; //*2
+    Money Ledger;
 public:
     EventManager(); //*3
     void CreateEvent(Organization& Org); //Creates the Event
     void DisplayEvent(int searchType); //Display all events
     void DeleteEvent(); //Deletes an event due to event number
     void UpdateEvent(); //Update certain portions of the vent
+    void DisplayAttendeeEvents(const vector<Attendee>& attendeeList); //Display all events attendees are registered for
     //*4
     string GetEventManagerName(int i);
     string GetEventManagerType(int i);
@@ -45,6 +46,11 @@ public:
 
     void RegisterAttendee(const std::vector<Attendee>& attendeeList);
     void RemoveAttendee();
+
+    void DisplayRevenue();
+
+    void SaveToFile(ostream& out, const vector<Attendee>& people);
+    void LoadFromFile(istream& in, const vector<Attendee>& people);
 };
 
 #endif //FINALPROJECT_EVENTMANAGER_H

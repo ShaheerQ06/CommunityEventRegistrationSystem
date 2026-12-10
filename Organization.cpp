@@ -5,6 +5,11 @@
 *@author Shaheer Qureshi, Dylan Oliva
 */
 #include "Organization.h"
+#include <iostream>
+#include <string>
+#include <vector>
+#include "Attendee.h"
+#include "EventManager.h"
 using namespace std;
 
 
@@ -149,9 +154,62 @@ void Organization::AddEventToOrg(int orgIndex, int ein) {
    OrgBook[orgIndex].EventEINs.push_back(ein);
 }
 
-int Organization::getTotalPeople() { return totalPeople; }
+int Organization::getTotalPeople() {
+    return totalPeople;
+}
 
-const vector<Attendee>& Organization::GetAttendees() const { return People; }
+const vector<Attendee>& Organization::GetAttendees() const {
+    return People;
+}
+
+void Organization::SaveToFile(ostream& out) {
+    // organizations
+    out << OrgBook.size() << "\n";
+    for (const Organization& o : OrgBook) {
+        out << o.OrganizationName << "\n";
+        out << o.OrganizationMax << " " << o.EventEINs.size();
+        for (int ein : o.EventEINs) {
+            out << " " << ein;
+        }
+        out << "\n";
+    }
+    // attendees (each Attendee writes its own record)
+    const vector<Attendee>& list = GetAttendees();
+    out << list.size() << "\n";
+    for (const Attendee& a : list) {
+        a.SaveToFile(out);
+    }
+}
+
+void Organization::LoadFromFile(istream& in) {
+    // organizations
+    OrgBook.clear();
+    int count;
+    in >> count;
+    in.ignore();                         // skip the newline after the number
+    for (int i = 0; i < count; i++) {
+        string name;
+        int maxCap, einCount;
+        getline(in, name);
+        in >> maxCap >> einCount;
+        Organization o(name, maxCap);
+        for (int j = 0; j < einCount; j++) {
+            int ein;
+            in >> ein;
+            o.EventEINs.push_back(ein);
+        }
+        in.ignore();
+        OrgBook.push_back(o);
+    }
+    // attendees
+    People.clear();//This was grabbed from line 16 in Organization.h
+    int attCount;
+    in >> attCount;
+    in.ignore();
+    for (int i = 0; i < attCount; i++) {
+        People.push_back(Attendee::LoadFromFile(in));
+    }
+}
 
 
 

@@ -15,7 +15,7 @@ private:
     int OrganizationMax; //Max capacity for organization
     vector<Organization> OrgBook; //Vector to hold all of Organization
     vector<int> EventEINs;
-    vector<Attendee> People;
+    vector<Attendee> People; //Used in loading and saving data
     int totalPeople = 0;
 
 public:
@@ -39,6 +39,9 @@ public:
 
     int getTotalPeople();
     const vector<Attendee>& GetAttendees() const;
+
+    void SaveToFile(ostream& out);
+    void LoadFromFile(istream& in);
 };
 
 #endif //FINALPROJECT_ORGANIZATION_H

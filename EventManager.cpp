@@ -17,7 +17,6 @@
 //*1 transferred the code block (initializing variables) dylan made in this constructor, into the Event::Event(){} constructor - shaheer
 //*2 removed the parameterized constructor that shaheer made - shaheer
 //*3 my version of name based searching - shaheer
-//*4 couldn't get this code to work with the new format - shaheer
 //*5 made new getter functions for EventManager using Event class getters as they contain all of the private variable we need to 'get' - shaheer
 
 using namespace std;
@@ -232,25 +231,6 @@ string EventManager::GetEventManagerStartTime(int i) {
     string a = EventBook[i].GetEventStartTime();
     return a;
 }
-/*4     cout << EventBook[i].eventType << endl;
-       cout << EventBook[i].eventStatus << endl;
-       cout << EventBook[i].eventDate << endl;
-       cout << EventBook[i].location << endl;
-       cout << EventBook[i].standardPrice << endl;
-       cout << EventBook[i].Eventcapacity << endl;
-       cout << EventBook[i].Eventnumber << endl;
-
-
-       for (const EventManager& e : EventBook) {
-       cout << "Event #" << e.Eventnumber << endl;
-       cout << "  Name:     " << e.eventName << endl;
-       cout << "  Type:     " << e.eventType << endl;
-       cout << "  Status:   " << e.eventStatus << endl;
-       cout << "  Location: " << e.location << endl;
-       cout << "  Date:     " << e.eventDate << endl;
-       cout << "  Price:    " << e.standardPrice << endl;
-       cout << "  Capacity: " << e.Eventcapacity << endl;
-*/
 void EventManager::UpdateEvent() { //Dylan
     if (EventBook.empty()) {
         cout << "No events to update." << endl;
@@ -401,9 +381,10 @@ void EventManager::RegisterAttendee(const vector<Attendee>& attendeeList) {
 
     int discountBps = selectedAttendee.getHighestDiscountBasisPoints(daysBeforeEvent);
     double discountPercent = discountBps / 100.0;
-    double finalPrice = e.GetEventPrice() * (1.0 - discountBps / 10000.0);
+    double finalPrice = Ledger.CalculatePrice(e.GetEventPrice(), discountBps);        // <-- CHANGED (was e.GetEventPrice() * (1.0 - discountBps / 10000.0))
 
     e.AddAttendee(selectedAttendee);
+    Ledger.RecordPayment(selectedAttendee.getName(), e.GetEventNumber(), finalPrice); // <-- NEW
 
     cout << "\nRegistration confirmed!" << endl;
     cout << "Attendee: " << selectedAttendee.getName() << endl;
@@ -472,11 +453,18 @@ void EventManager::RemoveAttendee() {
             cin >> choice;
         } while (choice < 1 || choice > e.GetRegisteredCount());
 
+        int daysBefore;                                                      // <-- NEW
+        cout << "How many days before the event is this cancellation? ";    // <-- NEW
+        cin >> daysBefore;                                                   // <-- NEW
+
         string removedName, promotedName;
         if (e.RemoveRegisteredAttendee(choice - 1, removedName, promotedName)) {
             cout << removedName << " has been removed from " << e.GetEventName() << "." << endl;
+            double refund = Ledger.ProcessRefund(removedName, e.GetEventNumber(), daysBefore);   // <-- NEW
+            cout << "Refund: $" << refund << endl;                                               // <-- NEW
             if (!promotedName.empty()) {
                 cout << promotedName << " was automatically moved from the waitlist to registered." << endl;
+                Ledger.RecordPayment(promotedName, e.GetEventNumber(), e.GetEventPrice());       // <-- NEW
             }
             cout << "Spots: " << e.GetRegisteredCount() << "/" << e.GetEventCapacity() << endl;
         }
@@ -500,4 +488,147 @@ void EventManager::RemoveAttendee() {
                  << e.GetEventName() << "." << endl;
         }
     }
+}
+void EventManager::DisplayAttendeeEvents(const vector<Attendee>& attendeeList) {
+    if (attendeeList.empty()) {
+        cout << "No attendees exist. Create an attendee first." << endl;
+        return;
+    }
+
+    // 1. Pick an attendee
+    int choice = 0;
+    do {
+        cout << "\nSelect an attendee:" << endl;
+        for (size_t i = 0; i < attendeeList.size(); i++) {
+            cout << (i + 1) << ". " << attendeeList[i].getName() << endl;
+        }
+        cout << "Enter number: ";
+        cin >> choice;
+    } while (choice < 1 || choice > static_cast<int>(attendeeList.size()));
+
+    string name = attendeeList[choice - 1].getName();
+
+    // prints one event's summary line
+    auto show = [&](Event& e) {
+        cout << "  - " << e.GetEventName()
+             << " (EIN " << e.GetEventNumber() << ") | "
+             << e.GetEventDate() << " at " << e.GetEventStartTime()
+             << " | " << e.GetEventLocation() << endl;
+    };
+
+    // 2. Registered events
+    bool anyRegistered = false;
+    cout << "\nEvents " << name << " is registered for:" << endl;
+    for (size_t i = 0; i < EventBook.size(); i++) {
+        if (EventBook[i].IsAttendeeRegistered(name)) {
+            show(EventBook[i]);
+            anyRegistered = true;
+        }
+    }
+    if (!anyRegistered) {
+        cout << "  None" << endl;
+    }
+
+    // 3. Waitlisted events
+    bool anyWaitlisted = false;
+    cout << "\nEvents " << name << " is on the waitlist for:" << endl;
+    for (size_t i = 0; i < EventBook.size(); i++) {
+        if (EventBook[i].IsAttendeeWaitlisted(name)) {
+            show(EventBook[i]);
+            anyWaitlisted = true;
+        }
+    }
+    if (!anyWaitlisted) {
+        cout << "  None" << endl;
+    }
+}
+void EventManager::DisplayRevenue() {
+    Ledger.DisplayRevenue();
+}
+void EventManager::SaveToFile(ostream& out, const vector<Attendee>& people) {
+    out << EventBook.size() << "\n";
+    for (Event& e : EventBook) {
+        out << e.GetEventName() << "\n"
+            << e.GetEventType() << "\n"
+            << e.GetEventStatus() << "\n"
+            << e.GetEventLocation() << "\n"
+            << e.GetEventDate() << "\n"
+            << e.GetEventStartTime() << "\n"
+            << e.GetEventPrice() << " "
+            << e.GetEventCapacity() << " "
+            << e.GetEventNumber() << "\n";
+
+        // who is registered / waitlisted for this event (by name)
+        vector<string> registered, waitlisted;
+        for (const Attendee& a : people) {
+            if (e.IsAttendeeRegistered(a.getName())) {
+                registered.push_back(a.getName());
+            }
+            else if (e.IsAttendeeWaitlisted(a.getName())) {
+                waitlisted.push_back(a.getName());
+            }
+        }
+        out << registered.size() << "\n";
+        for (const string& n : registered) {
+            out << n << "\n";
+        }
+        out << waitlisted.size() << "\n";
+        for (const string& n : waitlisted) {
+            out << n << "\n";
+        }
+    }
+    Ledger.SaveToFile(out);              // payments and refunds
+}
+
+void EventManager::LoadFromFile(istream& in, const vector<Attendee>& people) {
+    EventBook.clear();
+
+    // finds a loaded attendee by name, or nullptr
+    auto findAttendee = [&](const string& n) -> const Attendee* {
+        for (const Attendee& a : people) {
+            if (a.getName() == n) return &a;
+        }
+        return nullptr;
+    };
+
+    int count;
+    in >> count;
+    in.ignore();
+    for (int i = 0; i < count; i++) {
+        string name, type, status, loc, date, startTime;
+        int price, capacity, ein;
+        getline(in, name);
+        getline(in, type);
+        getline(in, status);
+        getline(in, loc);
+        getline(in, date);
+        getline(in, startTime);
+        in >> price >> capacity >> ein;
+        in.ignore();
+
+        Event e(name, type, status, loc, date, startTime, price, capacity, ein);
+
+        int regCount;
+        in >> regCount;
+        in.ignore();
+        for (int j = 0; j < regCount; j++) {
+            string n;
+            getline(in, n);
+            const Attendee* a = findAttendee(n);
+            if (a) e.AddAttendee(*a);
+        }
+
+        int waitCount;
+        in >> waitCount;
+        in.ignore();
+        for (int j = 0; j < waitCount; j++) {
+            string n;
+            getline(in, n);
+            const Attendee* a = findAttendee(n);
+            if (a) e.AddToWaitlist(*a);
+        }
+
+        EventBook.push_back(e);
+    }
+    Ledger.LoadFromFile(in);             // payments and refunds
 }

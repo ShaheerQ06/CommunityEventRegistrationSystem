@@ -9,7 +9,8 @@
 #include <string>
 #include "EventManager.h"
 #include <vector>
-
+#include <fstream>
+#include <filesystem>
 
 #include "Organization.h"
 
@@ -21,7 +22,8 @@ using namespace std;
 *@return The result of program execution
 */
 void OrgMenu(Organization& Org);   // takes the Organization by reference
-
+void SaveAll(Organization& Org, EventManager& Event);
+void LoadAll(Organization& Org, EventManager& Event);
 
 int main() {
    EventManager* Event = new EventManager();
@@ -29,7 +31,7 @@ int main() {
    int mainchoice = 0;
    int choice = 0;
 
-
+    LoadAll(Org, *Event);
    do {
        cout << "\nWelcome to Event Manager" << endl;
        cout << "1. Manage Organizations" << endl;
@@ -54,7 +56,8 @@ int main() {
                cout << "2. Update an event " << endl;
                cout << "3. Remove an event " << endl;
                cout << "4. Display an event " << endl;
-               cout << "5. Back to main menu " << endl;
+               cout << "5. Revenue report " << endl;
+               cout << "6. Back to main menu " << endl;
                cout << "Enter your choice: " << endl;
                cin >> choice;
 
@@ -66,9 +69,6 @@ int main() {
                    Event->UpdateEvent();
                }
                else if (choice == 3) {
-                   //int EIN;
-                   //cout << "Enter the number of the event to remove: " << endl;
-                   //cin >> EIN;
                    Event->DeleteEvent();
                }
                else if (choice == 4) {
@@ -81,7 +81,10 @@ int main() {
                    cin >> searchChoice;
                    Event->DisplayEvent(searchChoice);
                }
-           } while (choice != 5);
+               else if (choice == 5) {
+                   Event->DisplayRevenue();
+               }
+           } while (choice != 6);
        }
        else if (mainchoice == 3) {
            int attChoice = 0;
@@ -90,7 +93,8 @@ int main() {
                cout << "1. Create Attendee" << endl;
                cout << "2. Register Attendee to an Event" << endl;
                cout << "3. Remove Attendee from an Event" << endl;
-               cout << "4. Back to Main Menu" << endl;
+               cout << "4. Display Attendee's Events" << endl;
+               cout << "5. Back to Main Menu" << endl;
                cout << "Enter choice: ";
                cin >> attChoice;
 
@@ -103,14 +107,16 @@ int main() {
                else if (attChoice == 3) {
                    Event->RemoveAttendee();
                }
-               else if (attChoice != 4) {
+               else if (attChoice == 4) {
+                   Event->DisplayAttendeeEvents(Org.GetAttendees());
+               }
+               else if (attChoice != 5) {
                    cout << "Error wrong choice" << endl;
                }
-           } while (attChoice != 4);
+           } while (attChoice != 5);
        }
-       else if (mainchoice != 4) {
-           cout << "Error wrong choice" << endl;
-       }
+
+       SaveAll(Org, *Event);
    } while (mainchoice != 4);
 
 
@@ -147,4 +153,25 @@ void OrgMenu(Organization& Org) {
            return;         // this is what actually leaves the menu
        }
    }
+}
+void SaveAll(Organization& Org, EventManager& Event) {
+    ofstream out("eventmanager_data.txt");
+    if (!out) {
+        cout << "ERROR: could not open save file." << endl;
+        return;
+    }
+    cout << "[saving to " << filesystem::absolute("eventmanager_data.txt") << "]" << endl;
+    Org.SaveToFile(out);
+    Event.SaveToFile(out, Org.GetAttendees());
+}
+
+void LoadAll(Organization& Org, EventManager& Event) {
+    ifstream in("eventmanager_data.txt");
+    if (!in) {
+        cout << "[no save file found in " << filesystem::current_path() << "]" << endl;
+        return;
+    }
+    cout << "[loading from " << filesystem::absolute("eventmanager_data.txt") << "]" << endl;
+    Org.LoadFromFile(in);
+    Event.LoadFromFile(in, Org.GetAttendees());
 }

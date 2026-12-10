@@ -9,13 +9,14 @@
 
 using namespace std;
 
-Attendee::Attendee(const string& attendeeName, bool student, bool senior, bool member, string& organizationName) {
+Attendee::Attendee(const string& attendeeName, bool student, bool senior, bool member, const string& organizationName) {
     //attendeeId = id;
     name = attendeeName;
     isStudent = student;
     isSenior = senior;
     isMember = member;
     isActive = true;
+    orgName = organizationName;
 };
 
 string Attendee::getName() const {
@@ -37,23 +38,15 @@ int Attendee::getHighestDiscountBasisPoints(int daysBeforeEvent) const {// this 
     if (isSenior) {
         points[0] = 1500;
     }
-
-
     if (isStudent) {
         points[1] = 1000;
     }
-
-
     if (isMember) {
         points[2] = 2000;
     }
-
-
     if (daysBeforeEvent >= 30) {
         points[3] = 500;
     }
-
-
     int max_points = 0; // only the highest discount is counted
     for (int i = 0; i < 4; i++) {
         if (points[i] > max_points) {
@@ -68,5 +61,25 @@ void Attendee::deactivate() {
     isActive = false;   //deactivates an attendee's account
 };
 
-string Attendee::getAttendeeName() { return name; }
+string Attendee::getAttendeeName() {
+    return name;
+}
+void Attendee::SaveToFile(ostream& out) const {
+    out << name << "\n";
+    out << orgName << "\n";
+    out << isStudent << " " << isSenior << " " << isMember << " " << isActive << "\n";
+}
 
+Attendee Attendee::LoadFromFile(istream& in) {
+    string name, org;
+    bool student, senior, member, active;
+    getline(in, name);
+    getline(in, org);
+    in >> student >> senior >> member >> active;
+    in.ignore();                              // newline after the flags line
+    Attendee a(name, student, senior, member, org);
+    if (!active) {
+        a.deactivate();                       // restore inactive attendees
+    }
+    return a;
+}
