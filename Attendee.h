@@ -33,5 +33,6 @@ public:
     void deactivate(); // Marks the attendee inactive while preserving their booking history.
     string getAttendeeName();
 };
+
 #endif
 
