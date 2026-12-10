@@ -76,6 +76,9 @@ public:
 
     bool RemoveRegisteredAttendee(int index, string& removedName, string& promotedName);
     bool RemoveWaitlistedAttendee(int index, string& removedName);
+
+    void SaveToFile(ostream& out);
+    void LoadFromFile(istream& in);
 };
 
 #endif //FINALPROJECT_EVENT_H
