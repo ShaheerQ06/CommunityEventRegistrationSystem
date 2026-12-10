@@ -258,5 +258,4 @@ bool LoadData(Organization& Org, EventManager& Events) {
     Org = savedOrg;
     Events = savedEvents;
     return true;
-
 }

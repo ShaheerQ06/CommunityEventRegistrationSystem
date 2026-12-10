@@ -6,7 +6,6 @@
 */
 #include <iostream>
 #include "Attendee.h"
-
 using namespace std;
 
 Attendee::Attendee(const string& attendeeName, bool student, bool senior, bool member, const string& organizationName) {
