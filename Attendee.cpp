@@ -15,13 +15,11 @@ Attendee::Attendee(const string& attendeeName, bool student, bool senior, bool m
     isStudent = student;
     isSenior = senior;
     isMember = member;
-    //isActive = activate;
+    isActive = true;
 };
 
 
-int Attendee::getId() const {
-    return attendeeId; //returns attendee's id
-};
+
 
 
 string Attendee::getName() const {

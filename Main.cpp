@@ -84,7 +84,29 @@ int main() {
            } while (choice != 5);
        }
        else if (mainchoice == 3) {
-           Org.RegisterAttendee();
+           int attChoice = 0;
+           do {
+               cout << "\nManage Attendees" << endl;
+               cout << "1. Create Attendee" << endl;
+               cout << "2. Register Attendee to an Event" << endl;
+               cout << "3. Remove Attendee from an Event" << endl;
+               cout << "4. Back to Main Menu" << endl;
+               cout << "Enter choice: ";
+               cin >> attChoice;
+
+               if (attChoice == 1) {
+                   Org.RegisterAttendee();
+               }
+               else if (attChoice == 2) {
+                   Event->RegisterAttendee(Org.GetAttendees());
+               }
+               else if (attChoice == 3) {
+                   Event->RemoveAttendee();
+               }
+               else if (attChoice != 4) {
+                   cout << "Error wrong choice" << endl;
+               }
+           } while (attChoice != 4);
        }
        else if (mainchoice != 4) {
            cout << "Error wrong choice" << endl;

@@ -75,4 +75,92 @@ int Event::GetEventCapacity() {return eventCapacity;}
 */
 int Event::GetEventNumber() {return eventNumber;}
 
+bool Event::IsFull() {
+   return static_cast<int>(registeredAttendees.size()) >= GetEventCapacity();
+}
 
+bool Event::IsAttendeeRegistered(const std::string& attendeeName) const {
+   for (const Attendee& a : registeredAttendees) {
+      if (a.getName() == attendeeName) {
+         return true;
+      }
+   }
+   return false;
+}
+
+bool Event::AddAttendee(const Attendee& attendee) {
+   if (IsFull() || IsAttendeeRegistered(attendee.getName())) {
+      return false;
+   }
+   registeredAttendees.push_back(attendee);
+   return true;
+}
+
+int Event::GetRegisteredCount() const {
+   return static_cast<int>(registeredAttendees.size());
+}
+
+void Event::ListRegisteredAttendees() const {
+   if (registeredAttendees.empty()) {
+      cout << "No attendees registered for this event." << endl;
+      return;
+   }
+   for (size_t i = 0; i < registeredAttendees.size(); i++) {
+      cout << (i + 1) << ". " << registeredAttendees[i].getName() << endl;
+   }
+}
+
+bool Event::IsAttendeeWaitlisted(const string& attendeeName) const {
+   for (const Attendee& a : waitlist) {
+      if (a.getName() == attendeeName) {
+         return true;
+      }
+   }
+   return false;
+}
+
+bool Event::AddToWaitlist(const Attendee& attendee) {
+   if (IsAttendeeRegistered(attendee.getName()) || IsAttendeeWaitlisted(attendee.getName())) {
+      return false;
+   }
+   waitlist.push_back(attendee);
+   return true;
+}
+
+void Event::ListWaitlist() const {
+   if (waitlist.empty()) {
+      cout << "Waitlist is empty." << endl;
+      return;
+   }
+   for (size_t i = 0; i < waitlist.size(); i++) {
+      cout << (i + 1) << ". " << waitlist[i].getName() << endl;
+   }
+}
+bool Event::RemoveRegisteredAttendee(int index, string& removedName, string& promotedName) {
+   if (index < 0 || index >= static_cast<int>(registeredAttendees.size())) {
+      return false;
+   }
+
+   removedName = registeredAttendees[index].getName();
+   registeredAttendees.erase(registeredAttendees.begin() + index);
+
+   promotedName = "";
+   if (!waitlist.empty() && !IsFull()) {
+      Attendee nextAttendee = waitlist.front();
+      waitlist.erase(waitlist.begin());
+      registeredAttendees.push_back(nextAttendee);
+      promotedName = nextAttendee.getName();
+   }
+
+   return true;
+}
+
+bool Event::RemoveWaitlistedAttendee(int index, string& removedName) {
+   if (index < 0 || index >= static_cast<int>(waitlist.size())) {
+      return false;
+   }
+
+   removedName = waitlist[index].getName();
+   waitlist.erase(waitlist.begin() + index);
+   return true;
+}

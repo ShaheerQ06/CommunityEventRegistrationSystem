@@ -114,7 +114,7 @@ void Organization::RemoveAttendee() {
 
     cout << "No attendee named '" << checkName << "' found" << endl;
 }
-}
+
 
 void Organization::DisplayOrg() {
    if (OrgBook.empty()) { //If the OrgBook has no organization then it displays its empy
@@ -150,6 +150,8 @@ void Organization::AddEventToOrg(int orgIndex, int ein) {
 }
 
 int Organization::getTotalPeople() { return totalPeople; }
+
+const vector<Attendee>& Organization::GetAttendees() const { return People; }
 
 
 

@@ -9,6 +9,8 @@
 #ifndef FINALPROJECT_EVENT_H
 #define FINALPROJECT_EVENT_H
 #include <string>
+#include "Attendee.h"
+#include <vector>
 
 
 //*1 new class; allows using event datatype for vector & isolates code to avoid sandwiching of code - shaheer
@@ -32,6 +34,8 @@ class Event {
     int eventNumber; // Event identification number
     int nextEventNumber; // next number to hand out; never reused after a delete
     string eventStartTime;
+    vector<Attendee> registeredAttendees;
+    vector<Attendee> waitlist;
     //*2
 
 
@@ -58,6 +62,21 @@ public:
     void SetEventStartTime(const string& v){ eventStartTime = v; }
     void SetEventPrice(int v)              { standardPrice = v; }
     void SetEventCapacity(int v)           { eventCapacity = v; }
+
+    bool IsFull();
+    bool IsAttendeeRegistered(const std::string& attendeeName) const;
+    bool AddAttendee(const Attendee& attendee);
+    int GetRegisteredCount() const;
+    void ListRegisteredAttendees() const;
+
+    bool IsAttendeeWaitlisted(const string& attendeeName) const;
+    bool AddToWaitlist(const Attendee& attendee);
+    int GetWaitlistCount() const { return static_cast<int>(waitlist.size()); }
+    void ListWaitlist() const;
+
+    bool RemoveRegisteredAttendee(int index, string& removedName, string& promotedName);
+    bool RemoveWaitlistedAttendee(int index, string& removedName);
+
 };
 
 

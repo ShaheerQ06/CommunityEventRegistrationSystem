@@ -41,6 +41,7 @@ public:
     void AddEventToOrg(int orgIndex, int ein);
 
     int getTotalPeople();
+    const vector<Attendee>& GetAttendees() const;
 };
 
 

@@ -42,6 +42,9 @@ public:
     int GetEventManagerCapacity(int i);
     int GetEventManagerEIN(int i);
     string GetEventManagerStartTime(int i);
+
+    void RegisterAttendee(const std::vector<Attendee>& attendeeList);
+    void RemoveAttendee();
 };
 
 
