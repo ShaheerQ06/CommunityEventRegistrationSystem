@@ -1,107 +1,167 @@
 /**
- * DataIO.cpp: Saves and restores the program data.
+ * DataIO.cpp:
+ * Saves and loads the program data.
  * @author Zawad Zaman
  */
 #include "DataIO.h"
 #include <fstream>
+#include <string>
 using namespace std;
 
-// Read a count and move to the next line.
-static bool ReadCount(ifstream& in, string heading, int& count) {
-    string text;
-    if (!(in >> text >> count) || text != heading || count < 0) return false;
-    in.ignore(10000, '\n');
+// Replaced ignore() with getline() and ordinary file input - Zawad
+/**
+ * Reads a heading before its value.
+ * @param in Input file.
+ * @param heading Expected heading.
+ * @return True if the heading matches.
+ */
+bool ReadHeading(ifstream& in, string heading) {
+    string label;
+    getline(in, label, ':');
+    if (!in) return false;
+    // Some headings have a blank line before them.
+    return label == heading || label == "\n" + heading;
+}
+
+/** Reads text after a heading. */
+bool ReadText(ifstream& in, string heading, string& text) {
+    if (!ReadHeading(in, heading)) return false;
+    string space;
+    getline(in, space, ' ');
+    if (!in || space != "") return false;
+    getline(in, text);
+    if (!in) return false;
     return true;
 }
 
-/** Creates an empty attendee for loading. */
+/** Reads an integer and finishes reading its line. */
+bool ReadNumber(ifstream& in, string heading, int& number) {
+    if (!ReadHeading(in, heading)) return false;
+    in >> number;
+    if (!in) return false;
+    string rest;
+    getline(in, rest);
+    return rest == "";
+}
+
+/** Writes a boolean as Yes or No. */
+void WriteAnswer(ofstream& out, string heading, bool answer) {
+    out << heading << ": ";
+    if (answer) out << "Yes" << endl;
+    else out << "No" << endl;
+}
+
+/** Reads a Yes or No answer. */
+bool ReadAnswer(ifstream& in, string heading, bool& answer) {
+    string text;
+    if (!ReadText(in, heading, text)) return false;
+    if (text == "Yes") answer = true;
+    else if (text == "No") answer = false;
+    else return false;
+    return true;
+}
+
+/** Default constructor used when loading an attendee. */
 Attendee::Attendee() {
     attendeeId = 0;
+    name = "";
+    orgName = "";
     isStudent = false;
     isSenior = false;
     isMember = false;
     isActive = true;
 }
 
-/** @param out File to save the attendee to. */
+/** Saves the attendee's information. */
 void Attendee::Save(ofstream& out) const {
-    out << name << '\n' << orgName << '\n';
-    out << attendeeId << ' ' << isStudent << ' ' << isSenior << ' '
-        << isMember << ' ' << isActive << '\n';
+    out << endl << "Name: " << name << endl;
+    out << "Organization: " << orgName << endl;
+    out << "Attendee ID: " << attendeeId << endl;
+    WriteAnswer(out, "Student", isStudent);
+    WriteAnswer(out, "Senior", isSenior);
+    WriteAnswer(out, "Member", isMember);
+    WriteAnswer(out, "Active", isActive);
 }
 
-/**
- * @param in File containing the attendee.
- * @return True if the record was read.
- */
+/** Loads the attendee's information. */
 bool Attendee::Load(ifstream& in) {
-    getline(in, name);
-    getline(in, orgName);
-    if (!(in >> attendeeId >> isStudent >> isSenior >> isMember >> isActive)) return false;
-    in.ignore(10000, '\n');
+    if (!ReadText(in, "Name", name)) return false;
+    if (!ReadText(in, "Organization", orgName)) return false;
+    if (!ReadNumber(in, "Attendee ID", attendeeId)) return false;
+    if (!ReadAnswer(in, "Student", isStudent)) return false;
+    if (!ReadAnswer(in, "Senior", isSenior)) return false;
+    if (!ReadAnswer(in, "Member", isMember)) return false;
+    if (!ReadAnswer(in, "Active", isActive)) return false;
     return true;
 }
 
-/** @param out File to save the event and its lists to. */
+/** Saves an event, its attendees and its waitlist. */
 void Event::Save(ofstream& out) const {
-    out << eventName << '\n' << eventType << '\n' << eventStatus << '\n'
-        << location << '\n' << eventDate << '\n' << eventStartTime << '\n';
-    out << standardPrice << ' ' << eventCapacity << ' ' << eventNumber
-        << ' ' << nextEventNumber << '\n';
-    out << "Registered " << registeredAttendees.size() << '\n';
-    for (size_t i = 0; i < registeredAttendees.size(); i++) {
+    out << endl << "Event name: " << eventName << endl;
+    out << "Category: " << eventType << endl;
+    out << "Status: " << eventStatus << endl;
+    out << "Location: " << location << endl;
+    out << "Date: " << eventDate << endl;
+    out << "Starting time: " << eventStartTime << endl;
+    out << "Ticket price: " << standardPrice << endl;
+    out << "Capacity: " << eventCapacity << endl;
+    out << "Event ID: " << eventNumber << endl;
+    out << "Next event number: " << nextEventNumber << endl;
+    int count = registeredAttendees.size();
+    out << endl << "Registered: " << count << endl;
+    for (int i = 0; i < count; i++) {
         registeredAttendees[i].Save(out);
     }
-    out << "Waitlist " << waitlist.size() << '\n';
-    for (size_t i = 0; i < waitlist.size(); i++) {
+    count = waitlist.size();
+    out << endl << "Waitlist: " << count << endl;
+    for (int i = 0; i < count; i++) {
         waitlist[i].Save(out);
     }
 }
 
-/**
- * @param in File containing the event and its lists.
- * @return True if the event was read.
- */
+/** Loads an event and restores both lists in order. */
 bool Event::Load(ifstream& in) {
-    getline(in, eventName);
-    getline(in, eventType);
-    getline(in, eventStatus);
-    getline(in, location);
-    getline(in, eventDate);
-    getline(in, eventStartTime);
-    if (!(in >> standardPrice >> eventCapacity >> eventNumber >> nextEventNumber)) return false;
-    in.ignore(10000, '\n');
+    if (!ReadText(in, "Event name", eventName)) return false;
+    if (!ReadText(in, "Category", eventType)) return false;
+    if (!ReadText(in, "Status", eventStatus)) return false;
+    if (!ReadText(in, "Location", location)) return false;
+    if (!ReadText(in, "Date", eventDate)) return false;
+    if (!ReadText(in, "Starting time", eventStartTime)) return false;
+    if (!ReadNumber(in, "Ticket price", standardPrice)) return false;
+    if (!ReadNumber(in, "Capacity", eventCapacity)) return false;
+    if (!ReadNumber(in, "Event ID", eventNumber)) return false;
+    if (!ReadNumber(in, "Next event number", nextEventNumber)) return false;
     int count;
     registeredAttendees.clear();
     waitlist.clear();
-    if (!ReadCount(in, "Registered", count)) return false;
+    if (!ReadNumber(in, "Registered", count) || count < 0) return false;
     for (int i = 0; i < count; i++) {
         Attendee person;
         if (!person.Load(in)) return false;
         registeredAttendees.push_back(person);
     }
-    if (!ReadCount(in, "Waitlist", count)) return false;
+    if (!ReadNumber(in, "Waitlist", count) || count < 0) return false;
     for (int i = 0; i < count; i++) {
         Attendee person;
         if (!person.Load(in)) return false;
-        waitlist.push_back(person); // Keep the original waitlist order.
+        waitlist.push_back(person);
     }
     return true;
 }
 
-/** @param out File to save the event book to. */
+/** Saves all events. */
 void EventManager::Save(ofstream& out) const {
-    out << "Events " << EventBook.size() << '\n';
-    for (size_t i = 0; i < EventBook.size(); i++) EventBook[i].Save(out);
+    int count = EventBook.size();
+    out << endl << "Events: " << count << endl;
+    for (int i = 0; i < count; i++) {
+        EventBook[i].Save(out);
+    }
 }
 
-/**
- * @param in File containing the event book.
- * @return True if all events were read.
- */
+/** Loads all events. */
 bool EventManager::Load(ifstream& in) {
     int count;
-    if (!ReadCount(in, "Events", count)) return false;
+    if (!ReadNumber(in, "Events", count) || count < 0) return false;
     EventBook.clear();
     for (int i = 0; i < count; i++) {
         Event event;
@@ -111,87 +171,90 @@ bool EventManager::Load(ifstream& in) {
     return true;
 }
 
-/** @param out File to save organizations and attendees to. */
+/** Saves the organizations and their attendees. */
 void Organization::Save(ofstream& out) const {
-    out << "Organizations " << OrgBook.size() << '\n';
-    for (size_t i = 0; i < OrgBook.size(); i++) {
-        out << OrgBook[i].OrganizationName << '\n' << OrgBook[i].OrganizationMax << '\n';
-        out << "EventIDs " << OrgBook[i].EventEINs.size() << '\n';
-        for (size_t j = 0; j < OrgBook[i].EventEINs.size(); j++) {
-            out << OrgBook[i].EventEINs[j] << '\n';
+    int count = OrgBook.size();
+    out << endl << "Organizations: " << count << endl;
+    for (int i = 0; i < count; i++) {
+        out << endl << "Name: " << OrgBook[i].OrganizationName << endl;
+        out << "Capacity: " << OrgBook[i].OrganizationMax << endl;
+        int eventCount = OrgBook[i].EventEINs.size();
+        out << "Event IDs: " << eventCount << endl;
+        for (int j = 0; j < eventCount; j++) {
+            out << "Event ID: " << OrgBook[i].EventEINs[j] << endl;
         }
     }
-    out << "Attendees " << People.size() << '\n';
-    for (size_t i = 0; i < People.size(); i++) People[i].Save(out);
+    count = People.size();
+    out << endl << "Attendees: " << count << endl;
+    for (int i = 0; i < count; i++) {
+        People[i].Save(out);
+    }
 }
 
-/**
- * @param in File containing organizations and attendees.
- * @return True if all records were read.
- */
+/** Loads the organizations and their attendees. */
 bool Organization::Load(ifstream& in) {
     int count;
-    if (!ReadCount(in, "Organizations", count)) return false;
+    if (!ReadNumber(in, "Organizations", count) || count < 0) return false;
     OrgBook.clear();
     People.clear();
     for (int i = 0; i < count; i++) {
         string name;
         int capacity, eventCount;
-        getline(in, name);
-        if (!(in >> capacity)) return false;
-        in.ignore(10000, '\n');
+        if (!ReadText(in, "Name", name)) return false;
+        if (!ReadNumber(in, "Capacity", capacity)) return false;
         Organization org(name, capacity);
-        if (!ReadCount(in, "EventIDs", eventCount)) return false;
+        if (!ReadNumber(in, "Event IDs", eventCount) || eventCount < 0) return false;
         for (int j = 0; j < eventCount; j++) {
             int ein;
-            if (!(in >> ein)) return false;
-            in.ignore(10000, '\n');
+            if (!ReadNumber(in, "Event ID", ein)) return false;
             org.EventEINs.push_back(ein);
         }
         OrgBook.push_back(org);
     }
-    if (!ReadCount(in, "Attendees", count)) return false;
+    if (!ReadNumber(in, "Attendees", count) || count < 0) return false;
     for (int i = 0; i < count; i++) {
         Attendee person;
         if (!person.Load(in)) return false;
         People.push_back(person);
     }
-    totalPeople = static_cast<int>(People.size());
+    totalPeople = People.size();
     return true;
 }
 
 /**
- * Saves the current program state.
+ * Saves the program data before quitting.
  * @param Org Organizations and attendees.
  * @param Events Event records.
- * @return True if saved successfully.
+ * @return True if saving succeeds.
  */
 bool SaveData(const Organization& Org, const EventManager& Events) {
-    // Separate file for the team version - Zawad
     ofstream out("team_event_data.txt");
     if (!out) return false;
-    out << "Community Event Data 1\n";
+    out << "Community Event Data 2" << endl;
     Org.Save(out);
     Events.Save(out);
     out.close();
-    return !out.fail();
+    if (!out) return false;
+    return true;
 }
 
 /**
- * Loads the saved state when the program starts.
+ * Loads the program data at startup.
  * @param Org Organizations and attendees.
  * @param Events Event records.
- * @return True if loaded or no saved file exists.
+ * @return True if loaded or no file exists.
  */
 bool LoadData(Organization& Org, EventManager& Events) {
     ifstream in("team_event_data.txt");
-    if (!in) return true; // First run: nothing to load.
+    if (!in) return true;
     string heading;
     getline(in, heading);
-    if (heading != "Community Event Data 1") return false;
+    if (heading != "Community Event Data 2") return false;
     Organization savedOrg;
     EventManager savedEvents;
-    if (!savedOrg.Load(in) || !savedEvents.Load(in)) return false;
+    if (!savedOrg.Load(in)) return false;
+    if (!savedEvents.Load(in)) return false;
+    in.close();
     Org = savedOrg;
     Events = savedEvents;
     return true;

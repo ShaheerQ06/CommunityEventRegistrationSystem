@@ -1,5 +1,6 @@
 /**
- * DataIO.h: Functions for saving and loading the project.
+ * DataIO.h:
+ * Header file for saving and loading program data.
  * @author Zawad Zaman
  */
 #ifndef DATAIO_H

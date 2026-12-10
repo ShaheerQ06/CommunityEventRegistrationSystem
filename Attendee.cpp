@@ -54,28 +54,18 @@ int Attendee::getHighestDiscountBasisPoints(int daysBeforeEvent) const {// this 
     // Returns only the highest discount, not a combined discount.
     // points[0]=Senior, points[1] =student,  points[2]=organization  member
     int points[4] = {0};
-
-
     if (isSenior) {
         points[0] = 1500;
     }
-
-
     if (isStudent) {
         points[1] = 1000;
     }
-
-
     if (isMember) {
         points[2] = 2000;
     }
-
-
     if (daysBeforeEvent >= 30) {
         points[3] = 500;
     }
-
-
     int max_points = 0; // only the highest discount is counted
     for (int i = 0; i < 4; i++) {
         if (points[i] > max_points) {
@@ -85,14 +75,12 @@ int Attendee::getHighestDiscountBasisPoints(int daysBeforeEvent) const {// this 
 
     return max_points;
 }
-
 /**
  * Marks the attendee inactive.
  */
 void Attendee::deactivate() {
     isActive = false;   //deactivates an attendee's account
 }
-
 /**
  * Returns the attendee name.
  * @return Attendee name.

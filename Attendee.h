@@ -21,7 +21,6 @@ private:
     bool isMember;      // True if a member of the event organization
     bool isActive;      // False if the attendee has been deactivated
     string orgName;
-
 public:
     // Save and load this class - Zawad
     void Save(ofstream& out) const;
@@ -34,6 +33,5 @@ public:
     void deactivate(); // Marks the attendee inactive while preserving their booking history.
     string getAttendeeName();
 };
-
 #endif
 
