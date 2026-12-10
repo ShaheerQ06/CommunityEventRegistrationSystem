@@ -9,6 +9,7 @@
 #ifndef FINALPROJECT_EVENT_H
 #define FINALPROJECT_EVENT_H
 #include <string>
+#include <fstream>
 #include "Attendee.h"
 #include <vector>
 
@@ -37,6 +38,9 @@ class Event {
     //*2
     //*3
 public:
+    // Save and load this class - Zawad
+    void Save(ofstream& out) const;
+    bool Load(ifstream& in);
     Event();
     Event(string a, string b, string c, string d, string e, string ST, int f, int g, int h);
     //*4

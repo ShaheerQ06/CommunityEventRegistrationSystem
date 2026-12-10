@@ -8,6 +8,7 @@
 
 #include <iostream>
 #include <string>
+#include <fstream>
 
 using namespace std;
 
@@ -22,6 +23,10 @@ private:
     string orgName;
 
 public:
+    // Save and load this class - Zawad
+    void Save(ofstream& out) const;
+    bool Load(ifstream& in);
+    Attendee();
     Attendee(const string& attendeeName, bool student, bool senior, bool member, string& organizationName); // Creates an attendee and sets their information.
     string getName() const;    // Returns this attendee's name.
     bool getIsActive() const;    // Returns whether the attendee is active.

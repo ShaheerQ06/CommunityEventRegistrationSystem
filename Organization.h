@@ -4,6 +4,7 @@
 #define FINALPROJECT_ORGANIZATION_H
 #include <iostream>
 #include <string>
+#include <fstream>
 #include <vector>
 #include "Attendee.h"
 
@@ -19,6 +20,9 @@ private:
     int totalPeople = 0;
 
 public:
+    // Save and load this class - Zawad
+    void Save(ofstream& out) const;
+    bool Load(ifstream& in);
     Organization(); //Default constructor
     Organization(string name, int maxCap); //Parameterized constructor
     void CreateOrg(); //Inputs the name and the max capacity the user inputs
