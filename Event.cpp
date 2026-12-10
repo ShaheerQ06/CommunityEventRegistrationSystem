@@ -5,12 +5,7 @@
 *@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
 */
 
-
-
-
 #include "Event.h"
-
-
 
 //camelCased name for all 3 integers - shaheer
 //changed EIN to eventNumber - shaheer
@@ -21,6 +16,7 @@
 using namespace std;
 
 
+/** Initializes event information. */
 Event::Event() { //Constructor for the class; initializes - shaheer
    // Initialize the actual class variables, not local copies - Zawad
    eventName = " ";
@@ -32,8 +28,8 @@ Event::Event() { //Constructor for the class; initializes - shaheer
    standardPrice = 0;
    eventCapacity = 0;
    eventNumber = 0;
-   nextEventNumber = 0;
 }
+/** Initializes event information. */
 Event::Event(string a, string b, string c, string d, string e, string ST, int f, int g, int h) { //Parameterized constructor for the class - shaheer
    eventName = a;
    eventType = b;
@@ -44,7 +40,6 @@ Event::Event(string a, string b, string c, string d, string e, string ST, int f,
    standardPrice= f;
    eventCapacity= g;
    eventNumber= h;
-   nextEventNumber = 0; // Initialize the unused counter - Zawad
 }
 /**Function GetEventName begins with program execution
 *@return private string attribute eventName
@@ -79,10 +74,12 @@ int Event::GetEventCapacity() {return eventCapacity;}
 */
 int Event::GetEventNumber() {return eventNumber;}
 
+/** Checks if the event has reached capacity. */
 bool Event::IsFull() {
    return static_cast<int>(registeredAttendees.size()) >= GetEventCapacity();
 }
 
+/** Checks if a person is registered. */
 bool Event::IsAttendeeRegistered(const std::string& attendeeName) const {
    for (const Attendee& a : registeredAttendees) {
       if (a.getName() == attendeeName) {
@@ -107,10 +104,12 @@ bool Event::AddAttendee(const Attendee& attendee) {
    return true;
 }
 
+/** Returns the number of confirmed attendees. */
 int Event::GetRegisteredCount() const {
    return static_cast<int>(registeredAttendees.size());
 }
 
+/** Displays the confirmed roster. */
 void Event::ListRegisteredAttendees() const {
    if (registeredAttendees.empty()) {
       cout << "No attendees registered for this event." << endl;
@@ -121,6 +120,7 @@ void Event::ListRegisteredAttendees() const {
    }
 }
 
+/** Checks if a person is on the waitlist. */
 bool Event::IsAttendeeWaitlisted(const string& attendeeName) const {
    for (const Attendee& a : waitlist) {
       if (a.getName() == attendeeName) {
@@ -145,6 +145,7 @@ bool Event::AddToWaitlist(const Attendee& attendee) {
    return true;
 }
 
+/** Displays the waitlist in order. */
 void Event::ListWaitlist() const {
    if (waitlist.empty()) {
       cout << "Waitlist is empty." << endl;
@@ -154,6 +155,12 @@ void Event::ListWaitlist() const {
       cout << (i + 1) << ". " << waitlist[i].getName() << endl;
    }
 }
+/** Removes a confirmed attendee by index.
+ * @param index Position in the roster.
+ * @param removedName Name of the removed attendee.
+ * @param promotedName Cleared here; promotion is handled by EventManager.
+ * @return True if removed.
+ */
 bool Event::RemoveRegisteredAttendee(int index, string& removedName, string& promotedName) {
    if (index < 0 || index >= static_cast<int>(registeredAttendees.size())) {
       return false;
@@ -162,17 +169,11 @@ bool Event::RemoveRegisteredAttendee(int index, string& removedName, string& pro
    removedName = registeredAttendees[index].getName();
    registeredAttendees.erase(registeredAttendees.begin() + index);
 
-   promotedName = "";
-   if (!waitlist.empty() && !IsFull()) {
-      Attendee nextAttendee = waitlist.front();
-      waitlist.erase(waitlist.begin());
-      registeredAttendees.push_back(nextAttendee);
-      promotedName = nextAttendee.getName();
-   }
-
+   promotedName = ""; // Manager promotes only when the event is still open.
    return true;
 }
 
+/** Removes a waiting attendee by index. */
 bool Event::RemoveWaitlistedAttendee(int index, string& removedName) {
    if (index < 0 || index >= static_cast<int>(waitlist.size())) {
       return false;
@@ -181,4 +182,26 @@ bool Event::RemoveWaitlistedAttendee(int index, string& removedName) {
    removedName = waitlist[index].getName();
    waitlist.erase(waitlist.begin() + index);
    return true;
+}
+
+/** Moves the first eligible person into an open event. */
+bool Event::PromoteAttendee(int daysBefore, string& name, int& discount) {
+    if (daysBefore < 0 || eventStatus != "Open" || IsFull()) return false;
+    while (!waitlist.empty()) {
+        Attendee person = waitlist[0];
+        waitlist.erase(waitlist.begin());
+        if (AddAttendee(person)) {
+            name = person.getName();
+            discount = person.getHighestDiscountBasisPoints(daysBefore);
+            return true;
+        }
+    }
+    return false;
+}
+
+/** Cancels the event and clears both lists. */
+void Event::Cancel() {
+    eventStatus = "Cancelled";
+    registeredAttendees.clear();
+    waitlist.clear();
 }

@@ -2,7 +2,7 @@
 *Event.h:
 *Header file for the Event class.
 *
-*@author Shaheer Qureshi, Dylan Oliva
+*@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
 */
 
 
@@ -31,7 +31,6 @@ class Event {
     int standardPrice;
     int eventCapacity;
     int eventNumber; // Event identification number
-    int nextEventNumber; // next number to hand out; never reused after a delete
     string eventStartTime;
     vector<Attendee> registeredAttendees;
     vector<Attendee> waitlist;
@@ -76,9 +75,10 @@ public:
 
     bool RemoveRegisteredAttendee(int index, string& removedName, string& promotedName);
     bool RemoveWaitlistedAttendee(int index, string& removedName);
+    bool PromoteAttendee(int daysBefore, string& name, int& discount);
+    void Cancel();
 
-    void SaveToFile(ostream& out);
-    void LoadFromFile(istream& in);
+
 };
 
 #endif //FINALPROJECT_EVENT_H

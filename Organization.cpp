@@ -5,6 +5,7 @@
 *@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
 */
 #include "Organization.h"
+#include "DataIO.h"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -13,14 +14,17 @@
 using namespace std;
 
 
+/** Initializes organization information. */
 Organization::Organization() { //default constructor
    OrganizationName = "";
    OrganizationMax = 0;
 }
+/** Initializes organization information. */
 Organization::Organization(string name, int maxCap) { //Paramterized constructor
    OrganizationName = name;
    OrganizationMax = maxCap;
 }
+/** Creates an organization. */
 void Organization::CreateOrg() {
    int user_input;
    do {
@@ -29,19 +33,26 @@ void Organization::CreateOrg() {
        cout << "Enter the name of the Organization: " << endl;
        getline(cin >> ws, name);
        cout << "Enter the max capacity of the organization: " << endl;
-       cin >> maxCap;
-       Organization newOrg(name, maxCap); // Create a temporary object and push it into our vector
+       if (!ReadInput(maxCap)) return;
+       if (maxCap <= 0) { cout << "Invalid capacity." << endl; return; }
+        for (size_t i = 0; i < OrgBook.size(); i++) {
+            if (OrgBook[i].getOrganizationName() == name) {
+                cout << "Organization already exists." << endl; return;
+            }
+        }
+        Organization newOrg(name, maxCap); // Create a temporary object and push it into our vector
        OrgBook.push_back(newOrg); //Push the new Organization we need to our vault OrgBook. Our vault is inside Organzation.h file
        do {
            cout << "Do you wish to continue adding organizations?" << endl;
            cout << "1. Yes\n2. No " << endl;
-           cin >> user_input;
+           if (!ReadInput(user_input)) return;
            if (user_input != 1 && user_input != 2) {
                cout << "Please enter a valid input." << endl;
            }
        }while (user_input != 1 && user_input != 2); //Error handling and checking
    } while (user_input != 2);
 }
+/** Removes an organization with no linked records. */
 void Organization::DeleteOrg() {
    if (OrgBook.empty()) { //If our vault OrgBook is empty then you can't delete any organization
        cout << "No organizations to delete." << endl;
@@ -52,7 +63,13 @@ void Organization::DeleteOrg() {
    getline(cin >> ws, targetName); //Includes white space in input
    for (auto i = OrgBook.begin(); i != OrgBook.end(); ++i) { // Search through the vector using iterators
        if (i->getOrganizationName() == targetName) { //Instead of EIN you type in the name of the Organzation you want deleted
-           OrgBook.erase(i); // Erase from vector
+           if (!i->EventEINs.empty()) { cout << "Organization still has events." << endl; return; }
+            for (size_t j = 0; j < People.size(); j++) {
+                if (People[j].getOrganizationName() == targetName) {
+                    cout << "Organization still has attendees." << endl; return;
+                }
+            }
+            OrgBook.erase(i); // Erase from vector
            cout << "Organization '" << targetName << "' deleted successfully." << endl;
            return;
        }
@@ -85,7 +102,7 @@ void Organization::RegisterAttendee() {
                     "2. Student\n"
                     "3. Neither\n"
                     "4. Both senior and student" << endl; // Allow both qualifications - Zawad
-            cin >> user_input;
+            if (!ReadInput(user_input)) return;
             switch (user_input) {
                 case 1:
                     senior = true;
@@ -106,18 +123,14 @@ void Organization::RegisterAttendee() {
             cout << "Which organization are you registering with?" << endl;
             ListOrgs();
             cout << "Enter number: ";
-            cin >> orgChoice;
+            if (!ReadInput(orgChoice)) return;
         } while (orgChoice < 1 || orgChoice > GetOrgCount());
     string selectedOrgName = OrgBook[orgChoice - 1].getOrganizationName();
     // Ask about membership so the 20% discount can actually be used - Zawad
     int memberChoice = 0;
     do {
         cout << "Are you a member of this organization? (1. Yes, 2. No): ";
-        if (!(cin >> memberChoice)) {
-            cin.clear();
-            cin.ignore(10000, '\n');
-            return;
-        }
+        if (!ReadInput(memberChoice)) return;
     } while (memberChoice != 1 && memberChoice != 2);
     member = (memberChoice == 1);
     Attendee person(name, student, senior, member, selectedOrgName);
@@ -125,6 +138,7 @@ void Organization::RegisterAttendee() {
     totalPeople = static_cast<int>(People.size()); // Keep the actual total - Zawad
 }
 
+/** Removes an attendee or cancels a booking. */
 void Organization::RemoveAttendee() {
     if (People.empty()) {
         cout << "No Attendees to remove." << endl;
@@ -133,6 +147,11 @@ void Organization::RemoveAttendee() {
     string checkName;
     cout << "Enter the name of the attendee to remove: " << endl;
     getline(cin >> ws, checkName); // Skip the newline left by the menu - Zawad
+    RemoveAttendee(checkName);
+}
+
+/** Removes a person after their bookings have been cleared. */
+void Organization::RemoveAttendee(string checkName) {
     for (auto i = People.begin(); i != People.end(); ++i) {
         if (i->getAttendeeName() == checkName) {
             People.erase(i);
@@ -146,6 +165,7 @@ void Organization::RemoveAttendee() {
 }
 
 
+/** Displays the organizations and their event IDs. */
 void Organization::DisplayOrg() {
    if (OrgBook.empty()) { //If the OrgBook has no organization then it displays its empy
        cout << "No organizations to display." << endl;
@@ -168,6 +188,7 @@ void Organization::DisplayOrg() {
 
 
 }
+/** Lists organization names. */
 void Organization::ListOrgs() const {
    for (size_t i = 0; i < OrgBook.size(); ++i) {
        cout << (i + 1) << ". " << OrgBook[i].getOrganizationName() << endl;
@@ -175,67 +196,29 @@ void Organization::ListOrgs() const {
 }
 
 
+/** Adds an event ID to an organization. */
 void Organization::AddEventToOrg(int orgIndex, int ein) {
    OrgBook[orgIndex].EventEINs.push_back(ein);
 }
 
+/** Returns the attendee count. */
 int Organization::getTotalPeople() {
     return totalPeople;
 }
 
+/** Returns the list of attendees. */
 const vector<Attendee>& Organization::GetAttendees() const {
     return People;
 }
 
-void Organization::SaveToFile(ostream& out) {
-    // organizations
-    out << OrgBook.size() << "\n";
-    for (const Organization& o : OrgBook) {
-        out << o.OrganizationName << "\n";
-        out << o.OrganizationMax << " " << o.EventEINs.size();
-        for (int ein : o.EventEINs) {
-            out << " " << ein;
+/** Removes the cancelled event ID from its organization. */
+void Organization::RemoveEventFromOrg(int ein) {
+    for (size_t i = 0; i < OrgBook.size(); i++) {
+        for (size_t j = 0; j < OrgBook[i].EventEINs.size(); j++) {
+            if (OrgBook[i].EventEINs[j] == ein) {
+                OrgBook[i].EventEINs.erase(OrgBook[i].EventEINs.begin() + j);
+                return;
+            }
         }
-        out << "\n";
-    }
-    // attendees (each Attendee writes its own record)
-    const vector<Attendee>& list = GetAttendees();
-    out << list.size() << "\n";
-    for (const Attendee& a : list) {
-        a.SaveToFile(out);
     }
 }
-
-void Organization::LoadFromFile(istream& in) {
-    // organizations
-    OrgBook.clear();
-    int count;
-    in >> count;
-    in.ignore();                         // skip the newline after the number
-    for (int i = 0; i < count; i++) {
-        string name;
-        int maxCap, einCount;
-        getline(in, name);
-        in >> maxCap >> einCount;
-        Organization o(name, maxCap);
-        for (int j = 0; j < einCount; j++) {
-            int ein;
-            in >> ein;
-            o.EventEINs.push_back(ein);
-        }
-        in.ignore();
-        OrgBook.push_back(o);
-    }
-    // attendees
-    People.clear();//This was grabbed from line 16 in Organization.h
-    int attCount;
-    in >> attCount;
-    in.ignore();
-    for (int i = 0; i < attCount; i++) {
-        People.push_back(Attendee::LoadFromFile(in));
-    }
-}
-
-
-
-

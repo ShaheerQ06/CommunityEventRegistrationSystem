@@ -1,5 +1,7 @@
-
-
+/**
+ * Organization.h: Header file for the Organization class.
+ * @author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
+ */
 #ifndef FINALPROJECT_ORGANIZATION_H
 #define FINALPROJECT_ORGANIZATION_H
 #include <iostream>
@@ -31,6 +33,7 @@ public:
     bool HasOrgs() const { return !OrgBook.empty(); }
     void RegisterAttendee();
     void RemoveAttendee();
+    void RemoveAttendee(string name);
 
     // These functions will allow us to grab what we need for functions above. These are the Getters.
     string getOrganizationName() const { return OrganizationName; }
@@ -40,12 +43,12 @@ public:
     int GetOrgCount() const { return OrgBook.size(); }
     void ListOrgs() const;
     void AddEventToOrg(int orgIndex, int ein);
+    void RemoveEventFromOrg(int ein);
 
     int getTotalPeople();
     const vector<Attendee>& GetAttendees() const;
 
-    void SaveToFile(ostream& out);
-    void LoadFromFile(istream& in);
+
 };
 
 #endif //FINALPROJECT_ORGANIZATION_H

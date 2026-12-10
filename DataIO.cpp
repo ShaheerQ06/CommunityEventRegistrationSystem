@@ -8,6 +8,18 @@
 #include <string>
 using namespace std;
 
+/** Reads an integer and clears an invalid input line. */
+bool ReadInput(int& number) {
+    if (cin >> number) return true;
+    if (!cin.eof()) {
+        cin.clear();
+        string rest;
+        getline(cin, rest);
+        cout << "Please enter a number." << endl;
+    }
+    return false;
+}
+
 // Replaced ignore() with getline() and ordinary file input - Zawad
 /**
  * Reads a heading before its value.
@@ -63,7 +75,6 @@ bool ReadAnswer(ifstream& in, string heading, bool& answer) {
 
 /** Default constructor used when loading an attendee. */
 Attendee::Attendee() {
-    attendeeId = 0;
     name = "";
     orgName = "";
     isStudent = false;
@@ -76,7 +87,6 @@ Attendee::Attendee() {
 void Attendee::Save(ofstream& out) const {
     out << endl << "Name: " << name << endl;
     out << "Organization: " << orgName << endl;
-    out << "Attendee ID: " << attendeeId << endl;
     WriteAnswer(out, "Student", isStudent);
     WriteAnswer(out, "Senior", isSenior);
     WriteAnswer(out, "Member", isMember);
@@ -87,7 +97,6 @@ void Attendee::Save(ofstream& out) const {
 bool Attendee::Load(ifstream& in) {
     if (!ReadText(in, "Name", name)) return false;
     if (!ReadText(in, "Organization", orgName)) return false;
-    if (!ReadNumber(in, "Attendee ID", attendeeId)) return false;
     if (!ReadAnswer(in, "Student", isStudent)) return false;
     if (!ReadAnswer(in, "Senior", isSenior)) return false;
     if (!ReadAnswer(in, "Member", isMember)) return false;
@@ -106,7 +115,6 @@ void Event::Save(ofstream& out) const {
     out << "Ticket price: " << standardPrice << endl;
     out << "Capacity: " << eventCapacity << endl;
     out << "Event ID: " << eventNumber << endl;
-    out << "Next event number: " << nextEventNumber << endl;
     int count = registeredAttendees.size();
     out << endl << "Registered: " << count << endl;
     for (int i = 0; i < count; i++) {
@@ -130,7 +138,6 @@ bool Event::Load(ifstream& in) {
     if (!ReadNumber(in, "Ticket price", standardPrice)) return false;
     if (!ReadNumber(in, "Capacity", eventCapacity)) return false;
     if (!ReadNumber(in, "Event ID", eventNumber)) return false;
-    if (!ReadNumber(in, "Next event number", nextEventNumber)) return false;
     int count;
     registeredAttendees.clear();
     waitlist.clear();
@@ -156,6 +163,7 @@ void EventManager::Save(ofstream& out) const {
     for (int i = 0; i < count; i++) {
         EventBook[i].Save(out);
     }
+    Ledger.SaveToFile(out); // Save payment and refund records too - Zawad
 }
 
 /** Loads all events. */
@@ -168,7 +176,7 @@ bool EventManager::Load(ifstream& in) {
         if (!event.Load(in)) return false;
         EventBook.push_back(event);
     }
-    return true;
+    return Ledger.LoadFromFile(in);
 }
 
 /** Saves the organizations and their attendees. */
@@ -228,9 +236,9 @@ bool Organization::Load(ifstream& in) {
  * @return True if saving succeeds.
  */
 bool SaveData(const Organization& Org, const EventManager& Events) {
-    ofstream out("team_event_data.txt");
+    ofstream out("final_event_data.txt");
     if (!out) return false;
-    out << "Community Event Data 2" << endl;
+    out << "Community Event Data 3" << endl;
     Org.Save(out);
     Events.Save(out);
     out.close();
@@ -245,11 +253,11 @@ bool SaveData(const Organization& Org, const EventManager& Events) {
  * @return True if loaded or no file exists.
  */
 bool LoadData(Organization& Org, EventManager& Events) {
-    ifstream in("team_event_data.txt");
+    ifstream in("final_event_data.txt");
     if (!in) return true;
     string heading;
     getline(in, heading);
-    if (heading != "Community Event Data 2") return false;
+    if (heading != "Community Event Data 3") return false;
     Organization savedOrg;
     EventManager savedEvents;
     if (!savedOrg.Load(in)) return false;

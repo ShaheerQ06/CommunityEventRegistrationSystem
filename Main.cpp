@@ -11,7 +11,6 @@
 #include "DataIO.h" // File reading and writing - Zawad
 #include <vector>
 #include <fstream>
-#include <filesystem>
 
 #include "Organization.h"
 
@@ -19,26 +18,25 @@
 using namespace std;
 
 
-/**Function main begins with program execution
-*@return The result of program execution
-*/
-void OrgMenu(Organization& Org);   // takes the Organization by reference
-void SaveAll(Organization& Org, EventManager& Event);
-void LoadAll(Organization& Org, EventManager& Event);
+void OrgMenu(Organization& Org);
+
+/**
+ * Runs the event registration system.
+ * @return 0 on success, 1 on file error.
+ */   // takes the Organization by reference
 
 int main() {
    EventManager* Event = new EventManager();
    Organization Org;               // lives in main, so orgs aren't lost when you leave the menu
    // Restore saved data before opening the menu - Zawad
    if (!LoadData(Org, *Event)) {
-       cout << "Could not load team_event_data.txt. Saved data was not changed." << endl;
+       cout << "Could not load final_event_data.txt. Saved data was not changed." << endl;
        delete Event;
        return 1;
    }
    int mainchoice = 0;
    int choice = 0;
 
-    LoadAll(Org, *Event);
    do {
        cout << "\nWelcome to Event Manager" << endl;
        cout << "1. Manage Organizations" << endl;
@@ -46,7 +44,10 @@ int main() {
        cout << "3. Manage Attendees" << endl;
        cout << "4. Quit" << endl;
        cout << "Enter choice: ";
-       cin >> mainchoice;
+       if (!ReadInput(mainchoice)) {
+           if (cin.eof()) break;
+           continue;
+       }
 
 
        if (mainchoice == 1) {
@@ -61,12 +62,15 @@ int main() {
            do {
                cout << "1. Create an event " << endl;
                cout << "2. Update an event " << endl;
-               cout << "3. Remove an event " << endl;
+               cout << "3. Cancel an event " << endl;
                cout << "4. Display an event " << endl;
                cout << "5. Revenue report " << endl;
                cout << "6. Back to main menu " << endl;
                cout << "Enter your choice: " << endl;
-               cin >> choice;
+               if (!ReadInput(choice)) {
+                   if (cin.eof()) break;
+                   continue;
+               }
 
 
                if (choice == 1) {
@@ -76,7 +80,7 @@ int main() {
                    Event->UpdateEvent();
                }
                else if (choice == 3) {
-                   Event->DeleteEvent();
+                   Event->DeleteEvent(Org);
                }
                else if (choice == 4) {
                    int searchChoice;
@@ -85,12 +89,13 @@ int main() {
                            "2. Category \n"
                            "3. Date (MM/DD/YYYY)\n"
                            "4. Location" << endl;
-                   cin >> searchChoice;
+                   if (!ReadInput(searchChoice)) continue;
                    Event->DisplayEvent(searchChoice);
                }
                else if (choice == 5) {
                    Event->DisplayRevenue();
                }
+               else if (choice != 6) cout << "Invalid choice." << endl;
            } while (choice != 6);
        }
        else if (mainchoice == 3) {
@@ -102,8 +107,12 @@ int main() {
                cout << "3. Remove Attendee from an Event" << endl;
                cout << "4. Display Attendee's Events" << endl;
                cout << "5. Back to Main Menu" << endl;
+               cout << "6. Remove attendee from organization" << endl;
                cout << "Enter choice: ";
-               cin >> attChoice;
+               if (!ReadInput(attChoice)) {
+                   if (cin.eof()) break;
+                   continue;
+               }
 
                if (attChoice == 1) {
                    Org.RegisterAttendee();
@@ -117,24 +126,31 @@ int main() {
                else if (attChoice == 4) {
                    Event->DisplayAttendeeEvents(Org.GetAttendees());
                }
+               else if (attChoice == 6) {
+                   Event->RemoveOrganizationAttendee(Org);
+               }
                else if (attChoice != 5) {
                    cout << "Error wrong choice" << endl;
                }
            } while (attChoice != 5);
        }
+       else if (mainchoice != 4) cout << "Invalid choice." << endl;
 
-       SaveAll(Org, *Event);
-   } while (mainchoice != 4);
+   } while (mainchoice != 4 && !cin.eof());
 
 
    // Save all data before quitting - Zawad
    bool saved = SaveData(Org, *Event);
    if (!saved) cout << "Could not save event data." << endl;
    delete Event;   // delete once, after the program is done
-   return saved ? 0 : 1;
+   if (!saved) return 1;
+   return 0;
 }
 
 
+/** Displays the organization menu.
+ * @param Org Organization records.
+ */
 void OrgMenu(Organization& Org) {
    int choice = 0;
    cout << "Welcome to Organization Menu" << endl;
@@ -145,7 +161,10 @@ void OrgMenu(Organization& Org) {
        cout << "4. Register Attendees" << endl;
        cout << "5. Exit " << endl;
        cout << "Enter choice: ";
-       cin >> choice;
+       if (!ReadInput(choice)) {
+           if (cin.eof()) return;
+           continue;
+       }
        if (choice == 1) {
            Org.CreateOrg();
        }
@@ -160,28 +179,8 @@ void OrgMenu(Organization& Org) {
        }
        else if (choice == 5) {
            cout << "Returning to Main Menu..." << endl;
-           return;         // this is what actually leaves the menu
+           return;
        }
+       else cout << "Invalid choice." << endl;
    }
-}
-void SaveAll(Organization& Org, EventManager& Event) {
-    ofstream out("eventmanager_data.txt");
-    if (!out) {
-        cout << "ERROR: could not open save file." << endl;
-        return;
-    }
-    cout << "[saving to " << filesystem::absolute("eventmanager_data.txt") << "]" << endl;
-    Org.SaveToFile(out);
-    Event.SaveToFile(out, Org.GetAttendees());
-}
-
-void LoadAll(Organization& Org, EventManager& Event) {
-    ifstream in("eventmanager_data.txt");
-    if (!in) {
-        cout << "[no save file found in " << filesystem::current_path() << "]" << endl;
-        return;
-    }
-    cout << "[loading from " << filesystem::absolute("eventmanager_data.txt") << "]" << endl;
-    Org.LoadFromFile(in);
-    Event.LoadFromFile(in, Org.GetAttendees());
 }

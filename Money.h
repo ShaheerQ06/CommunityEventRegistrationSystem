@@ -1,8 +1,8 @@
 /**
 *Money.h:
-*Implementation file for the EventManager class.
+*Header file for the Money class.
 *
-*@author Shaheer Qureshi, Dylan Oliva
+*@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
 */
 
 #ifndef FINALPROJECT_MONEY_H
@@ -16,6 +16,8 @@ struct Payment {
     string name;
     int eventEIN;
     double amount;
+    double refund;
+    bool cancelled;
 };
 
 class Money {
@@ -28,11 +30,13 @@ public:
     double CalculatePrice(int price, int discountBps);                         // price after discount
     void RecordPayment(const string& name, int eventEIN, double amount);       // attendee paid
     double ProcessRefund(const string& name, int eventEIN, int daysBefore);    // returns the refund
-    double GetTotalRevenue();                                                  // collected - refunded
+    double GetTotalRevenue();
+    double GetEventRevenue(int ein) const;
+    void RefundEvent(int ein);                                                  // collected - refunded
     void DisplayRevenue();
 
-    void SaveToFile(ostream& out);
-    void LoadFromFile(istream& in);
+    void SaveToFile(ostream& out) const;
+    bool LoadFromFile(istream& in);
 };
 
 #endif //FINALPROJECT_MONEY_H

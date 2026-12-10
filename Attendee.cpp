@@ -1,15 +1,21 @@
 /**
 *Attendee.cpp:
-*Implementation file for the EventManager class.
+*Implementation file for the Attendee class.
 *
-*@author Shaheer Qureshi, Dylan Oliva
+*@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
 */
 #include <iostream>
 #include "Attendee.h"
 using namespace std;
 
+/** Creates an attendee.
+ * @param attendeeName Name of the attendee.
+ * @param student Student eligibility.
+ * @param senior Senior eligibility.
+ * @param member Membership eligibility.
+ * @param organizationName Organization name.
+ */
 Attendee::Attendee(const string& attendeeName, bool student, bool senior, bool member, const string& organizationName) {
-    //attendeeId = id;
     name = attendeeName;
     isStudent = student;
     isSenior = senior;
@@ -18,14 +24,20 @@ Attendee::Attendee(const string& attendeeName, bool student, bool senior, bool m
     orgName = organizationName;
 };
 
+/** Returns the attendee name. */
 string Attendee::getName() const {
     return name; // returns attendee's name
 };
 
+/** Returns the active status. */
 bool Attendee::getIsActive() const {
     return isActive; //tells if the attendee is still active or not
 };
 
+/** Finds the highest discount.
+ * @param daysBeforeEvent Days before the event.
+ * @return Discount in basis points.
+ */
 int Attendee::getHighestDiscountBasisPoints(int daysBeforeEvent) const {// this finds out how much discount an attendee is eligible for
     //Discount points:  student = 1000, senior = 1500, organization member = 2000,
     //early registration (at least 30 days) = 500.
@@ -56,29 +68,12 @@ int Attendee::getHighestDiscountBasisPoints(int daysBeforeEvent) const {// this 
     return max_points;
 };
 
+/** Marks the attendee inactive. */
 void Attendee::deactivate() {
     isActive = false;   //deactivates an attendee's account
 };
 
+/** Returns the attendee name. */
 string Attendee::getAttendeeName() {
     return name;
-}
-void Attendee::SaveToFile(ostream& out) const {
-    out << name << "\n";
-    out << orgName << "\n";
-    out << isStudent << " " << isSenior << " " << isMember << " " << isActive << "\n";
-}
-
-Attendee Attendee::LoadFromFile(istream& in) {
-    string name, org;
-    bool student, senior, member, active;
-    getline(in, name);
-    getline(in, org);
-    in >> student >> senior >> member >> active;
-    in.ignore();                              // newline after the flags line
-    Attendee a(name, student, senior, member, org);
-    if (!active) {
-        a.deactivate();                       // restore inactive attendees
-    }
-    return a;
 }
