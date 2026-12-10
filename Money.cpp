@@ -1,3 +1,9 @@
+/**
+*Money.cpp:
+*Implementation file for the EventManager class.
+*
+*@author Shaheer Qureshi, Dylan Oliva
+*/
 #include "Money.h"
 #include <iostream>
 #include <iomanip>

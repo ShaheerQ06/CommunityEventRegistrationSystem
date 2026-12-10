@@ -1,3 +1,10 @@
+/**
+*Money.h:
+*Implementation file for the EventManager class.
+*
+*@author Shaheer Qureshi, Dylan Oliva
+*/
+
 #ifndef FINALPROJECT_MONEY_H
 #define FINALPROJECT_MONEY_H
 #include <string>
