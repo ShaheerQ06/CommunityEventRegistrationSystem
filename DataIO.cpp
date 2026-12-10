@@ -167,7 +167,8 @@ bool Organization::Load(ifstream& in) {
  * @return True if saved successfully.
  */
 bool SaveData(const Organization& Org, const EventManager& Events) {
-    ofstream out("event_data.txt");
+    // Separate file for the team version - Zawad
+    ofstream out("team_event_data.txt");
     if (!out) return false;
     out << "Community Event Data 1\n";
     Org.Save(out);
@@ -183,7 +184,7 @@ bool SaveData(const Organization& Org, const EventManager& Events) {
  * @return True if loaded or no saved file exists.
  */
 bool LoadData(Organization& Org, EventManager& Events) {
-    ifstream in("event_data.txt");
+    ifstream in("team_event_data.txt");
     if (!in) return true; // First run: nothing to load.
     string heading;
     getline(in, heading);

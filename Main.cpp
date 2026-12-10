@@ -29,7 +29,7 @@ int main() {
    Organization Org;               // lives in main, so orgs aren't lost when you leave the menu
    // Restore saved data before opening the menu - Zawad
    if (!LoadData(Org, *Event)) {
-       cout << "Could not load event_data.txt. Saved data was not changed." << endl;
+       cout << "Could not load team_event_data.txt. Saved data was not changed." << endl;
        delete Event;
        return 1;
    }
