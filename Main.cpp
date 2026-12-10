@@ -8,6 +8,7 @@
 #include <iostream>
 #include <string>
 #include "EventManager.h"
+#include "DataIO.h" // File reading and writing - Zawad
 #include <vector>
 #include <fstream>
 #include <filesystem>
@@ -28,6 +29,12 @@ void LoadAll(Organization& Org, EventManager& Event);
 int main() {
    EventManager* Event = new EventManager();
    Organization Org;               // lives in main, so orgs aren't lost when you leave the menu
+   // Restore saved data before opening the menu - Zawad
+   if (!LoadData(Org, *Event)) {
+       cout << "Could not load team_event_data.txt. Saved data was not changed." << endl;
+       delete Event;
+       return 1;
+   }
    int mainchoice = 0;
    int choice = 0;
 
@@ -120,8 +127,11 @@ int main() {
    } while (mainchoice != 4);
 
 
+   // Save all data before quitting - Zawad
+   bool saved = SaveData(Org, *Event);
+   if (!saved) cout << "Could not save event data." << endl;
    delete Event;   // delete once, after the program is done
-   return 0;
+   return saved ? 0 : 1;
 }
 
 

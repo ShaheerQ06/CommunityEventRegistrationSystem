@@ -9,6 +9,7 @@
 #ifndef FINALPROJECT_EVENTMANAGER_H
 #define FINALPROJECT_EVENTMANAGER_H
 #include <string>
+#include <fstream>
 #include <vector>
 #include "Event.h"
 #include "Organization.h"
@@ -27,6 +28,9 @@ private:
     vector<Event> EventBook; //*2
     Money Ledger;
 public:
+    // Save and load this class - Zawad
+    void Save(ofstream& out) const;
+    bool Load(ifstream& in);
     EventManager(); //*3
     void CreateEvent(Organization& Org); //Creates the Event
     void DisplayEvent(int searchType); //Display all events
