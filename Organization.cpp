@@ -1,8 +1,8 @@
 /**
 *Organization.cpp:
-*Implementation file for the EventManager class.
+*Implementation file for the Organization class.
 *
-*@author Shaheer Qureshi, Dylan Oliva
+*@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
 */
 #include "Organization.h"
 using namespace std;
@@ -54,28 +54,42 @@ void Organization::DeleteOrg() {
    }
    cout << "Organization with name '" << targetName << "' not found." << endl;
 }
+/**
+ * Registers a person with an organization.
+ */
 void Organization::RegisterAttendee() {
     if (OrgBook.empty()) {
         cout << "No organizations to register with." << endl;
         return;
     }
-    int user_input = 0, t_People = 0;
+    int user_input = 0;
     string name;
     bool senior = false , student =false , member = false;
-        cin.ignore();
         cout<<"Enter your name: "<<endl;
-        getline(cin, name, '\n');
-        while (user_input < 1 || user_input > 3) {
+        getline(cin >> ws, name);
+        // Events identify attendees by name, so avoid duplicate names - Zawad
+        for (size_t i = 0; i < People.size(); i++) {
+            if (People[i].getName() == name) {
+                cout << "An attendee with this name already exists." << endl;
+                return;
+            }
+        }
+        while (user_input < 1 || user_input > 4) {
             cout << "Select your qualification from the following list:" << endl;
             cout << "1. Senior Citizen  \n"
                     "2. Student\n"
-                    "3. Neither" << endl;
+                    "3. Neither\n"
+                    "4. Both senior and student" << endl; // Allow both qualifications - Zawad
             cin >> user_input;
             switch (user_input) {
                 case 1:
                     senior = true;
                     break;
                 case 2:
+                    student = true;
+                    break;
+                case 4:
+                    senior = true;
                     student = true;
                     break;
                 default:
@@ -90,10 +104,20 @@ void Organization::RegisterAttendee() {
             cin >> orgChoice;
         } while (orgChoice < 1 || orgChoice > GetOrgCount());
     string selectedOrgName = OrgBook[orgChoice - 1].getOrganizationName();
+    // Ask about membership so the 20% discount can actually be used - Zawad
+    int memberChoice = 0;
+    do {
+        cout << "Are you a member of this organization? (1. Yes, 2. No): ";
+        if (!(cin >> memberChoice)) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            return;
+        }
+    } while (memberChoice != 1 && memberChoice != 2);
+    member = (memberChoice == 1);
     Attendee person(name, student, senior, member, selectedOrgName);
-    t_People++;
-    totalPeople = t_People;
     People.push_back(person);
+    totalPeople = static_cast<int>(People.size()); // Keep the actual total - Zawad
 }
 
 void Organization::RemoveAttendee() {
@@ -103,10 +127,11 @@ void Organization::RemoveAttendee() {
     }
     string checkName;
     cout << "Enter the name of the attendee to remove: " << endl;
-    getline(cin, checkName, '\n');
+    getline(cin >> ws, checkName); // Skip the newline left by the menu - Zawad
     for (auto i = People.begin(); i != People.end(); ++i) {
         if (i->getAttendeeName() == checkName) {
             People.erase(i);
+            totalPeople = static_cast<int>(People.size()); // Update the total - Zawad
             cout << "Attendee " << checkName << " removed." << endl;
             return;
         }
@@ -122,7 +147,7 @@ void Organization::DisplayOrg() {
        return;
    }
    cout << "\nCurrent Organizations:" << endl;
-   for (int i = 0; i < OrgBook.size(); ++i) { //Displays the name and max capacity of the group by using the getter functions
+   for (size_t i = 0; i < OrgBook.size(); ++i) { //Displays the name and max capacity of the group by using the getter functions
        cout << "Organization #" << (i + 1) << endl;
        cout << "Name:     " << OrgBook[i].getOrganizationName() << endl; //Getter function for OrganizationName
        cout << "Capacity: " << OrgBook[i].getOrganizationMax() << endl; //Getter function to get the max capacity

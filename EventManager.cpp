@@ -2,7 +2,7 @@
 *EventManager.cpp:
 *Implementation file for the EventManager class.
 *
-*@author Shaheer Qureshi, Dylan Oliva
+*@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
 */
 
 
@@ -38,8 +38,15 @@ void EventManager::CreateEvent(Organization& Org){ //asks user info for an event
        getline(cin, name, '\n'); //Getline will include whitespace in the answer
        cout<<"Enter the type of the event: "<<endl;
        getline(cin, type, '\n');
-       cout<<"Enter the status of the event: "<<endl;
+       cout<<"Enter the status of the event (Open or Closed): "<<endl;
        getline(cin, status, '\n');
+       // Use consistent event status values - Zawad
+       if (status == "open") status = "Open";
+       if (status == "closed") status = "Closed";
+       if (status != "Open" && status != "Closed") {
+           cout << "Invalid event status." << endl;
+           return;
+       }
        cout<<"Enter the location of the event: "<<endl;
        getline(cin, loc, '\n');
        cout<<"Enter the date of the event (MM/DD/YYYY): "<<endl;
@@ -52,6 +59,19 @@ void EventManager::CreateEvent(Organization& Org){ //asks user info for an event
        cin>>capacity;
        cout<<"Enter the EIN of the event: "<<endl;
        cin>> E_number;
+       // Reject invalid values and duplicate event numbers - Zawad
+       if (!cin || price < 0 || capacity <= 0 || E_number <= 0) {
+           cin.clear();
+           cin.ignore(10000, '\n');
+           cout << "Invalid event information." << endl;
+           return;
+       }
+       for (size_t i = 0; i < EventBook.size(); i++) {
+           if (EventBook[i].GetEventNumber() == E_number) {
+               cout << "This event number already exists." << endl;
+               return;
+           }
+       }
        Event New_Event(name, type, status, loc, date, startTime, price, capacity, E_number);
        EventBook.push_back(New_Event);
        int orgChoice = 0;
@@ -103,7 +123,9 @@ void EventManager::DisplayEvent(int searchType) {
                 EventBook[i].ListRegisteredAttendees();
                 cout << "Waitlist (" << EventBook[i].GetWaitlistCount() << "):" << endl;
                 EventBook[i].ListWaitlist();
-                return;
+                // Show available spaces and continue searching - Zawad
+                cout << "Available spaces: " << GetEventManagerCapacity(i) - EventBook[i].GetRegisteredCount() << endl;
+                cout << endl;
             }
         }
         if (found == false) {
@@ -131,7 +153,9 @@ void EventManager::DisplayEvent(int searchType) {
                 EventBook[i].ListRegisteredAttendees();
                 cout << "Waitlist (" << EventBook[i].GetWaitlistCount() << "):" << endl;
                 EventBook[i].ListWaitlist();
-                return;
+                // Show available spaces and continue searching - Zawad
+                cout << "Available spaces: " << GetEventManagerCapacity(i) - EventBook[i].GetRegisteredCount() << endl;
+                cout << endl;
             }
         }
         if (found == false) {
@@ -159,7 +183,9 @@ void EventManager::DisplayEvent(int searchType) {
                 EventBook[i].ListRegisteredAttendees();
                 cout << "Waitlist (" << EventBook[i].GetWaitlistCount() << "):" << endl;
                 EventBook[i].ListWaitlist();
-                return;
+                // Show available spaces and continue searching - Zawad
+                cout << "Available spaces: " << GetEventManagerCapacity(i) - EventBook[i].GetRegisteredCount() << endl;
+                cout << endl;
             }
         }
         if (found == false) {
@@ -187,7 +213,9 @@ void EventManager::DisplayEvent(int searchType) {
                 EventBook[i].ListRegisteredAttendees();
                 cout << "Waitlist (" << EventBook[i].GetWaitlistCount() << "):" << endl;
                 EventBook[i].ListWaitlist();
-                return;
+                // Show available spaces and continue searching - Zawad
+                cout << "Available spaces: " << GetEventManagerCapacity(i) - EventBook[i].GetRegisteredCount() << endl;
+                cout << endl;
             }
         }
         if (found == false) {
@@ -297,7 +325,15 @@ void EventManager::UpdateEvent() { //Dylan
             getline(cin >> ws, text);
             if (choice == 1) e.SetEventName(text);
             else if (choice == 2) e.SetEventType(text);
-            else if (choice == 3) e.SetEventStatus(text);
+            else if (choice == 3) {
+                if (text == "open") text = "Open";
+                if (text == "closed") text = "Closed";
+                if (text != "Open" && text != "Closed") {
+                    cout << "Enter Open or Closed." << endl;
+                    continue;
+                }
+                e.SetEventStatus(text);
+            } // Validate the new status - Zawad
             else if (choice == 4) e.SetEventLocation(text);
             else if (choice == 5) e.SetEventDate(text);
             else if (choice == 6) e.SetEventStartTime(text);
@@ -306,6 +342,13 @@ void EventManager::UpdateEvent() { //Dylan
         else if (choice == 7 || choice == 8) {
             cout << "Enter the new value: " << endl;
             cin >> number;
+            // Do not accept negative prices or a capacity below current bookings - Zawad
+            if (!cin || number < 0 || (choice == 8 && (number == 0 || number < e.GetRegisteredCount()))) {
+                cin.clear();
+                cin.ignore(10000, '\n');
+                cout << "Invalid value." << endl;
+                continue;
+            }
             if (choice == 7) e.SetEventPrice(number);
             else e.SetEventCapacity(number);
             cout << "Updated." << endl;
@@ -333,6 +376,10 @@ void EventManager::DeleteEvent() { //Dylan (Shaheer removed int number)
 
    cout << "No event with number " << EIN << " found" << endl;
 }
+/**
+ * Registers an attendee or adds them to the waitlist.
+ * @param attendeeList List of registered people.
+ */
 void EventManager::RegisterAttendee(const vector<Attendee>& attendeeList) {
     if (EventBook.empty()) {
         cout << "No events available for registration." << endl;
@@ -375,6 +422,16 @@ void EventManager::RegisterAttendee(const vector<Attendee>& attendeeList) {
 
     Event& e = EventBook[index];
 
+    // Closed events and inactive attendees cannot accept new bookings - Zawad
+    if (e.GetEventStatus() != "Open" || !selectedAttendee.getIsActive()) {
+        cout << "Registration is not available." << endl;
+        return;
+    }
+    if (e.IsAttendeeWaitlisted(selectedAttendee.getName())) {
+        cout << "This attendee is already on the waitlist." << endl;
+        return;
+    }
+
     // 3. Check if already registered
     if (e.IsAttendeeRegistered(selectedAttendee.getName())) {
         cout << selectedAttendee.getName() << " is already registered for " << e.GetEventName() << "." << endl;
@@ -398,12 +455,21 @@ void EventManager::RegisterAttendee(const vector<Attendee>& attendeeList) {
     int daysBeforeEvent = 0;
     cout << "How many days before the event is this registration? ";
     cin >> daysBeforeEvent;
+    if (!cin || daysBeforeEvent < 0) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cout << "Invalid number of days." << endl;
+        return;
+    } // Reject registrations entered after the event - Zawad
 
     int discountBps = selectedAttendee.getHighestDiscountBasisPoints(daysBeforeEvent);
     double discountPercent = discountBps / 100.0;
     double finalPrice = e.GetEventPrice() * (1.0 - discountBps / 10000.0);
 
-    e.AddAttendee(selectedAttendee);
+    if (!e.AddAttendee(selectedAttendee)) {
+        cout << "Registration could not be completed." << endl;
+        return;
+    } // Only confirm a successful registration - Zawad
 
     cout << "\nRegistration confirmed!" << endl;
     cout << "Attendee: " << selectedAttendee.getName() << endl;

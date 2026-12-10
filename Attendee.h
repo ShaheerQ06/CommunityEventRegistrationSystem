@@ -1,4 +1,8 @@
-
+/**
+ * Attendee.h:
+ * Header file for the Attendee class.
+ * @author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
+ */
 #ifndef ATTENDEE_H
 #define ATTENDEE_H
 
@@ -9,7 +13,7 @@ using namespace std;
 
 class Attendee {
 private:
-    int attendeeId;      // Unique ID for this person
+    int attendeeId;      // Reserved for an ID; names are used in the current system.
     string name;   // Attendee's name
     bool isStudent;     // True if eligible for the student discount
     bool isSenior;      // True if eligible for the senior discount

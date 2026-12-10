@@ -2,7 +2,7 @@
 *Event.cpp:
 *Implementation file for the Event class.
 *
-*@author Shaheer Qureshi, Dylan Oliva
+*@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
 */
 
 
@@ -22,14 +22,17 @@ using namespace std;
 
 
 Event::Event() { //Constructor for the class; initializes - shaheer
-   string eventName = " ";
-   string eventType = " ";
-   string eventStatus = " ";
-   string eventDate = " ";
-   string location = " ";
-   int standardPrice = 0;
-   int eventCapacity = 0;
-   int eventNumber = 0; // Event identification number
+   // Initialize the actual class variables, not local copies - Zawad
+   eventName = " ";
+   eventType = " ";
+   eventStatus = " ";
+   eventDate = " ";
+   location = " ";
+   eventStartTime = " ";
+   standardPrice = 0;
+   eventCapacity = 0;
+   eventNumber = 0;
+   nextEventNumber = 0;
 }
 Event::Event(string a, string b, string c, string d, string e, string ST, int f, int g, int h) { //Parameterized constructor for the class - shaheer
    eventName = a;
@@ -41,6 +44,7 @@ Event::Event(string a, string b, string c, string d, string e, string ST, int f,
    standardPrice= f;
    eventCapacity= g;
    eventNumber= h;
+   nextEventNumber = 0; // Initialize the unused counter - Zawad
 }
 /**Function GetEventName begins with program execution
 *@return private string attribute eventName
@@ -88,8 +92,15 @@ bool Event::IsAttendeeRegistered(const std::string& attendeeName) const {
    return false;
 }
 
+/**
+ * Adds an attendee if a spot is available.
+ * @param attendee Person registering.
+ * @return True if added.
+ */
 bool Event::AddAttendee(const Attendee& attendee) {
-   if (IsFull() || IsAttendeeRegistered(attendee.getName())) {
+   // Do not register inactive or already waitlisted attendees - Zawad
+   if (!attendee.getIsActive() || IsFull() || IsAttendeeRegistered(attendee.getName())
+       || IsAttendeeWaitlisted(attendee.getName())) {
       return false;
    }
    registeredAttendees.push_back(attendee);
@@ -119,8 +130,15 @@ bool Event::IsAttendeeWaitlisted(const string& attendeeName) const {
    return false;
 }
 
+/**
+ * Adds an attendee to the waiting list.
+ * @param attendee Person joining the list.
+ * @return True if added.
+ */
 bool Event::AddToWaitlist(const Attendee& attendee) {
-   if (IsAttendeeRegistered(attendee.getName()) || IsAttendeeWaitlisted(attendee.getName())) {
+   // Only active attendees can join a full event's waitlist - Zawad
+   if (!attendee.getIsActive() || !IsFull() || IsAttendeeRegistered(attendee.getName())
+       || IsAttendeeWaitlisted(attendee.getName())) {
       return false;
    }
    waitlist.push_back(attendee);
