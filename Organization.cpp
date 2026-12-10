@@ -59,7 +59,7 @@ void Organization::RegisterAttendee() {
         cout << "No organizations to register with." << endl;
         return;
     }
-    int user_input = 0;
+    int user_input = 0, t_People = 0;
     string name;
     bool senior = false , student =false , member = false;
         cin.ignore();
@@ -90,6 +90,8 @@ void Organization::RegisterAttendee() {
         } while (orgChoice < 1 || orgChoice > GetOrgCount());
     string selectedOrgName = OrgBook[orgChoice - 1].getOrganizationName();
     Attendee person(name, student, senior, member, selectedOrgName);
+    t_People++;
+    totalPeople = t_People;
     People.push_back(person);
 }
 
@@ -125,6 +127,8 @@ void Organization::ListOrgs() const {
 void Organization::AddEventToOrg(int orgIndex, int ein) {
    OrgBook[orgIndex].EventEINs.push_back(ein);
 }
+
+int Organization::getTotalPeople() { return totalPeople; }
 
 
 

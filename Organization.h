@@ -17,7 +17,7 @@ private:
     vector<Organization> OrgBook; //Vector to hold all of Organization
     vector<int> EventEINs;
     vector<Attendee> People;
-
+    int totalPeople = 0;
 
 public:
     Organization(); //Default constructor
@@ -38,6 +38,8 @@ public:
     int GetOrgCount() const { return OrgBook.size(); }
     void ListOrgs() const;
     void AddEventToOrg(int orgIndex, int ein);
+
+    int getTotalPeople();
 };
 
 

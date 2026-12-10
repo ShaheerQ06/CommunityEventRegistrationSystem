@@ -296,18 +296,21 @@ void EventManager::UpdateEvent() { //Dylan
         }
     } while (choice != 9);
 }
-void EventManager::DeleteEvent(int number) { //Dylan
+void EventManager::DeleteEvent() { //Dylan (Shaheer removed int number)
     if (EventBook.empty()) {
         cout << "No events to delete." << endl;
         return;
     }
+    int EIN;
+    cout << "Enter the number of the event to remove: " << endl;
+    cin >> EIN;
    for (auto i = EventBook.begin(); i != EventBook.end(); ++i) {
-       if (i->GetEventNumber() == number) {
+       if (i->GetEventNumber() == EIN) {
            EventBook.erase(i);
-           cout << "Event " << number << " deleted" << endl;
+           cout << "Event " << EIN << " deleted" << endl;
            return;
        }
    }
-   cout << "No event with number " << number << " found" << endl;
+   cout << "No event with number " << EIN << " found" << endl;
 }
 

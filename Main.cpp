@@ -32,8 +32,8 @@ int main() {
 
    do {
        cout << "\nWelcome to Event Manager" << endl;
-       cout << "1. Create an Organization" << endl;
-       cout << "2. Create an Event" << endl;
+       cout << "1. Manage Organizations" << endl;
+       cout << "2. Manage Events" << endl;
        cout << "3. Quit" << endl;
        cout << "Enter choice: ";
        cin >> mainchoice;
@@ -65,10 +65,10 @@ int main() {
                    Event->UpdateEvent();
                }
                else if (choice == 3) {
-                   int EIN;
-                   cout << "Enter the number of the event to remove: " << endl;
-                   cin >> EIN;
-                   Event->DeleteEvent(EIN);
+                   //int EIN;
+                   //cout << "Enter the number of the event to remove: " << endl;
+                   //cin >> EIN;
+                   Event->DeleteEvent();
                }
                else if (choice == 4) {
                    int searchChoice;
@@ -100,7 +100,8 @@ void OrgMenu(Organization& Org) {
        cout << "\n1. Create an Organization" << endl;
        cout << "2. Remove an Organization" << endl;
        cout << "3. Display Organizations" << endl;
-       cout << "4. Exit " << endl;
+       cout << "4. Register Attendees" << endl;
+       cout << "5. Exit " << endl;
        cout << "Enter choice: ";
        cin >> choice;
        if (choice == 1) {
@@ -113,6 +114,9 @@ void OrgMenu(Organization& Org) {
            Org.DisplayOrg();
        }
        else if (choice == 4) {
+           Org.RegisterAttendee();
+       }
+       else if (choice == 5) {
            cout << "Returning to Main Menu..." << endl;
            return;         // this is what actually leaves the menu
        }
