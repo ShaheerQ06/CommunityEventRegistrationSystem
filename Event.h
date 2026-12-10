@@ -18,9 +18,7 @@
 //*3 constructor & parameterized constructor to allow for dynamically stored objects in a vector - shaheer
 //*4 getters initialized; moved from EventManager header file - shaheer
 
-
 using namespace std;
-
 
 //*1
 class Event {
@@ -37,8 +35,6 @@ class Event {
     vector<Attendee> registeredAttendees;
     vector<Attendee> waitlist;
     //*2
-
-
     //*3
 public:
     Event();
@@ -76,9 +72,7 @@ public:
 
     bool RemoveRegisteredAttendee(int index, string& removedName, string& promotedName);
     bool RemoveWaitlistedAttendee(int index, string& removedName);
-
 };
-
 
 #endif //FINALPROJECT_EVENT_H
 

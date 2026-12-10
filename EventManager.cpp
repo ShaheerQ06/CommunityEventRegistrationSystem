@@ -20,7 +20,6 @@
 //*4 couldn't get this code to work with the new format - shaheer
 //*5 made new getter functions for EventManager using Event class getters as they contain all of the private variable we need to 'get' - shaheer
 
-
 using namespace std;
 
 

@@ -155,3 +155,4 @@ const vector<Attendee>& Organization::GetAttendees() const { return People; }
 
 
 
+

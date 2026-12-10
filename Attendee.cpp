@@ -6,8 +6,8 @@
 */
 #include <iostream>
 #include "Attendee.h"
-using namespace std;
 
+using namespace std;
 
 Attendee::Attendee(const string& attendeeName, bool student, bool senior, bool member, string& organizationName) {
     //attendeeId = id;
@@ -18,21 +18,13 @@ Attendee::Attendee(const string& attendeeName, bool student, bool senior, bool m
     isActive = true;
 };
 
-
-
-
-
 string Attendee::getName() const {
     return name; // returns attendee's name
 };
 
-
-
-
 bool Attendee::getIsActive() const {
     return isActive; //tells if the attendee is still active or not
 };
-
 
 int Attendee::getHighestDiscountBasisPoints(int daysBeforeEvent) const {// this finds out how much discount an attendee is eligible for
     //Discount points:  student = 1000, senior = 1500, organization member = 2000,
@@ -69,10 +61,8 @@ int Attendee::getHighestDiscountBasisPoints(int daysBeforeEvent) const {// this 
         }
     }
 
-
     return max_points;
 };
-
 
 void Attendee::deactivate() {
     isActive = false;   //deactivates an attendee's account

@@ -7,10 +7,6 @@
 
 using namespace std;
 
-
-
-
-
 class Attendee {
 private:
     int attendeeId;      // Unique ID for this person
@@ -21,8 +17,6 @@ private:
     bool isActive;      // False if the attendee has been deactivated
     string orgName;
 
-
-
 public:
     Attendee(const string& attendeeName, bool student, bool senior, bool member, string& organizationName); // Creates an attendee and sets their information.
     string getName() const;    // Returns this attendee's name.
@@ -31,7 +25,6 @@ public:
     void deactivate(); // Marks the attendee inactive while preserving their booking history.
     string getAttendeeName();
 };
-
 
 #endif
 

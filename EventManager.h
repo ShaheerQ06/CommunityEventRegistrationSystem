@@ -47,8 +47,5 @@ public:
     void RemoveAttendee();
 };
 
-
-
-
 #endif //FINALPROJECT_EVENTMANAGER_H
 

@@ -9,7 +9,6 @@
 
 using namespace std;
 
-
 class Organization {
 private:
     string OrganizationName; //Name of the Organization
@@ -29,11 +28,9 @@ public:
     void RegisterAttendee();
     void RemoveAttendee();
 
-
     // These functions will allow us to grab what we need for functions above. These are the Getters.
     string getOrganizationName() const { return OrganizationName; }
     int getOrganizationMax() const { return OrganizationMax; }
-
 
     //This is for vector<int> EventEINs
     int GetOrgCount() const { return OrgBook.size(); }
@@ -43,9 +40,6 @@ public:
     int getTotalPeople();
     const vector<Attendee>& GetAttendees() const;
 };
-
-
-
 
 #endif //FINALPROJECT_ORGANIZATION_H
 
