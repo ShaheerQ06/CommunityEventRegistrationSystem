@@ -10,6 +10,13 @@
 #include <cmath>
 using namespace std;
 
+
+/** Initializes the payment totals. */
+Money::Money() {
+    totalCollected = 0;
+    totalRefunded = 0;
+}
+
 /** Calculates the discounted price.
  * @param price Standard ticket price.
  * @param discountBps Discount in basis points.
@@ -125,7 +132,8 @@ bool Money::LoadFromFile(istream& in) {
         else if (status == "No") p.cancelled = false;
         else return false;
         getline(in, rest);
-        if (p.amount < 0 || p.refund < 0 || p.refund > p.amount) return false;
+        if (!in || p.eventEIN <= 0 || p.amount < 0 || p.refund < 0 || p.refund > p.amount) return false;
+        if (!p.cancelled && p.refund != 0) return false;
         payments.push_back(p);
         totalCollected += p.amount;
         totalRefunded += p.refund;

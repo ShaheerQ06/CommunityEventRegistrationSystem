@@ -3,6 +3,7 @@ cmake_minimum_required(VERSION 3.20)
 project(FinalProject)
 
 set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(FinalProject Main.cpp
         EventManager.cpp
@@ -16,4 +17,5 @@ add_executable(FinalProject Main.cpp
         Money.cpp
         Money.h
         DataIO.cpp
-        DataIO.h)
+        DataIO.h
+)

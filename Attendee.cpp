@@ -7,7 +7,6 @@
 #include <iostream>
 #include "Attendee.h"
 using namespace std;
-
 /** Creates an attendee.
  * @param attendeeName Name of the attendee.
  * @param student Student eligibility.
@@ -22,29 +21,29 @@ Attendee::Attendee(const string& attendeeName, bool student, bool senior, bool m
     isMember = member;
     isActive = true;
     orgName = organizationName;
-};
+}
 
 /** Returns the attendee name. */
 string Attendee::getName() const {
     return name; // returns attendee's name
-};
+}
 
 /** Returns the active status. */
 bool Attendee::getIsActive() const {
     return isActive; //tells if the attendee is still active or not
-};
+}
 
 /** Finds the highest discount.
  * @param daysBeforeEvent Days before the event.
+ * @param eventOrg Organization hosting the event.
  * @return Discount in basis points.
  */
-int Attendee::getHighestDiscountBasisPoints(int daysBeforeEvent) const {// this finds out how much discount an attendee is eligible for
+int Attendee::getHighestDiscountBasisPoints(int daysBeforeEvent, const string& eventOrg) const {// this finds out how much discount an attendee is eligible for
     //Discount points:  student = 1000, senior = 1500, organization member = 2000,
     //early registration (at least 30 days) = 500.
     // Returns only the highest discount, not a combined discount.
     // points[0]=Senior, points[1] =student,  points[2]=organization  member
     int points[4] = {0};
-
 
     if (isSenior) {
         points[0] = 1500;
@@ -52,7 +51,7 @@ int Attendee::getHighestDiscountBasisPoints(int daysBeforeEvent) const {// this 
     if (isStudent) {
         points[1] = 1000;
     }
-    if (isMember) {
+    if (isMember && orgName == eventOrg) {
         points[2] = 2000;
     }
     if (daysBeforeEvent >= 30) {
@@ -66,12 +65,12 @@ int Attendee::getHighestDiscountBasisPoints(int daysBeforeEvent) const {// this 
     }
 
     return max_points;
-};
+}
 
 /** Marks the attendee inactive. */
 void Attendee::deactivate() {
     isActive = false;   //deactivates an attendee's account
-};
+}
 
 /** Returns the attendee name. */
 string Attendee::getAttendeeName() {
@@ -82,4 +81,14 @@ string Attendee::getAttendeeName() {
 /** Returns the organization name. */
 string Attendee::getOrganizationName() const {
     return orgName;
+}
+
+/** Default constructor used when loading an attendee. */
+Attendee::Attendee() {
+    name = "";
+    orgName = "";
+    isStudent = false;
+    isSenior = false;
+    isMember = false;
+    isActive = true;
 }

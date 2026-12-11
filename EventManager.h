@@ -5,7 +5,6 @@
 *@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
 */
 
-
 #ifndef FINALPROJECT_EVENTMANAGER_H
 #define FINALPROJECT_EVENTMANAGER_H
 #include <string>
@@ -14,8 +13,6 @@
 #include "Event.h"
 #include "Organization.h"
 #include "Money.h"
-
-
 //*1 removed private member variables as we now have them in Event class - shaheer
 //*2 made a vector of datatype Event, to store an array of temporary objects in a permanent private variable (the temporary objects in createEvent function
 //are not lost as this private variable stores them) - shaheer
@@ -27,7 +24,7 @@ class EventManager {
 private:
     vector<Event> EventBook; //*2
     Money Ledger;
-    void PromoteWaitlist(Event& e, int daysBefore);
+    void PromoteWaitlist(Event& e, int daysBefore, const Organization& Org);
 public:
     // Save and load this class - Zawad
     void Save(ofstream& out) const;
@@ -36,7 +33,7 @@ public:
     void CreateEvent(Organization& Org); //Creates the Event
     void DisplayEvent(int searchType); //Display all events
     void DeleteEvent(Organization& Org); //Deletes an event due to event number
-    void UpdateEvent(); //Update certain portions of the vent
+    void UpdateEvent(const Organization& Org); //Update certain portions of the vent
     void DisplayAttendeeEvents(const vector<Attendee>& attendeeList); //Display all events attendees are registered for
     //*4
     string GetEventManagerName(int i);
@@ -49,14 +46,12 @@ public:
     int GetEventManagerEIN(int i);
     string GetEventManagerStartTime(int i);
 
-    void RegisterAttendee(const std::vector<Attendee>& attendeeList);
-    void RemoveAttendee();
+    void RegisterAttendee(const Organization& Org);
+    void RemoveAttendee(const Organization& Org);
 
     void DisplayRevenue();
     void RemoveOrganizationAttendee(Organization& Org);
 
-
 };
 
 #endif //FINALPROJECT_EVENTMANAGER_H
-

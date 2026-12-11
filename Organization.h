@@ -9,7 +9,6 @@
 #include <fstream>
 #include <vector>
 #include "Attendee.h"
-
 using namespace std;
 
 class Organization {
@@ -19,7 +18,7 @@ private:
     vector<Organization> OrgBook; //Vector to hold all of Organization
     vector<int> EventEINs;
     vector<Attendee> People; //Used in loading and saving data
-    int totalPeople = 0;
+    int totalPeople;
 
 public:
     // Save and load this class - Zawad
@@ -30,26 +29,25 @@ public:
     void CreateOrg(); //Inputs the name and the max capacity the user inputs
     void DeleteOrg(); //Removes the organization the user decides
     void DisplayOrg(); //Display all Organization
-    bool HasOrgs() const { return !OrgBook.empty(); }
+    bool HasOrgs() const;
     void RegisterAttendee();
     void RemoveAttendee();
     void RemoveAttendee(string name);
 
     // These functions will allow us to grab what we need for functions above. These are the Getters.
-    string getOrganizationName() const { return OrganizationName; }
-    int getOrganizationMax() const { return OrganizationMax; }
+    string getOrganizationName() const;
+    int getOrganizationMax() const;
 
     //This is for vector<int> EventEINs
-    int GetOrgCount() const { return OrgBook.size(); }
+    int GetOrgCount() const;
     void ListOrgs() const;
     void AddEventToOrg(int orgIndex, int ein);
+    string GetEventOrganization(int ein) const;
     void RemoveEventFromOrg(int ein);
 
     int getTotalPeople();
     const vector<Attendee>& GetAttendees() const;
 
-
 };
 
 #endif //FINALPROJECT_ORGANIZATION_H
-

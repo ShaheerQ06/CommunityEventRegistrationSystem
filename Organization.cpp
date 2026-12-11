@@ -13,16 +13,17 @@
 #include "EventManager.h"
 using namespace std;
 
-
 /** Initializes organization information. */
 Organization::Organization() { //default constructor
    OrganizationName = "";
    OrganizationMax = 0;
+   totalPeople = 0;
 }
 /** Initializes organization information. */
 Organization::Organization(string name, int maxCap) { //Paramterized constructor
    OrganizationName = name;
    OrganizationMax = maxCap;
+   totalPeople = 0;
 }
 /** Creates an organization. */
 void Organization::CreateOrg() {
@@ -101,8 +102,7 @@ void Organization::RegisterAttendee() {
             cout << "1. Senior Citizen  \n"
                     "2. Student\n"
                     "3. Neither\n"
-                    "4. Both senior and student\n"
-                    "5. Member of the organization" << endl; // Allow both qualifications - Zawad
+                    "4. Both senior and student" << endl;
             if (!ReadInput(user_input)) return;
             switch (user_input) {
                 case 1:
@@ -136,7 +136,7 @@ void Organization::RegisterAttendee() {
     member = (memberChoice == 1);
     Attendee person(name, student, senior, member, selectedOrgName);
     People.push_back(person);
-    totalPeople = static_cast<int>(People.size()); // Keep the actual total - Zawad
+    totalPeople = People.size(); // Keep the actual total - Zawad
 }
 
 /** Removes an attendee or cancels a booking. */
@@ -156,7 +156,7 @@ void Organization::RemoveAttendee(string checkName) {
     for (auto i = People.begin(); i != People.end(); ++i) {
         if (i->getAttendeeName() == checkName) {
             People.erase(i);
-            totalPeople = static_cast<int>(People.size()); // Update the total - Zawad
+            totalPeople = People.size(); // Update the total - Zawad
             cout << "Attendee " << checkName << " removed." << endl;
             return;
         }
@@ -164,7 +164,6 @@ void Organization::RemoveAttendee(string checkName) {
 
     cout << "No attendee named '" << checkName << "' found" << endl;
 }
-
 
 /** Displays the organizations and their event IDs. */
 void Organization::DisplayOrg() {
@@ -187,7 +186,6 @@ void Organization::DisplayOrg() {
        cout << endl;
    }
 
-
 }
 /** Lists organization names. */
 void Organization::ListOrgs() const {
@@ -195,7 +193,6 @@ void Organization::ListOrgs() const {
        cout << (i + 1) << ". " << OrgBook[i].getOrganizationName() << endl;
    }
 }
-
 
 /** Adds an event ID to an organization. */
 void Organization::AddEventToOrg(int orgIndex, int ein) {
@@ -222,4 +219,36 @@ void Organization::RemoveEventFromOrg(int ein) {
             }
         }
     }
+}
+
+// Definitions moved out of the header.
+/** Returns whether organizations exist. */
+bool Organization::HasOrgs() const {
+    return !OrgBook.empty();
+}
+
+/** Returns the organization name. */
+string Organization::getOrganizationName() const {
+    return OrganizationName;
+}
+
+/** Returns the organization capacity. */
+int Organization::getOrganizationMax() const {
+    return OrganizationMax;
+}
+
+/** Returns the number of organizations. */
+int Organization::GetOrgCount() const {
+    return OrgBook.size();
+}
+
+/** Returns the organization hosting the given event. */
+string Organization::GetEventOrganization(int ein) const {
+    for (size_t i = 0; i < OrgBook.size(); i++) {
+        for (size_t j = 0; j < OrgBook[i].EventEINs.size(); j++) {
+            if (OrgBook[i].EventEINs[j] == ein) return OrgBook[i].OrganizationName;
+        }
+    }
+    return "";
+
 }
