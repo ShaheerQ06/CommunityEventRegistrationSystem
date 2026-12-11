@@ -2,6 +2,7 @@
 * Attendee.h: Header file for the Attendee class.
  * @author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
  */
+
 #ifndef ATTENDEE_H
 #define ATTENDEE_H
 

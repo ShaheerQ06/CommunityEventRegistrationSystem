@@ -13,7 +13,6 @@
 #include "Event.h"
 #include "Organization.h"
 #include "Money.h"
-
 //*1 removed private member variables as we now have them in Event class - shaheer
 //*2 made a vector of datatype Event, to store an array of temporary objects in a permanent private variable (the temporary objects in createEvent function
 //are not lost as this private variable stores them) - shaheer

@@ -10,6 +10,7 @@
 #include <cmath>
 using namespace std;
 
+
 /** Initializes the payment totals. */
 Money::Money() {
     totalCollected = 0;

@@ -74,7 +74,6 @@ public:
     bool RemoveWaitlistedAttendee(int index, string& removedName);
     bool PromoteAttendee(int daysBefore, string& name, int& discount, const string& eventOrg);
     void Cancel();
-
 };
 
 #endif //FINALPROJECT_EVENT_H

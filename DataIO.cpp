@@ -25,6 +25,7 @@ bool ReadInput(int& number) {
         cout << "Please enter a whole number." << endl;
         return false;
     }
+
     if (!cin.eof()) {
         cin.clear();
         string rest;

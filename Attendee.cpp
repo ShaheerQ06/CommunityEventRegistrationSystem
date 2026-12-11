@@ -7,7 +7,6 @@
 #include <iostream>
 #include "Attendee.h"
 using namespace std;
-
 /** Creates an attendee.
  * @param attendeeName Name of the attendee.
  * @param student Student eligibility.

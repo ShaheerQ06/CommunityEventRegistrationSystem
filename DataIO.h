@@ -8,7 +8,6 @@
 
 #include "EventManager.h"
 #include "Organization.h"
-
 /** Reads a menu choice. */
 bool ReadInput(int& number);
 

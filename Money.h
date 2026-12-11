@@ -19,7 +19,6 @@ struct Payment {
     double refund;
     bool cancelled;
 };
-
 class Money {
 private:
     vector<Payment> payments;      // Payment history

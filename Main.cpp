@@ -22,6 +22,7 @@ void OrgMenu(Organization& Org);
  * @return 0 on success, 1 on file error.
  */
 
+
 int main() {
    EventManager* Event = new EventManager();
    Organization Org;               // lives in main, so orgs aren't lost when you leave the menu

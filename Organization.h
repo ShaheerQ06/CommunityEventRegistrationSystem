@@ -9,7 +9,6 @@
 #include <fstream>
 #include <vector>
 #include "Attendee.h"
-
 using namespace std;
 
 class Organization {

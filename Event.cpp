@@ -150,7 +150,6 @@ bool Event::RemoveRegisteredAttendee(int index, string& removedName, string& pro
    promotedName = ""; // Manager promotes only when the event is still open.
    return true;
 }
-
 /** Removes a waiting attendee by index. */
 bool Event::RemoveWaitlistedAttendee(int index, string& removedName) {
    if (index < 0 || index >= GetWaitlistCount()) {

@@ -556,5 +556,6 @@ void EventManager::RemoveOrganizationAttendee(Organization& Org) {
             return;
         }
     }
+
     Org.RemoveAttendee(name);
 }
