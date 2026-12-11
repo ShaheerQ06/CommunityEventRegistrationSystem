@@ -52,7 +52,6 @@ public:
     int GetEventCapacity();
     int GetEventNumber();
     string GetEventStartTime() const { return eventStartTime; }
-
     void SetEventName(const string& v)     { eventName = v; }
     void SetEventType(const string& v)     { eventType = v; }
     void SetEventStatus(const string& v)   { eventStatus = v; }

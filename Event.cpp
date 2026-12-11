@@ -1,20 +1,16 @@
 /**
 *Event.cpp:
 *Implementation file for the Event class.
-*
 *@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
 */
 
 #include "Event.h"
-
 //camelCased name for all 3 integers - shaheer
 //changed EIN to eventNumber - shaheer
 //migrated code (constructor & parameterized constructor) that was in EventManager class to be here - shaheer
 //migrated getters from EventManager class - shaheer
 
-
 using namespace std;
-
 
 /** Initializes event information. */
 Event::Event() { //Constructor for the class; initializes - shaheer
@@ -165,10 +161,8 @@ bool Event::RemoveRegisteredAttendee(int index, string& removedName, string& pro
    if (index < 0 || index >= static_cast<int>(registeredAttendees.size())) {
       return false;
    }
-
    removedName = registeredAttendees[index].getName();
    registeredAttendees.erase(registeredAttendees.begin() + index);
-
    promotedName = ""; // Manager promotes only when the event is still open.
    return true;
 }
@@ -178,7 +172,6 @@ bool Event::RemoveWaitlistedAttendee(int index, string& removedName) {
    if (index < 0 || index >= static_cast<int>(waitlist.size())) {
       return false;
    }
-
    removedName = waitlist[index].getName();
    waitlist.erase(waitlist.begin() + index);
    return true;

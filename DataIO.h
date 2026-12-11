@@ -10,7 +10,6 @@
 #include "Organization.h"
 
 bool ReadInput(int& number);
-
 bool SaveData(const Organization& Org, const EventManager& Events);
 bool LoadData(Organization& Org, EventManager& Events);
 
