@@ -96,7 +96,7 @@ void Organization::RegisterAttendee() {
                 return;
             }
         }
-        while (user_input < 1 || user_input > 5) {
+        while (user_input < 1 || user_input > 4) {
             cout << "Select your qualification from the following list:" << endl;
             cout << "1. Senior Citizen  \n"
                     "2. Student\n"
@@ -114,9 +114,6 @@ void Organization::RegisterAttendee() {
                 case 4:
                     senior = true;
                     student = true;
-                    break;
-                case 5:
-                    member = true;
                     break;
                 default:
                     break;
