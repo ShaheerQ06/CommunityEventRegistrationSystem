@@ -1,7 +1,9 @@
-
-
-
-
+/**
+*Organization.h:
+*Implementation file for the EventManager class.
+*
+*@author Shaheer Qureshi, Dylan Oliva
+*/
 #ifndef FINALPROJECT_ORGANIZATION_H
 #define FINALPROJECT_ORGANIZATION_H
 #include <iostream>
