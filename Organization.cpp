@@ -11,18 +11,27 @@
 #include "Attendee.h"
 #include "EventManager.h"
 using namespace std;
-
-
-
-
+/**
+ * Default constructor. Creates an Organization with no name and a capacity of 0.
+ */
 Organization::Organization() { //default constructor
   OrganizationName = "";
   OrganizationMax = 0;
 }
+/**
+ * Parameterized constructor. Creates an Organization with a name and capacity.
+ *
+ * @param name   the name of the organization
+ * @param maxCap the maximum capacity of the organization
+ */
 Organization::Organization(string name, int maxCap) { //Paramterized constructor
   OrganizationName = name;
   OrganizationMax = maxCap;
 }
+/**
+ * Asks the user for an organization's name and max capacity, then adds it to
+ * OrgBook. Repeats until the user chooses not to add another one.
+ */
 void Organization::CreateOrg() {
   int user_input;
   do {
@@ -44,6 +53,11 @@ void Organization::CreateOrg() {
       }while (user_input != 1 && user_input != 2); //Error handling and checking
   } while (user_input != 2);
 }
+/**
+ * Removes an organization chosen by name.
+ * Prints a message if there are no organizations or no organization has
+ * that name.
+ */
 void Organization::DeleteOrg() {
   if (OrgBook.empty()) { //If our vault OrgBook is empty then you can't delete any organization
       cout << "No organizations to delete." << endl;
@@ -61,6 +75,12 @@ void Organization::DeleteOrg() {
   }
   cout << "Organization with name '" << targetName << "' not found." << endl;
 }
+/**
+ * Creates a new attendee and adds it to the attendee list (People).
+ * Asks for the attendee's name, whether they are a senior citizen, a student
+ * or neither (which decides their discount), and which organization they
+ * belong to. Does nothing if no organizations exist yet.
+ */
 void Organization::RegisterAttendee() {
    if (OrgBook.empty()) {
        cout << "No organizations to register with." << endl;
@@ -102,8 +122,12 @@ void Organization::RegisterAttendee() {
    totalPeople = t_People;
    People.push_back(person);
 }
-
-
+/**
+ * Removes an attendee from the attendee list, chosen by typing their name.
+ * Prints a message if there are no attendees or no attendee has that name.
+ * This only deletes them from the list; it does not touch their event
+ * registrations 
+ */
 void Organization::RemoveAttendee() {
    if (People.empty()) {
        cout << "No Attendees to remove." << endl;
@@ -123,10 +147,10 @@ void Organization::RemoveAttendee() {
 
    cout << "No attendee named '" << checkName << "' found" << endl;
 }
-
-
-
-
+/**
+ * Prints every organization with its number, name, capacity and the EINs of
+ * the events that belong to it. Prints a message if there are none.
+ */
 void Organization::DisplayOrg() {
   if (OrgBook.empty()) { //If the OrgBook has no organization then it displays its empy
       cout << "No organizations to display." << endl;
@@ -146,33 +170,51 @@ void Organization::DisplayOrg() {
       }
       cout << endl;
   }
-
-
-
-
 }
-void Organization::ListOrgs() const {
+/**
+ * Prints a short numbered list of the organization names. Used wherever the
+ * user has to pick an organization by number.
+ */
+void Organization::ListOrgs() const
+{
   for (size_t i = 0; i < OrgBook.size(); ++i) {
       cout << (i + 1) << ". " << OrgBook[i].getOrganizationName() << endl;
   }
 }
-
-
-
-
-void Organization::AddEventToOrg(int orgIndex, int ein) {
+/**
+ * Links an event to an organization by saving the event's EIN in that
+ * organization's list of events.
+ *
+ * @param orgIndex position of the organization in OrgBook (0-based)
+ * @param ein      the event number (EIN) to add
+ */
+void Organization::AddEventToOrg(int orgIndex, int ein)
+{
   OrgBook[orgIndex].EventEINs.push_back(ein);
 }
-
-
+/**
+ * Gets the total people count stored by this object.
+ * @return the value of totalPeople
+ */
 int Organization::getTotalPeople() {
    return totalPeople;
 }
-
-
+/**
+ * Gets the list of all attendees. Returned as a const reference so callers
+ * can read the list without copying it or changing it.
+ * @return the vector of attendees (People)
+ */
 const vector<Attendee>& Organization::GetAttendees() const {
    return People;
 }
+/**
+ * Deletes an attendee from the attendee list by name, without any prompts.
+ * Used by EventManager::RemoveAttendeeEntirely after the attendee has been
+ * removed from every event.
+ *
+ * @param name the name of the attendee to delete
+ * @return true if an attendee was found and deleted, otherwise false
+ */
 bool Organization::RemoveAttendeeByName(const string& name) {
     for (auto i = People.begin(); i != People.end(); ++i) {
         if (i->getName() == name) {
@@ -183,8 +225,13 @@ bool Organization::RemoveAttendeeByName(const string& name) {
     }
     return false;
 }
-
-
+/**
+ * Writes all organizations and attendees to the save file.
+ * Format: the organization count, then for each one its name, max capacity
+ * and event EINs, followed by the attendee count and each attendee's own record.
+ *
+ * @param out the output stream (the open save file)
+ */
 void Organization::SaveToFile(ostream& out) {
    // organizations
    out << OrgBook.size() << "\n";
@@ -203,8 +250,14 @@ void Organization::SaveToFile(ostream& out) {
        a.SaveToFile(out);
    }
 }
-
-
+/**
+ * Reads organizations and attendees back from the save file, replacing
+ * whatever is currently stored. Must read in the same order that
+ * SaveToFile wrote. This is called before EventManager::LoadFromFile
+ * because events need the attendee list to rebuild their registrations.
+ *
+ * @param in the input stream (the open save file)
+ */
 void Organization::LoadFromFile(istream& in) {
    // organizations
    OrgBook.clear();

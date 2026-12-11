@@ -1,16 +1,14 @@
-
-
+/**
+*Attendee.h:
+*Implementation file for the EventManager class.
+*
+*@author Shaheer Qureshi, Dylan Oliva
+*/
 #ifndef ATTENDEE_H
 #define ATTENDEE_H
-
-
 #include <iostream>
 #include <string>
-
-
 using namespace std;
-
-
 class Attendee {
 private:
     int attendeeId;      // Unique ID for this person
@@ -20,8 +18,6 @@ private:
     bool isMember;      // True if a member of the event organization
     bool isActive;      // False if the attendee has been deactivated
     string orgName;
-
-
 public:
     Attendee(const string& attendeeName, bool student, bool senior, bool member, const string& organizationName); // Creates an attendee and sets their information.
     void SaveToFile(ostream& out) const;

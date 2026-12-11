@@ -3,27 +3,14 @@
 *Program to manage events & registrations for a Community Event Registration System
 *@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
 */
-
-
-
-
 #include <iostream>
 #include <string>
 #include "EventManager.h"
 #include <vector>
 #include <fstream>
 #include <filesystem>
-
-
 #include "Organization.h"
-
-
-
-
 using namespace std;
-
-
-
 
 /**Function main begins with program execution
 *@return The result of program execution
@@ -32,14 +19,17 @@ void OrgMenu(Organization& Org);   // takes the Organization by reference
 void SaveAll(Organization& Org, EventManager& Event);
 void LoadAll(Organization& Org, EventManager& Event);
 
-
+/**
+ * Function main provides the EventManager menu where users can
+ * manage organizations, events, and attendees
+ *
+ * @return 0
+ */
 int main() {
   EventManager* Event = new EventManager();
   Organization Org;               // lives in main, so orgs aren't lost when you leave the menu
   int mainchoice = 0;
   int choice = 0;
-
-
    LoadAll(Org, *Event);
   do {
       cout << "\nWelcome to Event Manager" << endl;
@@ -49,10 +39,6 @@ int main() {
       cout << "4. Quit" << endl;
       cout << "Enter choice: ";
       cin >> mainchoice;
-
-
-
-
       if (mainchoice == 1) {
           OrgMenu(Org);
       }
@@ -71,10 +57,6 @@ int main() {
               cout << "6. Back to main menu " << endl;
               cout << "Enter your choice: " << endl;
               cin >> choice;
-
-
-
-
               if (choice == 1) {
                   Event->CreateEvent(Org);
               }
@@ -137,10 +119,13 @@ int main() {
   delete Event;   // delete once, after the program is done
   return 0;
 }
-
-
-
-
+/**
+ * Function OrgMenu runs the Organization menu where
+ * user creates, remove and display organizations, or register
+ * an attendee. Returns to the main menu when "Exit" is chosen.
+ *
+ * @param Org the Organization object, passed by reference so changes are kept
+ */
 void OrgMenu(Organization& Org) {
   int choice = 0;
   cout << "Welcome to Organization Menu" << endl;
@@ -170,6 +155,16 @@ void OrgMenu(Organization& Org) {
       }
   }
 }
+/**
+ * Function SaveAll writes all program data to the save file.
+ * Saves the organizations and attendees first, then the events along with
+ * their registrations, waitlists and payment records. Called after every
+ * trip through the main menu.
+ *
+ * @param Org   the Organization object holding organizations and attendees
+ * @param Event the EventManager object holding events and the money ledger
+ * @return nothing (prints an error and exits early if the file can't be opened)
+ */
 void SaveAll(Organization& Org, EventManager& Event) {
    ofstream out("eventmanager_data.txt");
    if (!out) {
@@ -180,8 +175,16 @@ void SaveAll(Organization& Org, EventManager& Event) {
    Org.SaveToFile(out);
    Event.SaveToFile(out, Org.GetAttendees());
 }
-
-
+/**
+ * Function LoadAll reads saved data back into the program at startup.
+ * Loads the organizations and attendees first, because the events need the
+ * attendee list to rebuild their registrations and waitlists. If no save
+ * file exists, nothing is loaded and the program starts empty.
+ *
+ * @param Org   the Organization object to fill with saved organizations and attendees
+ * @param Event the EventManager object to fill with saved events and payments
+ * @return nothing (prints a message and exits early if there is no save file)
+ */
 void LoadAll(Organization& Org, EventManager& Event) {
    ifstream in("eventmanager_data.txt");
    if (!in) {
