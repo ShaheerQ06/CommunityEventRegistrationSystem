@@ -54,6 +54,7 @@ public:
 
 
     void DisplayRevenue();
+    void DisplayAvailableSpace();
 
 
     void SaveToFile(ostream& out, const vector<Attendee>& people);

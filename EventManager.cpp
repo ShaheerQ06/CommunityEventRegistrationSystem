@@ -590,6 +590,21 @@ void EventManager::DisplayAttendeeEvents(const vector<Attendee>& attendeeList) {
 void EventManager::DisplayRevenue() {
    Ledger.DisplayRevenue();
 }
+
+void EventManager::DisplayAvailableSpace() {
+    if (EventBook.empty()) {
+        cout << "No events available." << endl;
+        return;
+    }
+    for (size_t i = 0; i < EventBook.size(); ++i) {
+        int capacity = GetEventManagerCapacity(i);
+        int available = capacity - EventBook[i].GetRegisteredCount();
+        if (available < 0) available = 0;
+
+        cout << "Available spaces in Event " << GetEventManagerName(i) << ": " << available << " (out of " << capacity << ")" << endl;
+    }
+}
+
 void EventManager::SaveToFile(ostream& out, const vector<Attendee>& people) {
    out << EventBook.size() << "\n";
    for (Event& e : EventBook) {

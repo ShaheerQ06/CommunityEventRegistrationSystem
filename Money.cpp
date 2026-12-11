@@ -1,6 +1,7 @@
 #include "Money.h"
 #include <iostream>
 #include <iomanip>
+#include "Event.h"
 using namespace std;
 
 
@@ -22,13 +23,12 @@ void Money::RecordPayment(const string& name, int eventEIN, double amount) {
 double Money::ProcessRefund(const string& name, int eventEIN, int daysBefore) {
    for (auto i = payments.begin(); i != payments.end(); ++i) {
        if (i->name == name && i->eventEIN == eventEIN) {
-           // ---- refund policy: change these to match your assignment ----
            double percent = 0;
-           if (daysBefore >= 14) percent = 1.0;        // 14+ days: full refund
-           else if (daysBefore >= 7) percent = 0.5;    // 7-13 days: half back
-           // under 7 days: nothing back
-
-
+          if (daysBefore >= 7) {
+             percent = 1.0;
+          } else if (daysBefore > 0) {
+             percent = 0.5;
+          }
            double refund = i->amount * percent;
            totalRefunded += refund;
            payments.erase(i);                          // so it can't be refunded twice
@@ -51,6 +51,7 @@ void Money::DisplayRevenue() {
    cout << "Refunded:  $" << totalRefunded << endl;
    cout << "Total revenue: $" << GetTotalRevenue() << endl;
 }
+
 void Money::SaveToFile(ostream& out) {
    out << fixed << setprecision(2); //what setprecision does is it only shows the amount of digits we show it. Here we only want it too show two digits.
    out << totalCollected << " " << totalRefunded << " " << payments.size() << "\n";

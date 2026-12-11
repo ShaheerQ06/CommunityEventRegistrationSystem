@@ -27,7 +27,6 @@ public:
     double GetTotalRevenue();                                                  // collected - refunded
     void DisplayRevenue();
 
-
     void SaveToFile(ostream& out);
     void LoadFromFile(istream& in);
 };

@@ -96,6 +96,7 @@ int main() {
               }
               else if (choice == 5) {
                   Event->DisplayRevenue();
+                  Event->DisplayAvailableSpace();
               }
           } while (choice != 6);
       }
