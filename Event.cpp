@@ -44,37 +44,45 @@ Event::Event(string a, string b, string c, string d, string e, string ST, int f,
   eventCapacity= g;
   eventNumber= h;
 }
-/**Function GetEventName begins with program execution
-*@return private string attribute eventName
-*/
+/**
+ * Returns the event name.
+ * @return eventName, a string attribute
+ */
 string Event::GetEventName() {return eventName;}
-/**Function GetEventType begins with program execution
-*@return private string attribute eventType
-*/
+/**
+ * Returns the event type.
+ * @return eventType, a string attribute
+ */
 string Event::GetEventType() {return eventType;}
-/**Function GetEventStatus begins with program execution
-*@return private string attribute eventStatus
-*/
+/**
+ * Returns the event status.
+ * @return eventStatus, a string attribute
+ */
 string Event::GetEventStatus() {return eventStatus;}
-/**Function GetEventLocation begins with program execution
-*@return private string attribute location
-*/
+/**
+ * Returns the event location.
+ * @return location, a string attribute
+ */
 string Event::GetEventLocation() {return location;}
-/**Function GetEventDate begins with program execution
-*@return private string attribute eventData
-*/
+/**
+ * Returns the event date.
+ * @return eventDate, a string attribute
+ */
 string Event::GetEventDate() {return eventDate;}
-/**Function GetEventPrice begins with program execution
-*@return private integer attribute standardPrice
-*/
+/**
+ * Returns the event price.
+ * @return standardPrice, a integer attribute
+ */
 int Event::GetEventPrice() {return standardPrice;}
-/**Function GetEventCapacity begins with program execution
-*@return private integer attribute eventCapacity
-*/
+/**
+ * Returns the event capacity.
+ * @return eventCapacity, a integer attribute
+ */
 int Event::GetEventCapacity() {return eventCapacity;}
-/**Function GetEventNumber begins with program execution
-*@return private integer attribute eventNumber
-*/
+/**
+ * Returns the event number.
+ * @return eventNumber, a integer attribute
+ */
 int Event::GetEventNumber() {return eventNumber;}
 
 /**
@@ -267,7 +275,7 @@ bool Event::RemoveAttendeeByName(const string& attendeeName, bool& wasRegistered
 
 /**
  * Finds the available space in an event left
- * @return available spaces in event; returns 0 if waitlist is occupied
+ * @return capacity minus registered attendees, or zero if negative
  */
 int Event::GetAvailableSpaces() const {
     int available = eventCapacity - registeredAttendees.size();

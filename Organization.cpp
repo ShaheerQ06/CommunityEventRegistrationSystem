@@ -1,6 +1,6 @@
 /**
 *Organization.cpp:
-*Implementation file for the EventManager class.
+*Implementation file for the Organization class.
 *
 *@author Shaheer Qureshi, Dylan Oliva
 */

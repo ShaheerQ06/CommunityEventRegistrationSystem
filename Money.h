@@ -1,6 +1,6 @@
 /**
 *Money.h:
-*Header file for the EventManager class.
+*Header file for the Money class.
 *
 *@author Shaheer Qureshi, Dylan Oliva
 */
@@ -10,11 +10,16 @@
 #include <vector>
 #include <iostream>
 using namespace std;
+/** Represents an unrefunded payment for a specific event. */
 struct Payment {
     string name;
     int eventEIN;
     double amount;
 };
+/**
+ * Calculates discounted prices, records payments and processes refunds.
+ * Maintains collected and refunded totals for the system.
+ */
 class Money {
 private:
     vector<Payment> payments;      // payments that have not been refunded yet

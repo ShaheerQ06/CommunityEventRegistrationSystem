@@ -669,7 +669,8 @@ void EventManager::SaveToFile(ostream& out, const vector<Attendee>& people) {
            << e.GetEventPrice() << " "
            << e.GetEventCapacity() << " "
            << e.GetEventNumber() << "\n";
-       // who is registered / waitlisted for this event (by name)
+       // Find registered and waitlisted names using the master attendee list.
+       // This stores names in master-list order, not necessarily waitlist order.
        vector<string> registered, waitlisted;
        for (const Attendee& a : people) {
            if (e.IsAttendeeRegistered(a.getName())) {
@@ -693,6 +694,7 @@ void EventManager::SaveToFile(ostream& out, const vector<Attendee>& people) {
 /**
  * Reads events, registrations, waitlists and payments back from the save file.
  * Attendees are matched by name from the list loaded earlier.
+ * Waitlist order follows the order stored in the file.
  * @param in     the open save file
  * @param people the list of attendees already loaded
  */

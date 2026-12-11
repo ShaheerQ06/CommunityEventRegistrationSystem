@@ -1,6 +1,6 @@
 /**
 *Attendee.h:
-*Implementation file for the EventManager class.
+*Header file for the Attendee class.
 *
 *@author Shaheer Qureshi, Dylan Oliva
 */
@@ -9,9 +9,13 @@
 #include <iostream>
 #include <string>
 using namespace std;
+/**
+ * Represents a person registered with an organization.
+ * Stores name, organization, discount eligibility and active status.
+ */
 class Attendee {
 private:
-    int attendeeId;      // Unique ID for this person
+    int attendeeId;      // Reserved ID field; attendees are currently identified by name
     string name;   // Attendee's name
     bool isStudent;     // True if eligible for the student discount
     bool isSenior;      // True if eligible for the senior discount

@@ -18,6 +18,10 @@
 //*4 getter functions for the vector/objects - shaheer
 using namespace std;
 //*1
+/**
+ * Manages the collection of events and the payment ledger.
+ * Coordinates event operations, registration, refunds and saved event records.
+ */
 class EventManager {
 private:
     vector<Event> EventBook; //*2
@@ -25,10 +29,10 @@ private:
 public:
     EventManager(); //*3
     void CreateEvent(Organization& Org); //Creates the Event
-    void DisplayEvent(int searchType); //Display all events
+    void DisplayEvent(int searchType); //Search and display a matching event
     void DeleteEvent(); //Deletes an event due to event number
-    void UpdateEvent(); //Update certain portions of the vent
-    void DisplayAttendeeEvents(const vector<Attendee>& attendeeList); //Display all events attendees are registered for
+    void UpdateEvent(); //Update selected event details
+    void DisplayAttendeeEvents(const vector<Attendee>& attendeeList); //Search and display a matching event attendees are registered for
     //*4
     string GetEventManagerName(int i);
     string GetEventManagerType(int i);

@@ -17,6 +17,10 @@
 
 using namespace std;
 //*1
+/**
+ * Represents one community event.
+ * Stores event details and manages the registered attendees and waitlist.
+ */
 class Event {
    string eventName;
    string eventType;
@@ -26,7 +30,7 @@ class Event {
    int standardPrice;
    int eventCapacity;
    int eventNumber; // Event identification number
-   int nextEventNumber; // next number to hand out; never reused after a delete
+   int nextEventNumber; // Reserved field; event numbers are currently entered by users
    string eventStartTime;
    vector<Attendee> registeredAttendees;
    vector<Attendee> waitlist;
@@ -75,6 +79,7 @@ public:
 
    bool RemoveAttendeeByName(const string& attendeeName, bool& wasRegistered, string& promotedName);
 
+   // Declared but not used; EventManager handles event persistence.
    void SaveToFile(ostream& out);
    void LoadFromFile(istream& in);
 

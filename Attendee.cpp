@@ -1,6 +1,6 @@
 /**
 *Attendee.cpp:
-*Implementation file for the EventManager class.
+*Implementation file for the Attendee class.
 *
 *@author Shaheer Qureshi, Dylan Oliva
 */

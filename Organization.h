@@ -1,6 +1,6 @@
 /**
 *Organization.h:
-*Implementation file for the EventManager class.
+*Header file for the Organization class.
 *
 *@author Shaheer Qureshi, Dylan Oliva
 */
@@ -15,6 +15,10 @@
 using namespace std;
 
 
+/**
+ * Manages organizations and the master attendee list.
+ * Links events to organizations by their event identification numbers.
+ */
 class Organization {
 private:
     string OrganizationName; //Name of the Organization

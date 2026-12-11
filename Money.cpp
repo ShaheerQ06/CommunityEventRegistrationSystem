@@ -1,6 +1,6 @@
 /**
 *Money.cpp:
-*Header file for the EventManager class.
+*Implementation file for the Money class.
 *
 *@author Shaheer Qureshi, Dylan Oliva
 */
@@ -44,7 +44,7 @@ void Money::RecordPayment(const string& name, int eventEIN, double amount) {
 double Money::ProcessRefund(const string& name, int eventEIN, int daysBefore) {
    for (auto i = payments.begin(); i != payments.end(); ++i) {
        if (i->name == name && i->eventEIN == eventEIN) {
-           // ---- refund policy: change these to match your assignment ----
+           // Current refund thresholds (differ from the assignment policy).
            double percent = 0;
            if (daysBefore >= 14) percent = 1.0;        // 14+ days: full refund
            else if (daysBefore >= 7) percent = 0.5;    // 7-13 days: half back
