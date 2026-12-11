@@ -38,7 +38,7 @@ void Money::RecordPayment(const string& name, int eventEIN, double amount) {
  * The payment is removed so it can't be refunded twice.
  * @param name       the attendee being refunded
  * @param eventEIN   the EIN of the event
- * @param daysBefore how many days before the event the cancellation is
+ * @param daysBefore how many days before the event is canceled
  * @return the refund amount, or 0 if no payment was found
  */
 double Money::ProcessRefund(const string& name, int eventEIN, int daysBefore) {
