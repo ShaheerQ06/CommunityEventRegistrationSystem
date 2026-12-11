@@ -558,6 +558,27 @@ void EventManager::DisplayRevenue() {
    Ledger.DisplayRevenue();
 }
 /**
+ * Prints how many spots are left for every event (capacity minus registered).
+ * Also shows how many people are on each event's waitlist.
+ */
+void EventManager::DisplayAvailableSpace() {
+    if (EventBook.empty()) {
+        cout << "No events to display." << endl;
+        return;
+    }
+    cout << "\nAvailable Space:" << endl;
+    for (size_t i = 0; i < EventBook.size(); i++) {
+        int capacity = EventBook[i].GetEventCapacity();
+        int registered = EventBook[i].GetRegisteredCount();
+        cout << EventBook[i].GetEventName() << " (EIN " << EventBook[i].GetEventNumber() << "): "
+             << (capacity - registered) << " of " << capacity << " spots open";
+        if (EventBook[i].GetWaitlistCount() > 0) {
+            cout << ", " << EventBook[i].GetWaitlistCount() << " on waitlist";
+        }
+        cout << endl;
+    }
+}
+/**
  * Removes an attendee from every event, refunds them, promotes anyone
  * waiting, and then deletes the attendee from the system.
  * @param Org the Organization object that holds the attendee list
