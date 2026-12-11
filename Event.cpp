@@ -264,6 +264,11 @@ bool Event::RemoveAttendeeByName(const string& attendeeName, bool& wasRegistered
     }
     return false;
 }
+
+/**
+ * Finds the available space in an event left
+ * @return available spaces in event; returns 0 if waitlist is occupied
+ */
 int Event::GetAvailableSpaces() const {
     int available = eventCapacity - registeredAttendees.size();
     if (available < 0) {
@@ -271,7 +276,7 @@ int Event::GetAvailableSpaces() const {
     }
     return available;
 }
-
+/** Prints the available spaces report (Event details, occupied, waitlist and total capacity). */
 void Event::DisplayAvailableSpace() const {
     cout << "Event #" << eventNumber << " - " << eventName << "\n";
     cout << "Status: " << eventStatus << "\n";
