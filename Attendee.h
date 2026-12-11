@@ -1,5 +1,5 @@
 /**
- * Attendee.h: Header file for the Attendee class.
+* Attendee.h: Header file for the Attendee class.
  * @author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
  */
 #ifndef ATTENDEE_H
@@ -22,10 +22,8 @@ public:
     Attendee();
     void Save(ofstream& out) const;
     bool Load(ifstream& in);
-    string getOrganizationName() const { return orgName; }
+    string getOrganizationName() const;
     Attendee(const string& attendeeName, bool student, bool senior, bool member, const string& organizationName); // Creates an attendee and sets their information.
-
-
     string getName() const;    // Returns this attendee's name.
     bool getIsActive() const;    // Returns whether the attendee is active.
     int getHighestDiscountBasisPoints(int daysBeforeEvent) const; // Returns their highest eligible discount:

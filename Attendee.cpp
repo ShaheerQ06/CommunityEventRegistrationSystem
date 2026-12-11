@@ -77,3 +77,9 @@ void Attendee::deactivate() {
 string Attendee::getAttendeeName() {
     return name;
 }
+
+// Moved function definitions from the header - Zawad
+/** Returns the organization name. */
+string Attendee::getOrganizationName() const {
+    return orgName;
+}
