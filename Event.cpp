@@ -188,4 +188,21 @@ bool Event::RemoveWaitlistedAttendee(int index, string& removedName) {
   waitlist.erase(waitlist.begin() + index);
   return true;
 }
+bool Event::RemoveAttendeeByName(const string& attendeeName, bool& wasRegistered, string& promotedName) {
+    wasRegistered = false;
+    promotedName = "";
+    string removed;
 
+    for (size_t i = 0; i < registeredAttendees.size(); i++) {
+        if (registeredAttendees[i].getName() == attendeeName) {
+            wasRegistered = true;
+            return RemoveRegisteredAttendee(static_cast<int>(i), removed, promotedName);
+        }
+    }
+    for (size_t i = 0; i < waitlist.size(); i++) {
+        if (waitlist[i].getName() == attendeeName) {
+            return RemoveWaitlistedAttendee(static_cast<int>(i), removed);
+        }
+    }
+    return false;
+}

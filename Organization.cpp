@@ -173,6 +173,16 @@ int Organization::getTotalPeople() {
 const vector<Attendee>& Organization::GetAttendees() const {
    return People;
 }
+bool Organization::RemoveAttendeeByName(const string& name) {
+    for (auto i = People.begin(); i != People.end(); ++i) {
+        if (i->getName() == name) {
+            People.erase(i);
+            totalPeople = People.size();
+            return true;
+        }
+    }
+    return false;
+}
 
 
 void Organization::SaveToFile(ostream& out) {
