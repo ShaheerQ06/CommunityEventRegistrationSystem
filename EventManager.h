@@ -2,13 +2,11 @@
 *EventManager.h:
 *Header file for the EventManager class.
 *
-*@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
+*@author Shaheer Qureshi, Dylan Oliva
 */
-
 #ifndef FINALPROJECT_EVENTMANAGER_H
 #define FINALPROJECT_EVENTMANAGER_H
 #include <string>
-#include <fstream>
 #include <vector>
 #include "Event.h"
 #include "Organization.h"
@@ -24,16 +22,12 @@ class EventManager {
 private:
     vector<Event> EventBook; //*2
     Money Ledger;
-    void PromoteWaitlist(Event& e, int daysBefore, const Organization& Org);
 public:
-    // Save and load this class - Zawad
-    void Save(ofstream& out) const;
-    bool Load(ifstream& in);
     EventManager(); //*3
     void CreateEvent(Organization& Org); //Creates the Event
     void DisplayEvent(int searchType); //Display all events
-    void DeleteEvent(Organization& Org); //Deletes an event due to event number
-    void UpdateEvent(const Organization& Org); //Update certain portions of the vent
+    void DeleteEvent(); //Deletes an event due to event number
+    void UpdateEvent(); //Update certain portions of the vent
     void DisplayAttendeeEvents(const vector<Attendee>& attendeeList); //Display all events attendees are registered for
     //*4
     string GetEventManagerName(int i);
@@ -46,12 +40,20 @@ public:
     int GetEventManagerEIN(int i);
     string GetEventManagerStartTime(int i);
 
-    void RegisterAttendee(const Organization& Org);
-    void RemoveAttendee(const Organization& Org);
+
+    void RegisterAttendee(const std::vector<Attendee>& attendeeList);
+    void RemoveAttendee();
+    void RemoveAttendeeEntirely(Organization& Org);
 
     void DisplayRevenue();
-    void RemoveOrganizationAttendee(Organization& Org);
+    void DisplayAvailableSpace();
 
+    void SaveToFile(ostream& out, const vector<Attendee>& people);
+    void LoadFromFile(istream& in, const vector<Attendee>& people);
 };
 
+
 #endif //FINALPROJECT_EVENTMANAGER_H
+
+
+

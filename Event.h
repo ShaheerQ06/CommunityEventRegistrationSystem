@@ -2,13 +2,11 @@
 *Event.h:
 *Header file for the Event class.
 *
-*@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
+*@author Shaheer Qureshi, Dylan Oliva
 */
-
 #ifndef FINALPROJECT_EVENT_H
 #define FINALPROJECT_EVENT_H
 #include <string>
-#include <fstream>
 #include "Attendee.h"
 #include <vector>
 
@@ -18,59 +16,73 @@
 //*4 getters initialized; moved from EventManager header file - shaheer
 
 using namespace std;
-
 //*1
 class Event {
-    string eventName;
-    string eventType;
-    string eventStatus;
-    string eventDate;
-    string location;
-    int standardPrice;
-    int eventCapacity;
-    int eventNumber; // Event identification number
-    string eventStartTime;
-    vector<Attendee> registeredAttendees;
-    vector<Attendee> waitlist;
-    //*2
-    //*3
+   string eventName;
+   string eventType;
+   string eventStatus;
+   string eventDate;
+   string location;
+   int standardPrice;
+   int eventCapacity;
+   int eventNumber; // Event identification number
+   int nextEventNumber; // next number to hand out; never reused after a delete
+   string eventStartTime;
+   vector<Attendee> registeredAttendees;
+   vector<Attendee> waitlist;
+   //*2
+   //*3
 public:
-    // Save and load this class - Zawad
-    void Save(ofstream& out) const;
-    bool Load(ifstream& in);
-    Event();
-    Event(string a, string b, string c, string d, string e, string ST, int f, int g, int h);
-    //*4
-    string GetEventName();
-    string GetEventType();
-    string GetEventStatus();
-    string GetEventDate();
-    string GetEventLocation();
-    int GetEventPrice();
-    int GetEventCapacity();
-    int GetEventNumber();
-    string GetEventStartTime() const;
-    void SetEventName(const string& v);
-    void SetEventType(const string& v);
-    void SetEventStatus(const string& v);
-    void SetEventLocation(const string& v);
-    void SetEventDate(const string& v);
-    void SetEventStartTime(const string& v);
-    void SetEventPrice(int v);
-    void SetEventCapacity(int v);
-    bool IsFull();
-    bool IsAttendeeRegistered(const std::string& attendeeName) const;
-    bool AddAttendee(const Attendee& attendee);
-    int GetRegisteredCount() const;
-    void ListRegisteredAttendees() const;
-    bool IsAttendeeWaitlisted(const string& attendeeName) const;
-    bool AddToWaitlist(const Attendee& attendee);
-    int GetWaitlistCount() const;
-    void ListWaitlist() const;
-    bool RemoveRegisteredAttendee(int index, string& removedName, string& promotedName);
-    bool RemoveWaitlistedAttendee(int index, string& removedName);
-    bool PromoteAttendee(int daysBefore, string& name, int& discount, const string& eventOrg);
-    void Cancel();
+   Event();
+   Event(string a, string b, string c, string d, string e, string ST, int f, int g, int h);
+   //*4
+   string GetEventName();
+   string GetEventType();
+   string GetEventStatus();
+   string GetEventDate();
+   string GetEventLocation();
+   int GetEventPrice();
+   int GetEventCapacity();
+   int GetEventNumber();
+   string GetEventStartTime() const { return eventStartTime; }
+
+
+   void SetEventName(const string& v)     { eventName = v; }
+   void SetEventType(const string& v)     { eventType = v; }
+   void SetEventStatus(const string& v)   { eventStatus = v; }
+   void SetEventLocation(const string& v) { location = v; }
+   void SetEventDate(const string& v)     { eventDate = v; }
+   void SetEventStartTime(const string& v){ eventStartTime = v; }
+   void SetEventPrice(int v)              { standardPrice = v; }
+   void SetEventCapacity(int v)           { eventCapacity = v; }
+
+
+   bool IsFull();
+   bool IsAttendeeRegistered(const std::string& attendeeName) const;
+   bool AddAttendee(const Attendee& attendee);
+   int GetRegisteredCount() const;
+   void ListRegisteredAttendees() const;
+
+
+   bool IsAttendeeWaitlisted(const string& attendeeName) const;
+   bool AddToWaitlist(const Attendee& attendee);
+   int GetWaitlistCount() const { return static_cast<int>(waitlist.size()); }
+   void ListWaitlist() const;
+
+
+   bool RemoveRegisteredAttendee(int index, string& removedName, string& promotedName);
+   bool RemoveWaitlistedAttendee(int index, string& removedName);
+
+   bool RemoveAttendeeByName(const string& attendeeName, bool& wasRegistered, string& promotedName);
+
+   void SaveToFile(ostream& out);
+   void LoadFromFile(istream& in);
+
+   int GetAvailableSpaces() const;
+   void DisplayAvailableSpace() const;
 };
 
 #endif //FINALPROJECT_EVENT_H
+
+
+

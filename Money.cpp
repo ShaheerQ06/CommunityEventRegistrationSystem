@@ -1,142 +1,110 @@
 /**
 *Money.cpp:
-*Implementation file for the Money class.
+*Header file for the EventManager class.
 *
-*@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
+*@author Shaheer Qureshi, Dylan Oliva
 */
 #include "Money.h"
 #include <iostream>
 #include <iomanip>
-#include <cmath>
 using namespace std;
 
-
-/** Initializes the payment totals. */
-Money::Money() {
-    totalCollected = 0;
-    totalRefunded = 0;
-}
-
-/** Calculates the discounted price.
- * @param price Standard ticket price.
- * @param discountBps Discount in basis points.
- * @return Final ticket price.
+/**
+ * Calculates the price after a discount.
+ * @param price       the original price
+ * @param discountBps the discount in basis points (100 = 1%)
+ * @return the price after the discount
  */
 double Money::CalculatePrice(int price, int discountBps) {
-    return round(price * (1.0 - discountBps / 10000.0) * 100) / 100.0;      // 2000 basis points = 20% off
+   return price * (1.0 - discountBps / 10000.0);      // 2000 basis points = 20% off
 }
-
-/** Records a ticket payment. */
+/**
+ * Records a payment and adds it to the total collected.
+ * @param name     the attendee who paid
+ * @param eventEIN the EIN of the event they paid for
+ * @param amount   the amount paid
+ */
 void Money::RecordPayment(const string& name, int eventEIN, double amount) {
-    Payment p;
-    p.name = name;
-    p.eventEIN = eventEIN;
-    p.amount = amount;
-    p.refund = 0;
-    p.cancelled = false;
-    payments.push_back(p);
-    totalCollected += amount;
+   Payment p;
+   p.name = name;
+   p.eventEIN = eventEIN;
+   p.amount = amount;
+   payments.push_back(p);
+   totalCollected += amount;
 }
-
-/** Calculates and records a cancellation refund.
- * @param name Attendee name.
- * @param eventEIN Event number.
- * @param daysBefore Days before the event (-1 if started).
- * @return Refund amount.
+/**
+ * Refunds an attendee's payment for an event, based on how early they cancel.
+ * 14+ days before: full refund. 7-13 days: half. Under 7 days: nothing.
+ * The payment is removed so it can't be refunded twice.
+ * @param name       the attendee being refunded
+ * @param eventEIN   the EIN of the event
+ * @param daysBefore how many days before the event is canceled
+ * @return the refund amount, or 0 if no payment was found
  */
 double Money::ProcessRefund(const string& name, int eventEIN, int daysBefore) {
-    for (auto i = payments.begin(); i != payments.end(); ++i) {
-        if (i->name == name && i->eventEIN == eventEIN && !i->cancelled) {
-            // Refund rules from the assignment - Zawad
-            double percent = 0;
-            if (daysBefore >= 7) percent = 1.0;
-            else if (daysBefore >= 0) percent = 0.5;
-            double refund = round(i->amount * percent * 100) / 100.0;
-            i->refund = refund;
-            i->cancelled = true;
-            totalRefunded += refund;
-            return refund;
-        }
-    }
-    return 0;                                           // no payment found
-}
+   for (auto i = payments.begin(); i != payments.end(); ++i) {
+       if (i->name == name && i->eventEIN == eventEIN) {
+           // ---- refund policy: change these to match your assignment ----
+           double percent = 0;
+           if (daysBefore >= 14) percent = 1.0;        // 14+ days: full refund
+           else if (daysBefore >= 7) percent = 0.5;    // 7-13 days: half back
+           // under 7 days: nothing back
 
-/** Returns net revenue. */
+
+           double refund = i->amount * percent;
+           totalRefunded += refund;
+           payments.erase(i);                          // so it can't be refunded twice
+           return refund;
+       }
+   }
+   return 0;                                           // no payment found
+}
+/**
+ * Gets the total revenue.
+ * @return the total collected minus the total refunded
+ */
 double Money::GetTotalRevenue() {
-    return totalCollected - totalRefunded;
+   return totalCollected - totalRefunded;
 }
-
-/** Displays collected revenue and refunds. */
+/**
+ * Prints the revenue report: total collected, total refunded and total
+ * revenue, each shown with two decimal places.
+ */
 void Money::DisplayRevenue() {
-    cout << fixed << setprecision(2);
-    cout << "\nRevenue Report: " << endl;
-    cout << "Collected: $" << totalCollected << endl;
-    cout << "Refunded:  $" << totalRefunded << endl;
-    cout << "Total revenue: $" << GetTotalRevenue() << endl;
+   cout << fixed << setprecision(2);
+   cout << "\nRevenue Report: " << endl;
+   cout << "Collected: $" << totalCollected << endl;
+   cout << "Refunded:  $" << totalRefunded << endl;
+   cout << "Total revenue: $" << GetTotalRevenue() << endl;
 }
-/** Returns net revenue for one event, including retained cancellation fees. */
-double Money::GetEventRevenue(int ein) const {
-    double total = 0;
-    for (size_t i = 0; i < payments.size(); i++) {
-        if (payments[i].eventEIN == ein)
-            total += payments[i].amount - payments[i].refund;
-    }
-    return total;
+/**
+ * Writes the totals and all unrefunded payments to the save file.
+ * @param out the open save file
+ */
+void Money::SaveToFile(ostream& out) {
+   out << fixed << setprecision(2); //what setprecision does is it only shows the amount of digits we show it. Here we only want it too show two digits.
+   out << totalCollected << " " << totalRefunded << " " << payments.size() << "\n";
+   for (const Payment& p : payments) {
+       out << p.name << "\n";
+       out << p.eventEIN << " " << p.amount << "\n";
+   }
 }
-
-/** Refunds confirmed payments when the organizer cancels an event. */
-void Money::RefundEvent(int ein) {
-    for (size_t i = 0; i < payments.size(); i++) {
-        if (payments[i].eventEIN == ein && !payments[i].cancelled) {
-            payments[i].refund = payments[i].amount;
-            payments[i].cancelled = true;
-            totalRefunded += payments[i].refund;
-        }
-    }
-}
-
-/** Saves the payment history. */
-void Money::SaveToFile(ostream& out) const {
-    out << "Payments: " << payments.size() << endl;
-    for (size_t i = 0; i < payments.size(); i++) {
-        out << "Name: " << payments[i].name << endl;
-        out << "Event: " << payments[i].eventEIN << endl;
-        out << "Paid: " << fixed << setprecision(2) << payments[i].amount << endl;
-        out << "Refund: " << payments[i].refund << endl;
-        out << "Cancelled: ";
-        if (payments[i].cancelled) out << "Yes" << endl;
-        else out << "No" << endl;
-    }
+/**
+ * Reads the totals and payments back from the save file, replacing
+ * whatever is stored now. Must read in the same order SaveToFile wrote.
+ * @param in the open save file
+ */
+void Money::LoadFromFile(istream& in) {
+   payments.clear();
+   int count;
+   in >> totalCollected >> totalRefunded >> count;
+   in.ignore();
+   for (int i = 0; i < count; i++) {
+       Payment p;
+       getline(in, p.name);
+       in >> p.eventEIN >> p.amount;
+       in.ignore();
+       payments.push_back(p);
+   }
 }
 
-/** Restores payments and recalculates totals. */
-bool Money::LoadFromFile(istream& in) {
-    int count;
-    string label, rest;
-    if (!(in >> label >> count) || label != "Payments:" || count < 0) return false;
-    getline(in, rest);
-    payments.clear();
-    totalCollected = 0;
-    totalRefunded = 0;
-    for (int i = 0; i < count; i++) {
-        Payment p;
-        getline(in, label, ' ');
-        if (label != "Name:") return false;
-        getline(in, p.name);
-        if (!(in >> label >> p.eventEIN) || label != "Event:") return false;
-        if (!(in >> label >> p.amount) || label != "Paid:") return false;
-        if (!(in >> label >> p.refund) || label != "Refund:") return false;
-        string status;
-        if (!(in >> label >> status) || label != "Cancelled:") return false;
-        if (status == "Yes") p.cancelled = true;
-        else if (status == "No") p.cancelled = false;
-        else return false;
-        getline(in, rest);
-        if (!in || p.eventEIN <= 0 || p.amount < 0 || p.refund < 0 || p.refund > p.amount) return false;
-        if (!p.cancelled && p.refund != 0) return false;
-        payments.push_back(p);
-        totalCollected += p.amount;
-        totalRefunded += p.refund;
-    }
-    return true;
-}
