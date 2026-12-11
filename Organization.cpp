@@ -96,12 +96,13 @@ void Organization::RegisterAttendee() {
                 return;
             }
         }
-        while (user_input < 1 || user_input > 4) {
+        while (user_input < 1 || user_input > 5) {
             cout << "Select your qualification from the following list:" << endl;
             cout << "1. Senior Citizen  \n"
                     "2. Student\n"
                     "3. Neither\n"
-                    "4. Both senior and student" << endl; // Allow both qualifications - Zawad
+                    "4. Both senior and student\n"
+                    "5. Member of the organization" << endl; // Allow both qualifications - Zawad
             if (!ReadInput(user_input)) return;
             switch (user_input) {
                 case 1:
@@ -113,6 +114,9 @@ void Organization::RegisterAttendee() {
                 case 4:
                     senior = true;
                     student = true;
+                    break;
+                case 5:
+                    member = true;
                     break;
                 default:
                     break;
@@ -174,7 +178,7 @@ void Organization::DisplayOrg() {
    cout << "\nCurrent Organizations:" << endl;
    for (size_t i = 0; i < OrgBook.size(); ++i) { //Displays the name and max capacity of the group by using the getter functions
        cout << "Organization #" << (i + 1) << endl;
-       cout << "Name:     " << OrgBook[i].getOrganizationName() << endl; //Getter function for OrganizationName
+       cout << "Name: " << OrgBook[i].getOrganizationName() << endl; //Getter function for OrganizationName
        cout << "Capacity: " << OrgBook[i].getOrganizationMax() << endl; //Getter function to get the max capacity
        cout << "Events (EIN): ";
        if (OrgBook[i].EventEINs.empty()) {
