@@ -83,6 +83,7 @@ public:
    bool RemoveRegisteredAttendee(int index, string& removedName, string& promotedName);
    bool RemoveWaitlistedAttendee(int index, string& removedName);
 
+   bool RemoveAttendeeByName(const string& attendeeName, bool& wasRegistered, string& promotedName);
 
    void SaveToFile(ostream& out);
    void LoadFromFile(istream& in);

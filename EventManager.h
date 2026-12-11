@@ -51,6 +51,7 @@ public:
 
     void RegisterAttendee(const std::vector<Attendee>& attendeeList);
     void RemoveAttendee();
+    void RemoveAttendeeEntirely(Organization& Org);
 
 
     void DisplayRevenue();

@@ -107,11 +107,10 @@ int main() {
               cout << "2. Register Attendee to an Event" << endl;
               cout << "3. Remove Attendee from an Event" << endl;
               cout << "4. Display Attendee's Events" << endl;
-              cout << "5. Back to Main Menu" << endl;
+              cout << "5. Remove Attendee Entirely" << endl;
+              cout << "6. Back to Main Menu" << endl;
               cout << "Enter choice: ";
               cin >> attChoice;
-
-
               if (attChoice == 1) {
                   Org.RegisterAttendee();
               }
@@ -124,19 +123,16 @@ int main() {
               else if (attChoice == 4) {
                   Event->DisplayAttendeeEvents(Org.GetAttendees());
               }
-              else if (attChoice != 5) {
+              else if (attChoice == 5) {
+                  Event->RemoveAttendeeEntirely(Org);
+              }
+              else if (attChoice != 6) {
                   cout << "Error wrong choice" << endl;
               }
-          } while (attChoice != 5);
+          } while (attChoice != 6);
       }
-
-
       SaveAll(Org, *Event);
   } while (mainchoice != 4);
-
-
-
-
   delete Event;   // delete once, after the program is done
   return 0;
 }

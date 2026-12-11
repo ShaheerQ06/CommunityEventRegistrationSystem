@@ -590,6 +590,76 @@ void EventManager::DisplayAttendeeEvents(const vector<Attendee>& attendeeList) {
 void EventManager::DisplayRevenue() {
    Ledger.DisplayRevenue();
 }
+void EventManager::RemoveAttendeeEntirely(Organization& Org) {
+    const vector<Attendee>& people = Org.GetAttendees();
+    if (people.empty()) {
+        cout << "No attendees to remove." << endl;
+        return;
+    }
+
+    // 1. Pick an attendee
+    int choice = 0;
+    do {
+        cout << "\nSelect an attendee to remove completely:" << endl;
+        for (size_t i = 0; i < people.size(); i++) {
+            cout << (i + 1) << ". " << people[i].getName() << endl;
+        }
+        cout << "Enter number: ";
+        cin >> choice;
+    } while (choice < 1 || choice > static_cast<int>(people.size()));
+
+    string name = people[choice - 1].getName();    // copy it, the list changes below
+
+    // 2. Confirm
+    int confirm = 0;
+    do {
+        cout << "Remove " << name << " from every event and delete them?\n"
+                "1. Yes\n"
+                "2. No\n"
+                "Enter choice: ";
+        cin >> confirm;
+    } while (confirm != 1 && confirm != 2);
+    if (confirm == 2) {
+        return;
+    }
+
+    // 3. Refunds depend on timing, so ask once if they hold any spots
+    int registeredCount = 0;
+    for (Event& e : EventBook) {
+        if (e.IsAttendeeRegistered(name)) registeredCount++;
+    }
+    int daysBefore = 0;
+    if (registeredCount > 0) {
+        cout << name << " is registered for " << registeredCount << " event(s)." << endl;
+        cout << "How many days before the event(s) is this removal? ";
+        cin >> daysBefore;
+    }
+
+    // 4. Remove from every event
+    double totalRefund = 0;
+    for (Event& e : EventBook) {
+        bool wasRegistered;
+        string promotedName;
+        if (e.RemoveAttendeeByName(name, wasRegistered, promotedName)) {
+            cout << "Removed from " << e.GetEventName() << "." << endl;
+            if (wasRegistered) {
+                totalRefund += Ledger.ProcessRefund(name, e.GetEventNumber(), daysBefore);
+            }
+            if (!promotedName.empty()) {
+                cout << promotedName << " was moved from the waitlist to registered for "
+                     << e.GetEventName() << "." << endl;
+                Ledger.RecordPayment(promotedName, e.GetEventNumber(), e.GetEventPrice());
+            }
+        }
+    }
+
+    // 5. Delete the attendee
+    Org.RemoveAttendeeByName(name);
+    cout << name << " has been removed completely." << endl;
+    if (registeredCount > 0) {
+        cout << "Total refund: $" << totalRefund << endl;
+    }
+}
 void EventManager::SaveToFile(ostream& out, const vector<Attendee>& people) {
    out << EventBook.size() << "\n";
    for (Event& e : EventBook) {

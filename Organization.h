@@ -47,6 +47,7 @@ public:
 
     int getTotalPeople();
     const vector<Attendee>& GetAttendees() const;
+    bool RemoveAttendeeByName(const string& name);
 
 
     void SaveToFile(ostream& out);
