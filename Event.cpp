@@ -1,8 +1,9 @@
 /**
-*Event.cpp:
-*Implementation file for the Event class.
-*@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
-*/
+ * Event.cpp
+ * Class to represent an E
+ * @author Dylan Oliva
+ * @author Shaheer Qureshi
+ */
 
 #include "Event.h"
 //camelCased name for all 3 integers - shaheer

@@ -20,8 +20,13 @@ void OrgMenu(Organization& Org);
 /**
  * Runs the event registration system.
  * @return 0 on success, 1 on file error.
- */   // takes the Organization by reference
+ */
 
+/**
+ * Function main begins with program execution
+ *
+ * @return the result of program
+ */
 int main() {
    EventManager* Event = new EventManager();
    Organization Org;               // lives in main, so orgs aren't lost when you leave the menu
