@@ -16,6 +16,4 @@ add_executable(FinalProject Main.cpp
         Event.cpp
         Money.cpp
         Money.h
-        DataIO.cpp
-        DataIO.h
 )
