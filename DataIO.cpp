@@ -10,7 +10,21 @@ using namespace std;
 
 /** Reads an integer and clears an invalid input line. */
 bool ReadInput(int& number) {
-    if (cin >> number) return true;
+    int value;
+    if (cin >> value) {
+        string rest;
+        getline(cin, rest);
+        bool valid = true;
+        for (size_t i = 0; i < rest.size(); i++) {
+            if (rest[i] != ' ' && rest[i] != '\t' && rest[i] != '\r') valid = false;
+        }
+        if (valid) {
+            number = value;
+            return true;
+        }
+        cout << "Please enter a whole number." << endl;
+        return false;
+    }
     if (!cin.eof()) {
         cin.clear();
         string rest;
@@ -24,6 +38,7 @@ bool ReadInput(int& number) {
 bool ReadHeading(ifstream& in, string heading) {
     string label, space;
     getline(in, label, ':');
+    if (!in) return false;
     if (label != heading && label != "\n" + heading) return false;
     getline(in, space, ' ');
     return in && space == "";
@@ -59,15 +74,6 @@ bool ReadAnswer(ifstream& in, string heading, bool& answer) {
     else if (text == "No") answer = false;
     else return false;
     return true;
-}
-/** Default constructor used when loading an attendee. */
-Attendee::Attendee() {
-    name = "";
-    orgName = "";
-    isStudent = false;
-    isSenior = false;
-    isMember = false;
-    isActive = true;
 }
 /** Saves the attendee's information. */
 void Attendee::Save(ofstream& out) const {
@@ -238,6 +244,8 @@ bool LoadData(Organization& Org, EventManager& Events) {
     EventManager savedEvents;
     if (!savedOrg.Load(in)) return false;
     if (!savedEvents.Load(in)) return false;
+    string extra;
+    if (in >> extra) return false;
     in.close();
     Org = savedOrg;
     Events = savedEvents;

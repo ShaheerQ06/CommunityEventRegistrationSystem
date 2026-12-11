@@ -37,42 +37,26 @@ Event::Event(string a, string b, string c, string d, string e, string ST, int f,
    eventCapacity= g;
    eventNumber= h;
 }
-/**Function GetEventName begins with program execution
-*@return private string attribute eventName
-*/
+/** @return event name. */
 string Event::GetEventName() {return eventName;}
-/**Function GetEventType begins with program execution
-*@return private string attribute eventType
-*/
+/** @return event type. */
 string Event::GetEventType() {return eventType;}
-/**Function GetEventStatus begins with program execution
-*@return private string attribute eventStatus
-*/
+/** @return event status. */
 string Event::GetEventStatus() {return eventStatus;}
-/**Function GetEventLocation begins with program execution
-*@return private string attribute location
-*/
+/** @return location. */
 string Event::GetEventLocation() {return location;}
-/**Function GetEventDate begins with program execution
-*@return private string attribute eventData
-*/
+/** @return event date. */
 string Event::GetEventDate() {return eventDate;}
-/**Function GetEventPrice begins with program execution
-*@return private integer attribute standardPrice
-*/
+/** @return standard price. */
 int Event::GetEventPrice() {return standardPrice;}
-/**Function GetEventCapacity begins with program execution
-*@return private integer attribute eventCapacity
-*/
+/** @return event capacity. */
 int Event::GetEventCapacity() {return eventCapacity;}
-/**Function GetEventNumber begins with program execution
-*@return private integer attribute eventNumber
-*/
+/** @return event number. */
 int Event::GetEventNumber() {return eventNumber;}
 
 /** Checks if the event has reached capacity. */
 bool Event::IsFull() {
-   return static_cast<int>(registeredAttendees.size()) >= GetEventCapacity();
+   return GetRegisteredCount() >= GetEventCapacity();
 }
 
 /** Checks if a person is registered. */
@@ -102,7 +86,7 @@ bool Event::AddAttendee(const Attendee& attendee) {
 
 /** Returns the number of confirmed attendees. */
 int Event::GetRegisteredCount() const {
-   return static_cast<int>(registeredAttendees.size());
+   return registeredAttendees.size();
 }
 
 /** Displays the confirmed roster. */
@@ -158,7 +142,7 @@ void Event::ListWaitlist() const {
  * @return True if removed.
  */
 bool Event::RemoveRegisteredAttendee(int index, string& removedName, string& promotedName) {
-   if (index < 0 || index >= static_cast<int>(registeredAttendees.size())) {
+   if (index < 0 || index >= GetRegisteredCount()) {
       return false;
    }
    removedName = registeredAttendees[index].getName();
@@ -169,7 +153,7 @@ bool Event::RemoveRegisteredAttendee(int index, string& removedName, string& pro
 
 /** Removes a waiting attendee by index. */
 bool Event::RemoveWaitlistedAttendee(int index, string& removedName) {
-   if (index < 0 || index >= static_cast<int>(waitlist.size())) {
+   if (index < 0 || index >= GetWaitlistCount()) {
       return false;
    }
    removedName = waitlist[index].getName();
@@ -178,14 +162,14 @@ bool Event::RemoveWaitlistedAttendee(int index, string& removedName) {
 }
 
 /** Moves the first eligible person into an open event. */
-bool Event::PromoteAttendee(int daysBefore, string& name, int& discount) {
+bool Event::PromoteAttendee(int daysBefore, string& name, int& discount, const string& eventOrg) {
     if (daysBefore < 0 || eventStatus != "Open" || IsFull()) return false;
     while (!waitlist.empty()) {
         Attendee person = waitlist[0];
         waitlist.erase(waitlist.begin());
         if (AddAttendee(person)) {
             name = person.getName();
-            discount = person.getHighestDiscountBasisPoints(daysBefore);
+            discount = person.getHighestDiscountBasisPoints(daysBefore, eventOrg);
             return true;
         }
     }
@@ -197,4 +181,55 @@ void Event::Cancel() {
     eventStatus = "Cancelled";
     registeredAttendees.clear();
     waitlist.clear();
+}
+
+// Definitions moved out of the header.
+/** Returns the start time. */
+string Event::GetEventStartTime() const {
+    return eventStartTime;
+}
+
+/** Updates the event name. */
+void Event::SetEventName(const string& v) {
+    eventName = v;
+}
+
+/** Updates the category. */
+void Event::SetEventType(const string& v) {
+    eventType = v;
+}
+
+/** Updates the status. */
+void Event::SetEventStatus(const string& v) {
+    eventStatus = v;
+}
+
+/** Updates the location. */
+void Event::SetEventLocation(const string& v) {
+    location = v;
+}
+
+/** Updates the date. */
+void Event::SetEventDate(const string& v) {
+    eventDate = v;
+}
+
+/** Updates the start time. */
+void Event::SetEventStartTime(const string& v) {
+    eventStartTime = v;
+}
+
+/** Updates the price. */
+void Event::SetEventPrice(int v) {
+    standardPrice = v;
+}
+
+/** Updates the capacity. */
+void Event::SetEventCapacity(int v) {
+    eventCapacity = v;
+}
+
+/** Returns the number of waiting attendees. */
+int Event::GetWaitlistCount() const {
+    return waitlist.size();
 }

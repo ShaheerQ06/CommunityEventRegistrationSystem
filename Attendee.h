@@ -26,10 +26,9 @@ public:
     Attendee(const string& attendeeName, bool student, bool senior, bool member, const string& organizationName); // Creates an attendee and sets their information.
     string getName() const;    // Returns this attendee's name.
     bool getIsActive() const;    // Returns whether the attendee is active.
-    int getHighestDiscountBasisPoints(int daysBeforeEvent) const; // Returns their highest eligible discount:
+    int getHighestDiscountBasisPoints(int daysBeforeEvent, const string& eventOrg) const; // Returns their highest eligible discount:
     void deactivate(); // Marks the attendee inactive while preserving their booking history.
     string getAttendeeName();
 };
 
 #endif
-

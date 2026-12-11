@@ -20,7 +20,7 @@ void OrgMenu(Organization& Org);
 /**
  * Runs the event registration system.
  * @return 0 on success, 1 on file error.
- */   // takes the Organization by reference
+ */
 
 int main() {
    EventManager* Event = new EventManager();
@@ -46,7 +46,6 @@ int main() {
            continue;
        }
 
-
        if (mainchoice == 1) {
            OrgMenu(Org);
        }
@@ -69,12 +68,11 @@ int main() {
                    continue;
                }
 
-
                if (choice == 1) {
                    Event->CreateEvent(Org);
                }
                else if (choice == 2) {
-                   Event->UpdateEvent();
+                   Event->UpdateEvent(Org);
                }
                else if (choice == 3) {
                    Event->DeleteEvent(Org);
@@ -115,10 +113,10 @@ int main() {
                    Org.RegisterAttendee();
                }
                else if (attChoice == 2) {
-                   Event->RegisterAttendee(Org.GetAttendees());
+                   Event->RegisterAttendee(Org);
                }
                else if (attChoice == 3) {
-                   Event->RemoveAttendee();
+                   Event->RemoveAttendee(Org);
                }
                else if (attChoice == 4) {
                    Event->DisplayAttendeeEvents(Org.GetAttendees());
@@ -135,7 +133,6 @@ int main() {
 
    } while (mainchoice != 4 && !cin.eof());
 
-
    // Save all data before quitting - Zawad
    bool saved = SaveData(Org, *Event);
    if (!saved) cout << "Could not save event data." << endl;
@@ -143,7 +140,6 @@ int main() {
    if (!saved) return 1;
    return 0;
 }
-
 
 /** Displays the organization menu.
  * @param Org Organization records.

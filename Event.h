@@ -5,14 +5,12 @@
 *@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
 */
 
-
 #ifndef FINALPROJECT_EVENT_H
 #define FINALPROJECT_EVENT_H
 #include <string>
 #include <fstream>
 #include "Attendee.h"
 #include <vector>
-
 
 //*1 new class; allows using event datatype for vector & isolates code to avoid sandwiching of code - shaheer
 //*2 cant make out what this variable is for - shaheer
@@ -51,15 +49,15 @@ public:
     int GetEventPrice();
     int GetEventCapacity();
     int GetEventNumber();
-    string GetEventStartTime() const { return eventStartTime; }
-    void SetEventName(const string& v)     { eventName = v; }
-    void SetEventType(const string& v)     { eventType = v; }
-    void SetEventStatus(const string& v)   { eventStatus = v; }
-    void SetEventLocation(const string& v) { location = v; }
-    void SetEventDate(const string& v)     { eventDate = v; }
-    void SetEventStartTime(const string& v){ eventStartTime = v; }
-    void SetEventPrice(int v)              { standardPrice = v; }
-    void SetEventCapacity(int v)           { eventCapacity = v; }
+    string GetEventStartTime() const;
+    void SetEventName(const string& v);
+    void SetEventType(const string& v);
+    void SetEventStatus(const string& v);
+    void SetEventLocation(const string& v);
+    void SetEventDate(const string& v);
+    void SetEventStartTime(const string& v);
+    void SetEventPrice(int v);
+    void SetEventCapacity(int v);
 
     bool IsFull();
     bool IsAttendeeRegistered(const std::string& attendeeName) const;
@@ -69,16 +67,14 @@ public:
 
     bool IsAttendeeWaitlisted(const string& attendeeName) const;
     bool AddToWaitlist(const Attendee& attendee);
-    int GetWaitlistCount() const { return static_cast<int>(waitlist.size()); }
+    int GetWaitlistCount() const;
     void ListWaitlist() const;
 
     bool RemoveRegisteredAttendee(int index, string& removedName, string& promotedName);
     bool RemoveWaitlistedAttendee(int index, string& removedName);
-    bool PromoteAttendee(int daysBefore, string& name, int& discount);
+    bool PromoteAttendee(int daysBefore, string& name, int& discount, const string& eventOrg);
     void Cancel();
-
 
 };
 
 #endif //FINALPROJECT_EVENT_H
-
