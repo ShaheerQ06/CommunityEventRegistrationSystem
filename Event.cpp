@@ -206,3 +206,18 @@ bool Event::RemoveAttendeeByName(const string& attendeeName, bool& wasRegistered
     }
     return false;
 }
+int Event::GetAvailableSpaces() const {
+    int available = eventCapacity - registeredAttendees.size();
+    if (available < 0) {
+        available = 0;
+    }
+    return available;
+}
+
+void Event::DisplayAvailableSpace() const {
+    cout << "Event #" << eventNumber << " - " << eventName << "\n";
+    cout << "Status: " << eventStatus << "\n";
+    cout << "Registered: " << registeredAttendees.size() << " / " << eventCapacity << "\n";
+    cout << "Available Spaces: " << GetAvailableSpaces() << "\n";
+    cout << "Waitlist: " << waitlist.size() << "\n\n";
+}

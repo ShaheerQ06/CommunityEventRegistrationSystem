@@ -87,8 +87,10 @@ public:
 
    void SaveToFile(ostream& out);
    void LoadFromFile(istream& in);
-};
 
+   int GetAvailableSpaces() const;
+   void DisplayAvailableSpace() const;
+};
 
 #endif //FINALPROJECT_EVENT_H
 
