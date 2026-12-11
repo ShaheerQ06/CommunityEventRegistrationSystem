@@ -20,42 +20,30 @@ bool ReadInput(int& number) {
     return false;
 }
 
-// Replaced ignore() with getline() and ordinary file input - Zawad
-/**
- * Reads a heading before its value.
- * @param in Input file.
- * @param heading Expected heading.
- * @return True if the heading matches.
- */
+/** Reads the label and space before a saved value. */
 bool ReadHeading(ifstream& in, string heading) {
-    string label;
+    string label, space;
     getline(in, label, ':');
-    if (!in) return false;
-    // Some headings have a blank line before them.
-    return label == heading || label == "\n" + heading;
+    if (label != heading && label != "\n" + heading) return false;
+    getline(in, space, ' ');
+    return in && space == "";
 }
 
-/** Reads text after a heading. */
+/** Reads a whole line of text after its label. */
 bool ReadText(ifstream& in, string heading, string& text) {
     if (!ReadHeading(in, heading)) return false;
-    string space;
-    getline(in, space, ' ');
-    if (!in || space != "") return false;
     getline(in, text);
     if (!in) return false;
     return true;
 }
-
-/** Reads an integer and finishes reading its line. */
+/** Reads a number and consumes the rest of its line. */
 bool ReadNumber(ifstream& in, string heading, int& number) {
     if (!ReadHeading(in, heading)) return false;
-    in >> number;
-    if (!in) return false;
+    if (!(in >> number)) return false;
     string rest;
     getline(in, rest);
-    return rest == "";
+    return in && rest == "";
 }
-
 /** Writes a boolean as Yes or No. */
 void WriteAnswer(ofstream& out, string heading, bool answer) {
     out << heading << ": ";
@@ -72,7 +60,6 @@ bool ReadAnswer(ifstream& in, string heading, bool& answer) {
     else return false;
     return true;
 }
-
 /** Default constructor used when loading an attendee. */
 Attendee::Attendee() {
     name = "";
@@ -82,7 +69,6 @@ Attendee::Attendee() {
     isMember = false;
     isActive = true;
 }
-
 /** Saves the attendee's information. */
 void Attendee::Save(ofstream& out) const {
     out << endl << "Name: " << name << endl;
@@ -92,7 +78,6 @@ void Attendee::Save(ofstream& out) const {
     WriteAnswer(out, "Member", isMember);
     WriteAnswer(out, "Active", isActive);
 }
-
 /** Loads the attendee's information. */
 bool Attendee::Load(ifstream& in) {
     if (!ReadText(in, "Name", name)) return false;
@@ -101,6 +86,28 @@ bool Attendee::Load(ifstream& in) {
     if (!ReadAnswer(in, "Senior", isSenior)) return false;
     if (!ReadAnswer(in, "Member", isMember)) return false;
     if (!ReadAnswer(in, "Active", isActive)) return false;
+    return true;
+}
+
+/** Saves a list of attendees in its current order. */
+void SavePeople(ofstream& out, string heading, const vector<Attendee>& people) {
+    int count = people.size();
+    out << endl << heading << ": " << count << endl;
+    for (int i = 0; i < count; i++) {
+        people[i].Save(out);
+    }
+}
+
+/** Loads a list of attendees in its saved order. */
+bool LoadPeople(ifstream& in, string heading, vector<Attendee>& people) {
+    int count;
+    if (!ReadNumber(in, heading, count) || count < 0) return false;
+    people.clear();
+    for (int i = 0; i < count; i++) {
+        Attendee person;
+        if (!person.Load(in)) return false;
+        people.push_back(person);
+    }
     return true;
 }
 
@@ -115,16 +122,8 @@ void Event::Save(ofstream& out) const {
     out << "Ticket price: " << standardPrice << endl;
     out << "Capacity: " << eventCapacity << endl;
     out << "Event ID: " << eventNumber << endl;
-    int count = registeredAttendees.size();
-    out << endl << "Registered: " << count << endl;
-    for (int i = 0; i < count; i++) {
-        registeredAttendees[i].Save(out);
-    }
-    count = waitlist.size();
-    out << endl << "Waitlist: " << count << endl;
-    for (int i = 0; i < count; i++) {
-        waitlist[i].Save(out);
-    }
+    SavePeople(out, "Registered", registeredAttendees);
+    SavePeople(out, "Waitlist", waitlist);
 }
 
 /** Loads an event and restores both lists in order. */
@@ -138,22 +137,8 @@ bool Event::Load(ifstream& in) {
     if (!ReadNumber(in, "Ticket price", standardPrice)) return false;
     if (!ReadNumber(in, "Capacity", eventCapacity)) return false;
     if (!ReadNumber(in, "Event ID", eventNumber)) return false;
-    int count;
-    registeredAttendees.clear();
-    waitlist.clear();
-    if (!ReadNumber(in, "Registered", count) || count < 0) return false;
-    for (int i = 0; i < count; i++) {
-        Attendee person;
-        if (!person.Load(in)) return false;
-        registeredAttendees.push_back(person);
-    }
-    if (!ReadNumber(in, "Waitlist", count) || count < 0) return false;
-    for (int i = 0; i < count; i++) {
-        Attendee person;
-        if (!person.Load(in)) return false;
-        waitlist.push_back(person);
-    }
-    return true;
+    if (!LoadPeople(in, "Registered", registeredAttendees)) return false;
+    return LoadPeople(in, "Waitlist", waitlist);
 }
 
 /** Saves all events. */
@@ -192,11 +177,7 @@ void Organization::Save(ofstream& out) const {
             out << "Event ID: " << OrgBook[i].EventEINs[j] << endl;
         }
     }
-    count = People.size();
-    out << endl << "Attendees: " << count << endl;
-    for (int i = 0; i < count; i++) {
-        People[i].Save(out);
-    }
+    SavePeople(out, "Attendees", People);
 }
 
 /** Loads the organizations and their attendees. */
@@ -219,12 +200,7 @@ bool Organization::Load(ifstream& in) {
         }
         OrgBook.push_back(org);
     }
-    if (!ReadNumber(in, "Attendees", count) || count < 0) return false;
-    for (int i = 0; i < count; i++) {
-        Attendee person;
-        if (!person.Load(in)) return false;
-        People.push_back(person);
-    }
+    if (!LoadPeople(in, "Attendees", People)) return false;
     totalPeople = People.size();
     return true;
 }

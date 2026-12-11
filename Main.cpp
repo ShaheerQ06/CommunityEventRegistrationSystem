@@ -4,7 +4,6 @@
 *@author Shaheer Qureshi, Dylan Oliva, Zawad Zaman
 */
 
-
 #include <iostream>
 #include <string>
 #include "EventManager.h"
@@ -14,9 +13,7 @@
 
 #include "Organization.h"
 
-
 using namespace std;
-
 
 void OrgMenu(Organization& Org);
 
