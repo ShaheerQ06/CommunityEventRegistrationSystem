@@ -34,7 +34,6 @@ public:
     double GetEventRevenue(int ein) const;
     void RefundEvent(int ein); // Refunds active bookings
     void DisplayRevenue();
-
     void SaveToFile(ostream& out) const;
     bool LoadFromFile(istream& in);
 };

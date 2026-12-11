@@ -202,32 +202,26 @@ void Event::SetEventType(const string& v) {
 void Event::SetEventStatus(const string& v) {
     eventStatus = v;
 }
-
 /** Updates the location. */
 void Event::SetEventLocation(const string& v) {
     location = v;
 }
-
 /** Updates the date. */
 void Event::SetEventDate(const string& v) {
     eventDate = v;
 }
-
 /** Updates the start time. */
 void Event::SetEventStartTime(const string& v) {
     eventStartTime = v;
 }
-
 /** Updates the price. */
 void Event::SetEventPrice(int v) {
     standardPrice = v;
 }
-
 /** Updates the capacity. */
 void Event::SetEventCapacity(int v) {
     eventCapacity = v;
 }
-
 /** Returns the number of waiting attendees. */
 int Event::GetWaitlistCount() const {
     return waitlist.size();

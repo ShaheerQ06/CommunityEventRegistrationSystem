@@ -12,8 +12,7 @@ using namespace std;
  * @param student Student eligibility.
  * @param senior Senior eligibility.
  * @param member Membership eligibility.
- * @param organizationName Organization name.
- */
+ * @param organizationName Organization name. */
 Attendee::Attendee(const string& attendeeName, bool student, bool senior, bool member, const string& organizationName) {
     name = attendeeName;
     isStudent = student;

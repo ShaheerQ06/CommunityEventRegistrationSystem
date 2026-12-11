@@ -58,18 +58,15 @@ public:
     void SetEventStartTime(const string& v);
     void SetEventPrice(int v);
     void SetEventCapacity(int v);
-
     bool IsFull();
     bool IsAttendeeRegistered(const std::string& attendeeName) const;
     bool AddAttendee(const Attendee& attendee);
     int GetRegisteredCount() const;
     void ListRegisteredAttendees() const;
-
     bool IsAttendeeWaitlisted(const string& attendeeName) const;
     bool AddToWaitlist(const Attendee& attendee);
     int GetWaitlistCount() const;
     void ListWaitlist() const;
-
     bool RemoveRegisteredAttendee(int index, string& removedName, string& promotedName);
     bool RemoveWaitlistedAttendee(int index, string& removedName);
     bool PromoteAttendee(int daysBefore, string& name, int& discount, const string& eventOrg);

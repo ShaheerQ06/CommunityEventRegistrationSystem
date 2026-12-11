@@ -12,7 +12,7 @@ using namespace std;
 bool ReadInput(int& number) {
     int value;
     if (cin >> value) {
-        string rest;
+        string rest=" " ;
         getline(cin, rest);
         bool valid = true;
         for (size_t i = 0; i < rest.size(); i++) {
@@ -25,7 +25,6 @@ bool ReadInput(int& number) {
         cout << "Please enter a whole number." << endl;
         return false;
     }
-
     if (!cin.eof()) {
         cin.clear();
         string rest;
@@ -219,7 +218,7 @@ bool Organization::Load(ifstream& in) {
  * @return True if saving succeeds.
  */
 bool SaveData(const Organization& Org, const EventManager& Events) {
-    ofstream out("final_event_data.txt");
+    ofstream out("../final_event_data.txt");
     if (!out) return false;
     out << "Community Event Data 3" << endl;
     Org.Save(out);
@@ -228,7 +227,6 @@ bool SaveData(const Organization& Org, const EventManager& Events) {
     if (!out) return false;
     return true;
 }
-
 /**
  * Loads the program data at startup.
  * @param Org Organizations and attendees.
@@ -236,7 +234,7 @@ bool SaveData(const Organization& Org, const EventManager& Events) {
  * @return True if loaded or no file exists.
  */
 bool LoadData(Organization& Org, EventManager& Events) {
-    ifstream in("final_event_data.txt");
+    ifstream in("../final_event_data.txt");
     if (!in) return true;
     string heading;
     getline(in, heading);

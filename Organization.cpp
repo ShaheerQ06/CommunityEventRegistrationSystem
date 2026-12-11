@@ -250,5 +250,4 @@ string Organization::GetEventOrganization(int ein) const {
         }
     }
     return "";
-
 }
