@@ -5,25 +5,28 @@ This project automates a community event management system to make organization 
 
 ## Project Flowchart
 
-```mermaid
-%%{init: {'theme': 'neutral'}}%%
-flowchart TD
-    A([Start]) --> B[LoadAll]
-    B --> C[Main Menu]
-
-    C --> D[Manage Organizations]
-    C --> E[Manage Events]
-    C --> F[Manage Attendees]
-    C --> G[Quit]
-
-    D --> H[SaveAll]
-    E --> H
-    F --> H
-    G --> H
-
-    H --> I{Quit selected?}
-    I -->|No| C
-    I -->|Yes| J([End])
+```text
+[ Start ]
+    │
+    ▼
+[ LoadAll() - Restore saved records ]
+    │
+    ▼
+┌──────────────────────────────► [ Main Menu ]
+│                                      │
+│        ┌───────────────┬─────────────┼───────────────┐
+│        ▼               ▼             ▼               ▼
+│  [ Manage Orgs ] [ Manage Events ] [ Manage Attendees ] [ Quit ]
+│   Create/remove   Create/update     Register/remove      Option 4
+│   (Organization)  (EventManager)    (Org + Manager)      (Exit)
+│        │               │             │               │
+│        └───────────────┴─────────────┴───────────────┘
+│                                      │
+│                                      ▼
+│                     [ SaveAll() - Write eventmanager_data.txt ]
+│                                      │
+│                                      ▼
+└────── No (Return to menu) ── < Quit selected? > ── Yes ──► [ End ]
 ```
 
 ## Project Functionality
