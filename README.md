@@ -7,23 +7,24 @@ This project automates a community event management system to make organization 
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B["LoadAll()<br/>Restore saved records"]
+    A([Start]) --> B[LoadAll]
     B --> C[Main Menu]
 
-    C --> D["Manage Organizations<br/>Create / remove / display<br/>(Organization)"]
-    C --> E["Manage Events<br/>Create / update / search<br/>(EventManager + Event)"]
-    C --> F["Manage Attendees<br/>Register / remove / view<br/>(Organization + EventManager)"]
-    C --> G["Quit<br/>Select option 4<br/>(Exit after saving)"]
+    C --> D[Manage Organizations]
+    C --> E[Manage Events]
+    C --> F[Manage Attendees]
+    C --> G[Quit]
 
-    D --> H["SaveAll()<br/>Write eventmanager_data.txt"]
+    D --> H[SaveAll]
     E --> H
     F --> H
     G --> H
 
     H --> I{Quit selected?}
-    I -- No (Return to menu) --> C
-    I -- Yes --> J([End])
+    I -->|No| C
+    I -->|Yes| J([End])
 ```
+
 ## Project Functionality
 The Community Event Registration System is a C++ program that manages multiple organizations and both free and paid events.
 
