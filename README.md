@@ -1,8 +1,29 @@
 # Community Event Registration System
 
 ## Purpose
-This project automates a community event management system to make organization and event registrations easier. It handles attendee signups, waitlists, payments, discounts, refunds, and revenue reports, while allowing each event to be customized. The main goal is to make the code error-proof against invalid inputs and smoothly connect organization signups, event registrations, and refunds.
+This project automates a community event management system to make organization and event registrations easier. It handles attendee signups, waitlists, payments, discounts, refunds, and revenue reports, while allowing each event to be customized. The main goal is to make the code error-proof against invalid inputs and smoothly connect organization signups, event registrations, and refunds
 
+## Project Flowchart
+
+```mermaid
+flowchart TD
+    A([Start]) --> B["LoadAll()<br/>Restore saved records"]
+    B --> C[Main Menu]
+
+    C --> D["Manage Organizations<br/>Create / remove / display<br/>(Organization)"]
+    C --> E["Manage Events<br/>Create / update / search<br/>(EventManager + Event)"]
+    C --> F["Manage Attendees<br/>Register / remove / view<br/>(Organization + EventManager)"]
+    C --> G["Quit<br/>Select option 4<br/>(Exit after saving)"]
+
+    D --> H["SaveAll()<br/>Write eventmanager_data.txt"]
+    E --> H
+    F --> H
+    G --> H
+
+    H --> I{Quit selected?}
+    I -- No (Return to menu) --> C
+    I -- Yes --> J([End])
+```
 ## Project Functionality
 The Community Event Registration System is a C++ program that manages multiple organizations and both free and paid events.
 
@@ -35,3 +56,13 @@ The Community Event Registration System is a C++ program that manages multiple o
 
 ## How It Fits Together
 `main` runs the menus and calls `Organization` and `EventManager`. `Organization` owns the organizations and master attendee list, while `EventManager` owns the events and the `Ledger`. When someone registers for an event, `Attendee` provides the discount, `Money` calculates and records the payment, `Event` adds the person, and `EventManager` coordinates all three.
+
+## Heads Up!
+* Events cannot be made before an Organization.
+* The highest discount is always applied.
+* Refunds depend on how early the attendee cancels.
+* The program never reads the computer's clock, so refunds require the user to enter how many days are left until the event.
+* **Side Notes:**
+  * `Organization` stores the event's EIN, not the event itself.
+  * Registering an attendee inside an organization automatically sets them as an organization member.
+
