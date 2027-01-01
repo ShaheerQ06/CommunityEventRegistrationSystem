@@ -6,6 +6,7 @@ This project automates a community event management system to make organization 
 ## Project Flowchart
 
 ```mermaid
+%%{init: {'theme': 'neutral'}}%%
 flowchart TD
     A([Start]) --> B[LoadAll]
     B --> C[Main Menu]
