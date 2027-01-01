@@ -7,11 +7,15 @@ This project automates a community event management system to make organization 
 The Community Event Registration System is a C++ program that manages multiple organizations and both free and paid events.
 
 * **Organizations and Events:** An organization must be registered first with a name and maximum capacity. Events then register under an organization with an Event Identification Number (EIN), name and category, date and start time, location, maximum capacity, standard ticket price, and current status. Organizers can edit or cancel events, and those changes update across attendee and organization records.
+
+[Organization.h](<Organization.h>) | [Organization.cpp](<Organization.cpp>) | [Event.h](<Event.h>) | [Event.cpp](<Event.cpp>) | [EventManager.h](<EventManager.h>) | [EventManager.cpp](<Event.cpp>)
 * **Attendees and Discounts:** Attendees must register under an organization before signing up for events. During registration, they choose their status, which cannot be changed later to prevent unfair discounts. For paid events, the program applies only the single highest discount an attendee qualifies for and shows the price before and after the discount:
   * **Organization Members:** 20% off
   * **Senior Citizens:** 15% off
   * **Students:** 10% off
   * **Early Registration (30+ days):** 5% off
+  
+[Attendees.h](<Attendees.h>) | [Attendees.cpp](<Attendees.cpp>) | [Money.h](<Money.h>) | [Money.cpp](<Money.cpp>)
 * **Capacity, Waitlists, and Refunds:** Events cannot go over capacity. When an event is full, extra attendees go onto a waitlist. If someone cancels, the first person on the waitlist automatically takes the open spot. Refund rules for paid events:
   * **14+ days before the event:** 100% refund
   * **7 to 13 days before the event:** 50% refund
